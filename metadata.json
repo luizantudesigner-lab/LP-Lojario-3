@@ -1,0 +1,6 @@
+{
+  "name": "Lojario — Gestão e Inteligência para Lojas",
+  "description": "Organize vendas, estoque, clientes e gestão em um único sistema. A Lojario transforma os dados da sua loja em decisões mais claras.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
