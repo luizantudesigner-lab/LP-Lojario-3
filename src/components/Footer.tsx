@@ -11,29 +11,44 @@ export const Footer: React.FC = () => {
               Lojario
             </span>
             <p className="text-xs text-white/50 max-w-xs leading-relaxed">
-              Inteligência de negócio e gestão simplificada para quem vive a rotina do varejo físico brasileiro.
+              Sistema de gestão para lojas com inteligência artificial integrada à administração do negócio.
             </p>
           </div>
 
           {/* Links: Produto */}
           <div className="space-y-3">
             <div className="text-white/80 font-medium uppercase tracking-wider text-[11px]">
-              Produto
+              Navegação
             </div>
             <ul className="space-y-2">
+              <li>
+                <a href="#como-funciona" className="hover:text-white transition-colors">
+                  Como funciona
+                </a>
+              </li>
+              <li>
+                <a href="#frente-de-caixa" className="hover:text-white transition-colors">
+                  Frente de caixa
+                </a>
+              </li>
+              <li>
+                <a href="#inteligencia" className="hover:text-white transition-colors">
+                  Inteligência artificial
+                </a>
+              </li>
               <li>
                 <a href="#recursos" className="hover:text-white transition-colors">
                   Recursos
                 </a>
               </li>
               <li>
-                <a href="#inteligencia" className="hover:text-white transition-colors">
-                  Inteligência
+                <a href="#preco" className="hover:text-white transition-colors">
+                  Preço
                 </a>
               </li>
               <li>
-                <a href="#preco" className="hover:text-white transition-colors">
-                  Preço
+                <a href="#faq" className="hover:text-white transition-colors">
+                  Dúvidas (FAQ)
                 </a>
               </li>
             </ul>

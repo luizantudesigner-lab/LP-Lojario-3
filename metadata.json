@@ -1,6 +1,6 @@
 {
-  "name": "Lojario — Gestão e Inteligência para Lojas",
-  "description": "Organize vendas, estoque, clientes e gestão em um único sistema. A Lojario transforma os dados da sua loja em decisões mais claras.",
+  "name": "Lojario — Sistema de gestão com inteligência artificial integrada",
+  "description": "Deixa a IA te ajudar no dia a dia da sua loja. Frente de caixa, estoque, clientes e gestão com inteligência artificial integrada.",
   "requestFramePermissions": [],
   "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
 }

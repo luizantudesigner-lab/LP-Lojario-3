@@ -6,17 +6,19 @@
 import React, { useState } from 'react';
 import { Navbar } from './components/Navbar';
 import { Hero } from './sections/Hero';
-import { Difference } from './sections/Difference';
-import { Pulse } from './sections/Pulse';
-import { MoneyRadar } from './sections/MoneyRadar';
-import { AskLojario } from './sections/AskLojario';
-import { SmartBuy } from './sections/SmartBuy';
-import { CustomerRescue } from './sections/CustomerRescue';
-import { OwnerGuard } from './sections/OwnerGuard';
-import { CoreFeatures } from './sections/CoreFeatures';
-import { Experience } from './sections/Experience';
-import { Integrations } from './sections/Integrations';
+import { RoutineOfASale } from './sections/RoutineOfASale';
+import { POSSection } from './sections/POSSection';
+import { InventoryAISection } from './sections/InventoryAISection';
+import { CustomersAISection } from './sections/CustomersAISection';
+import { AskLojarioSection } from './sections/AskLojarioSection';
+import { PulseSection } from './sections/PulseSection';
+import { MoneyRadarSection } from './sections/MoneyRadarSection';
+import { SmartBuySection } from './sections/SmartBuySection';
+import { OwnerGuardSection } from './sections/OwnerGuardSection';
+import { CompleteManagementSection } from './sections/CompleteManagementSection';
+import { SimplicitySection } from './sections/SimplicitySection';
 import { Pricing } from './sections/Pricing';
+import { FAQSection } from './sections/FAQSection';
 import { FinalCTA } from './sections/FinalCTA';
 import { Footer } from './components/Footer';
 import { AuthModal } from './components/AuthModal';
@@ -31,27 +33,58 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-screen bg-[#05070B] text-[#F7F8FA] relative selection:bg-[#1A8CFF]/20 selection:text-white">
+    <div className="min-h-screen bg-[#05070B] text-[#F7F8FA] relative selection:bg-[#087CFF]/20 selection:text-white">
       {/* Ambient background illumination */}
       <div className="fixed inset-0 bg-atmosphere pointer-events-none -z-10" />
 
       {/* Navigation */}
       <Navbar onOpenAuth={handleOpenAuth} />
 
-      {/* Main Content Sections */}
+      {/* Main Unified Experience Narrative */}
       <main>
+        {/* 1. Hero: O que é a Lojario e como a IA ajuda (Frente de caixa + Ask Lojario) */}
         <Hero onOpenAuth={handleOpenAuth} />
-        <Difference />
-        <Pulse onOpenAuth={handleOpenAuth} />
-        <MoneyRadar />
-        <AskLojario />
-        <SmartBuy />
-        <CustomerRescue />
-        <OwnerGuard />
-        <CoreFeatures />
-        <Experience />
-        <Integrations />
+
+        {/* 2. Como vender pelo sistema: A Rotina de uma Venda (4 etapas contínuas) */}
+        <RoutineOfASale />
+
+        {/* 3. Frente de Caixa dedicada: Um caixa simples para quem precisa vender rápido */}
+        <POSSection />
+
+        {/* 4. Estoque + IA: Seu estoque organizado e ajuda para saber o que fazer */}
+        <InventoryAISection />
+
+        {/* 5. Clientes + IA: Histórico, pontos e oportunidades sem spam */}
+        <CustomersAISection />
+
+        {/* 6. Ask Lojario: Converse com a inteligência artificial da sua loja */}
+        <AskLojarioSection />
+
+        {/* 7. Lojario Pulse: Resumo matinal das prioridades da sua loja */}
+        <PulseSection />
+
+        {/* 8. Money Radar: Descubra onde o dinheiro da sua loja está parado */}
+        <MoneyRadarSection />
+
+        {/* 9. Smart Buy: Sugestão de reposição inteligente baseada em orçamento */}
+        <SmartBuySection />
+
+        {/* 10. Owner Guard: Tranquilidade e governança para o proprietário */}
+        <OwnerGuardSection />
+
+        {/* 11. Gestão Completa: Toda a administração em um só lugar (Abas interativas) */}
+        <CompleteManagementSection />
+
+        {/* 12. Simplicidade: Você não precisa entender de tecnologia para entender sua loja */}
+        <SimplicitySection />
+
+        {/* 13. Preço: R$ 79,90/mês, 7 dias grátis, Gestão + Inteligência unificadas */}
         <Pricing onOpenAuth={handleOpenAuth} />
+
+        {/* 14. Perguntas Frequentes: FAQ com 8 respostas claras */}
+        <FAQSection />
+
+        {/* 15. CTA Final: Começar grátis */}
         <FinalCTA onOpenAuth={handleOpenAuth} />
       </main>
 

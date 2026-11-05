@@ -18,8 +18,9 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenAuth }) => {
   }, []);
 
   const navLinks = [
-    { label: 'Produto', href: '#produto' },
-    { label: 'Inteligência', href: '#inteligencia' },
+    { label: 'Como funciona', href: '#como-funciona' },
+    { label: 'Frente de caixa', href: '#frente-de-caixa' },
+    { label: 'Inteligência artificial', href: '#inteligencia' },
     { label: 'Recursos', href: '#recursos' },
     { label: 'Preço', href: '#preco' },
   ];

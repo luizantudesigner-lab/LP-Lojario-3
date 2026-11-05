@@ -1,0 +1,109 @@
+import React from 'react';
+import { GlassPanel } from '../components/GlassPanel';
+import { ScrollReveal } from '../components/ScrollReveal';
+import { CircleDollarSign, Clock, AlertOctagon, TrendingDown } from 'lucide-react';
+
+export const MoneyRadarSection: React.FC = () => {
+  const radarItems = [
+    {
+      title: 'Capital parado em estoque',
+      value: 'R$ 4.820',
+      type: 'Valor registrado em estoque sem giro > 60 dias',
+      desc: 'Peças com baixa saída ocupando espaço e caixa.',
+      icon: CircleDollarSign,
+      color: 'text-amber-400',
+    },
+    {
+      title: 'Vendas a prazo pendentes',
+      value: 'R$ 1.340',
+      type: 'Registrado a receber de crediário / notas',
+      desc: 'Valores em aberto a serem liquidados nos próximos 15 dias.',
+      icon: Clock,
+      color: 'text-sky-400',
+    },
+    {
+      title: 'Produtos com margem baixa',
+      value: '8 produtos',
+      type: 'Cadastrados com margem líquida inferior a 25%',
+      desc: 'Itens que vendem bem, mas deixam pouco resultado líquido.',
+      icon: TrendingDown,
+      color: 'text-rose-400',
+    },
+    {
+      title: 'Vendas em risco por falta de estoque',
+      value: 'R$ 1.180',
+      type: 'Projeção estimada de demanda não atendida',
+      desc: 'Potencial de faturamento que pode ser perdido se o estoque zerar.',
+      icon: AlertOctagon,
+      color: 'text-amber-300',
+    },
+  ];
+
+  return (
+    <section className="py-24 sm:py-32 px-4 sm:px-6 relative border-t border-white/[0.05]">
+      <div className="max-w-5xl mx-auto space-y-12">
+        {/* Section Header */}
+        <ScrollReveal>
+          <div className="max-w-3xl space-y-4">
+            <div className="text-xs font-semibold tracking-[0.2em] text-[#087CFF] uppercase">
+              MONEY RADAR
+            </div>
+            <h2 className="text-3xl sm:text-5xl font-semibold tracking-[-0.03em] text-[#F7F8FA] leading-[1.15]">
+              Descubra onde o dinheiro da sua loja está parado.
+            </h2>
+            <p className="text-base sm:text-lg text-white/65 leading-relaxed font-normal max-w-2xl">
+              A Lojario ajuda a encontrar situações que podem afetar seu caixa, sua margem e suas vendas.
+            </p>
+          </div>
+        </ScrollReveal>
+
+        {/* Spacious Radar Composition */}
+        <ScrollReveal delay={150}>
+          <GlassPanel className="p-7 sm:p-10 border border-white/[0.12] shadow-[0_30px_80px_-20px_rgba(0,0,0,0.9)] space-y-8">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+              {radarItems.map((item, idx) => {
+                const Icon = item.icon;
+                return (
+                  <div
+                    key={idx}
+                    className="p-6 rounded-2xl bg-white/[0.025] border border-white/[0.07] space-y-4 hover:bg-white/[0.04] transition-colors"
+                  >
+                    <div className="flex items-center justify-between">
+                      <span className="text-xs font-semibold text-white/80 uppercase tracking-wider">
+                        {item.title}
+                      </span>
+                      <Icon className={`w-4 h-4 ${item.color}`} />
+                    </div>
+
+                    <div className="text-3xl sm:text-4xl font-semibold text-white tracking-tight">
+                      {item.value}
+                    </div>
+
+                    <div className="space-y-1 pt-2 border-t border-white/[0.05]">
+                      <div className="text-[11px] font-mono text-[#087CFF]">
+                        {item.type}
+                      </div>
+                      <p className="text-xs text-white/60 leading-relaxed">
+                        {item.desc}
+                      </p>
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+
+            {/* Clear distinction notice */}
+            <div className="p-4 rounded-xl bg-white/[0.015] border border-white/[0.05] text-xs text-white/50 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+              <span className="font-semibold text-white/70">
+                Mais clareza sobre o dinheiro que entra, sai e fica parado.
+              </span>
+              <span className="text-[11px] text-white/40">
+                Apresentação transparente entre saldos registrados e estimativas projetadas.
+              </span>
+            </div>
+          </GlassPanel>
+        </ScrollReveal>
+      </div>
+    </section>
+  );
+};
