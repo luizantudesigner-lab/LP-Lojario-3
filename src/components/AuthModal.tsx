@@ -145,7 +145,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({
 
               <button
                 type="submit"
-                className="w-full mt-2 py-3 px-4 rounded-lg bg-[#1A8CFF] hover:bg-[#3B9DFF] text-white text-sm font-medium transition-colors shadow-[0_10px_25px_-5px_rgba(26,140,255,0.4)] whitespace-nowrap"
+                className="btn-primary w-full mt-2 py-3 px-4 rounded-lg bg-[#1A8CFF] hover:bg-[#3B9DFF] text-white text-sm font-medium transition-colors shadow-[0_10px_25px_-5px_rgba(26,140,255,0.4)] whitespace-nowrap"
               >
                 {mode === 'signup' ? 'Iniciar teste de 7 dias' : 'Entrar no sistema'}
               </button>

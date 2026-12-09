@@ -30,7 +30,7 @@ export const Pricing: React.FC<PricingProps> = ({ onOpenAuth }) => {
     <section id="preco" className="py-24 sm:py-32 px-4 sm:px-6 relative border-t border-white/[0.05]">
       <div className="max-w-4xl mx-auto space-y-12">
         {/* Section Header */}
-        <ScrollReveal>
+        <ScrollReveal cascade>
           <div className="text-center max-w-2xl mx-auto space-y-4">
             <div className="text-xs font-semibold tracking-[0.2em] text-[#087CFF] uppercase">
               PLANO ÚNICO
@@ -116,7 +116,7 @@ export const Pricing: React.FC<PricingProps> = ({ onOpenAuth }) => {
               <button
                 type="button"
                 onClick={() => onOpenAuth('signup')}
-                className="w-full py-4 px-6 rounded-xl bg-[#087CFF] hover:bg-[#2B92FF] text-white font-semibold text-base transition-all duration-200 shadow-[0_12px_28px_-6px_rgba(8,124,255,0.45)] hover:shadow-[0_16px_36px_-6px_rgba(8,124,255,0.6)] active:scale-[0.99] whitespace-nowrap"
+                className="btn-primary w-full py-4 px-6 rounded-xl bg-[#087CFF] hover:bg-[#2B92FF] text-white font-semibold text-base transition-all duration-200 shadow-[0_12px_28px_-6px_rgba(8,124,255,0.45)] hover:shadow-[0_16px_36px_-6px_rgba(8,124,255,0.6)] active:scale-[0.99] whitespace-nowrap"
               >
                 Começar meus 7 dias grátis
               </button>

@@ -65,7 +65,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenAuth }) => {
           </button>
           <button
             onClick={() => onOpenAuth('signup')}
-            className="text-xs sm:text-sm font-medium text-white bg-[#1A8CFF] hover:bg-[#3B9DFF] px-4 py-2 rounded-xl transition-all duration-150 shadow-[0_8px_20px_-6px_rgba(26,140,255,0.4)] whitespace-nowrap"
+            className="btn-primary text-xs sm:text-sm font-medium text-white bg-[#1A8CFF] hover:bg-[#3B9DFF] px-4 py-2 rounded-xl transition-all duration-150 shadow-[0_8px_20px_-6px_rgba(26,140,255,0.4)] whitespace-nowrap"
           >
             Começar grátis
           </button>
@@ -75,7 +75,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenAuth }) => {
         <div className="flex md:hidden items-center gap-2">
           <button
             onClick={() => onOpenAuth('signup')}
-            className="text-xs font-medium text-white bg-[#1A8CFF] px-3 py-1.5 rounded-lg whitespace-nowrap"
+            className="btn-primary text-xs font-medium text-white bg-[#1A8CFF] px-3 py-1.5 rounded-lg whitespace-nowrap"
           >
             Começar
           </button>
@@ -123,7 +123,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenAuth }) => {
                 setMobileMenuOpen(false);
                 onOpenAuth('signup');
               }}
-              className="w-full py-2.5 rounded-lg text-sm font-medium text-white bg-[#1A8CFF] hover:bg-[#3B9DFF] transition-colors"
+              className="btn-primary w-full py-2.5 rounded-lg text-sm font-medium text-white bg-[#1A8CFF] hover:bg-[#3B9DFF] transition-colors"
             >
               Começar grátis
             </button>

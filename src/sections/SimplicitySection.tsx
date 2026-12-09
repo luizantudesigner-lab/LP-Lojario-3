@@ -21,7 +21,7 @@ export const SimplicitySection: React.FC = () => {
     <section className="py-28 sm:py-36 px-4 sm:px-6 relative border-t border-white/[0.05]">
       <div className="max-w-5xl mx-auto space-y-16">
         {/* Section Header */}
-        <ScrollReveal>
+        <ScrollReveal cascade>
           <div className="max-w-3xl space-y-5">
             <div className="text-xs font-semibold tracking-[0.2em] text-[#087CFF] uppercase">
               FEITA PARA O VAREJO REAL

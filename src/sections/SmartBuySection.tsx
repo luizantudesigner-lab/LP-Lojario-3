@@ -20,7 +20,7 @@ export const SmartBuySection: React.FC = () => {
     <section className="py-24 sm:py-32 px-4 sm:px-6 relative border-t border-white/[0.05]">
       <div className="max-w-5xl mx-auto space-y-12">
         {/* Section Header */}
-        <ScrollReveal>
+        <ScrollReveal cascade>
           <div className="max-w-3xl space-y-4">
             <div className="text-xs font-semibold tracking-[0.2em] text-[#087CFF] uppercase">
               SMART BUY
@@ -118,7 +118,7 @@ export const SmartBuySection: React.FC = () => {
                 ) : (
                   <button
                     onClick={() => setIsApproved(true)}
-                    className="px-6 py-3 rounded-xl bg-[#087CFF] hover:bg-[#2B92FF] text-white text-xs sm:text-sm font-semibold transition-all shadow-[0_6px_20px_rgba(8,124,255,0.35)] flex items-center justify-center gap-2"
+                    className="btn-primary px-6 py-3 rounded-xl bg-[#087CFF] hover:bg-[#2B92FF] text-white text-xs sm:text-sm font-semibold transition-all shadow-[0_6px_20px_rgba(8,124,255,0.35)] flex items-center justify-center gap-2"
                   >
                     <span>Revisar sugestão</span>
                     <ArrowRight className="w-3.5 h-3.5" />

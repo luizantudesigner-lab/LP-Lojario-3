@@ -1,6 +1,8 @@
 import React, { useState, useEffect } from 'react';
 import { GlassPanel } from '../components/GlassPanel';
 import { ScrollReveal } from '../components/ScrollReveal';
+import { motion } from 'motion/react';
+import { SPRING } from '../lib/motion';
 import { ShoppingCart, PackageCheck, UserCheck, BarChart3, Check, ArrowRight } from 'lucide-react';
 
 export const RoutineOfASale: React.FC = () => {
@@ -49,7 +51,7 @@ export const RoutineOfASale: React.FC = () => {
     <section id="como-funciona" className="py-24 sm:py-32 px-4 sm:px-6 relative border-t border-white/[0.05]">
       <div className="max-w-5xl mx-auto space-y-12">
         {/* Section Header */}
-        <ScrollReveal>
+        <ScrollReveal cascade>
           <div className="max-w-3xl space-y-4">
             <div className="text-xs font-semibold tracking-[0.2em] text-[#087CFF] uppercase">
               FLUXO CONTÍNUO
@@ -83,14 +85,31 @@ export const RoutineOfASale: React.FC = () => {
                       setActiveStep(s.num);
                       setIsPaused(true);
                     }}
-                    className={`text-left p-3.5 sm:p-4 rounded-xl border transition-all relative ${
+                    className={`text-left p-3.5 sm:p-4 rounded-xl border transition-colors duration-300 relative overflow-hidden ${
                       isActive
-                        ? 'bg-white/[0.06] border-[#087CFF]/50 ring-1 ring-[#087CFF]/30'
+                        ? 'border-transparent'
                         : isPassed
                         ? 'bg-white/[0.02] border-white/[0.08] text-white/70'
                         : 'bg-white/[0.015] border-white/[0.04] text-white/40 hover:bg-white/[0.03]'
                     }`}
                   >
+                    {isActive && (
+                      <motion.span
+                        layoutId="routine-active"
+                        transition={SPRING.soft}
+                        className="absolute inset-0 rounded-xl bg-white/[0.06] border border-[#087CFF]/50 ring-1 ring-[#087CFF]/30 shadow-[0_0_30px_-8px_rgba(8,124,255,0.5)]"
+                      />
+                    )}
+                    {isActive && !isPaused && (
+                      <motion.span
+                        key={`bar-${activeStep}`}
+                        className="absolute left-0 bottom-0 h-[2px] bg-gradient-to-r from-[#087CFF] to-[#5AAEFF]"
+                        initial={{ width: '0%' }}
+                        animate={{ width: '100%' }}
+                        transition={{ duration: 4, ease: 'linear' }}
+                      />
+                    )}
+                    <span className="relative block">
                     <div className="flex items-center justify-between mb-2">
                       <span className="text-[11px] font-mono tracking-wider uppercase text-[#087CFF]">
                         Etapa 0{s.num}
@@ -107,6 +126,7 @@ export const RoutineOfASale: React.FC = () => {
                     <div className="text-[11px] text-white/50 line-clamp-2 leading-tight">
                       {s.desc}
                     </div>
+                    </span>
                   </button>
                 );
               })}
@@ -131,8 +151,8 @@ export const RoutineOfASale: React.FC = () => {
 
                 {/* State 1: Sale in POS */}
                 {activeStep === 1 && (
-                  <div className="space-y-4 animate-fade-in">
-                    <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                  <div className="space-y-4">
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-4 stagger-kids">
                       <div className="p-4 rounded-xl bg-white/[0.03] border border-white/[0.07] space-y-2">
                         <div className="text-xs text-white/40 uppercase tracking-wider">Produtos selecionados</div>
                         <div className="text-sm font-medium text-white flex justify-between">
@@ -160,8 +180,8 @@ export const RoutineOfASale: React.FC = () => {
 
                 {/* State 2: Automatic Stock Deduction */}
                 {activeStep === 2 && (
-                  <div className="space-y-4 animate-fade-in">
-                    <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                  <div className="space-y-4">
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-4 stagger-kids">
                       <div className="p-4 rounded-xl bg-white/[0.03] border border-white/[0.07] space-y-3">
                         <div className="text-xs text-white/40 uppercase tracking-wider">Baixa no Estoque Físico</div>
                         <div className="flex items-center justify-between text-xs text-white/80 pb-2 border-b border-white/[0.05]">
@@ -186,8 +206,8 @@ export const RoutineOfASale: React.FC = () => {
 
                 {/* State 3: Customer History & Points */}
                 {activeStep === 3 && (
-                  <div className="space-y-4 animate-fade-in">
-                    <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                  <div className="space-y-4">
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-4 stagger-kids">
                       <div className="p-4 rounded-xl bg-white/[0.03] border border-white/[0.07] space-y-2">
                         <div className="text-xs text-white/40 uppercase tracking-wider">Perfil do Cliente</div>
                         <div className="text-sm font-semibold text-white">Rodrigo Almeida</div>
@@ -210,8 +230,8 @@ export const RoutineOfASale: React.FC = () => {
 
                 {/* State 4: Data Ready for AI & Reports */}
                 {activeStep === 4 && (
-                  <div className="space-y-4 animate-fade-in">
-                    <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                  <div className="space-y-4">
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-4 stagger-kids">
                       <div className="p-4 rounded-xl bg-white/[0.03] border border-white/[0.07] space-y-2">
                         <div className="text-xs text-white/40 uppercase tracking-wider">Entrada no Fechamento</div>
                         <div className="text-sm font-medium text-white">
@@ -241,7 +261,7 @@ export const RoutineOfASale: React.FC = () => {
                   {[1, 2, 3, 4].map((stepIdx) => (
                     <span
                       key={stepIdx}
-                      className={`h-1.5 rounded-full transition-all duration-300 ${
+                      className={`h-1.5 rounded-full transition-all duration-500 [transition-timing-function:var(--ease-out)] ${
                         activeStep === stepIdx
                           ? 'w-8 bg-[#087CFF]'
                           : activeStep > stepIdx

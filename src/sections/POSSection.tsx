@@ -37,7 +37,7 @@ export const POSSection: React.FC = () => {
     <section id="frente-de-caixa" className="py-24 sm:py-32 px-4 sm:px-6 relative border-t border-white/[0.05]">
       <div className="max-w-5xl mx-auto space-y-12">
         {/* Section Header */}
-        <ScrollReveal>
+        <ScrollReveal cascade>
           <div className="max-w-3xl space-y-4">
             <div className="text-xs font-semibold tracking-[0.2em] text-[#087CFF] uppercase">
               FRENTE DE CAIXA RÁPIDA
@@ -257,7 +257,7 @@ export const POSSection: React.FC = () => {
                   ) : (
                     <button
                       onClick={() => setReceiptDone(true)}
-                      className="w-full py-3 rounded-xl bg-[#087CFF] hover:bg-[#2B92FF] text-white text-xs sm:text-sm font-semibold transition-all shadow-[0_8px_20px_-4px_rgba(8,124,255,0.4)] flex items-center justify-center gap-2"
+                      className="btn-primary w-full py-3 rounded-xl bg-[#087CFF] hover:bg-[#2B92FF] text-white text-xs sm:text-sm font-semibold transition-all shadow-[0_8px_20px_-4px_rgba(8,124,255,0.4)] flex items-center justify-center gap-2"
                     >
                       <Receipt className="w-4 h-4" />
                       <span>Finalizar atendimento · R$ {total.toFixed(2)}</span>

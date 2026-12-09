@@ -50,7 +50,7 @@ export const CustomersAISection: React.FC = () => {
     <section className="py-24 sm:py-32 px-4 sm:px-6 relative border-t border-white/[0.05]">
       <div className="max-w-5xl mx-auto space-y-12">
         {/* Section Header */}
-        <ScrollReveal>
+        <ScrollReveal cascade>
           <div className="max-w-3xl space-y-4">
             <div className="text-xs font-semibold tracking-[0.2em] text-[#087CFF] uppercase">
               CLIENTES + INTELIGÊNCIA
@@ -157,7 +157,7 @@ export const CustomersAISection: React.FC = () => {
                         <div className="flex items-center gap-2 pt-1">
                           <button
                             onClick={() => setCampaignConfirmed(true)}
-                            className="flex-1 py-2 rounded-lg bg-[#087CFF] hover:bg-[#2B92FF] text-white text-xs font-semibold flex items-center justify-center gap-1.5 transition-colors"
+                            className="btn-primary flex-1 py-2 rounded-lg bg-[#087CFF] hover:bg-[#2B92FF] text-white text-xs font-semibold flex items-center justify-center gap-1.5 transition-colors"
                           >
                             <Send className="w-3.5 h-3.5" />
                             <span>Confirmar e enviar</span>
@@ -175,7 +175,7 @@ export const CustomersAISection: React.FC = () => {
                     <div className="flex items-center gap-2 pt-2">
                       <button
                         onClick={() => setPreparingCampaign(true)}
-                        className="flex-1 py-2.5 rounded-xl bg-[#087CFF] hover:bg-[#2B92FF] text-white text-xs font-semibold transition-colors flex items-center justify-center gap-2 shadow-[0_4px_16px_rgba(8,124,255,0.3)]"
+                        className="btn-primary flex-1 py-2.5 rounded-xl bg-[#087CFF] hover:bg-[#2B92FF] text-white text-xs font-semibold transition-colors flex items-center justify-center gap-2 shadow-[0_4px_16px_rgba(8,124,255,0.3)]"
                       >
                         <MessageCircle className="w-3.5 h-3.5" />
                         <span>Preparar campanha</span>
