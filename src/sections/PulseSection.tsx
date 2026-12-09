@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { TryFreeCTA } from '../components/TryFreeCTA';
 import { GlassPanel } from '../components/GlassPanel';
 import { ScrollReveal } from '../components/ScrollReveal';
 import { ArrowRight, CheckCircle2 } from 'lucide-react';
@@ -106,6 +107,7 @@ export const PulseSection: React.FC = () => {
             </div>
           </GlassPanel>
         </ScrollReveal>
+        <TryFreeCTA />
       </div>
     </section>
   );

@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { TryFreeCTA } from '../components/TryFreeCTA';
 import { ScrollReveal } from '../components/ScrollReveal';
 import { ChevronDown } from 'lucide-react';
 
@@ -97,6 +98,7 @@ export const FAQSection: React.FC = () => {
             })}
           </div>
         </ScrollReveal>
+        <TryFreeCTA align="center" />
       </div>
     </section>
   );

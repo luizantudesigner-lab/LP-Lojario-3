@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { TryFreeCTA } from '../components/TryFreeCTA';
 import { GlassPanel } from '../components/GlassPanel';
 import { ScrollReveal } from '../components/ScrollReveal';
 import { Sparkles, MessageCircle, Send, Check } from 'lucide-react';
@@ -189,6 +190,7 @@ export const CustomersAISection: React.FC = () => {
             </div>
           </div>
         </ScrollReveal>
+        <TryFreeCTA />
       </div>
     </section>
   );

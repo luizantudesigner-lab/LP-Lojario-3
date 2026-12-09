@@ -1,4 +1,5 @@
 import React from 'react';
+import { TryFreeCTA } from '../components/TryFreeCTA';
 import { motion } from 'motion/react';
 import { Boxes, ShoppingBag, Landmark, HeartHandshake, ShieldCheck, Sunrise, ArrowRight, UserRound, Check } from 'lucide-react';
 import { ScrollReveal, RevealItem } from '../components/ScrollReveal';
@@ -159,6 +160,7 @@ export const TeamSection: React.FC = () => {
             </div>
           </div>
         </ScrollReveal>
+        <TryFreeCTA />
       </div>
     </section>
   );

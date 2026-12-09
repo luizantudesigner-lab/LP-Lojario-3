@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { TryFreeCTA } from '../components/TryFreeCTA';
 import { motion, AnimatePresence } from 'motion/react';
 import {
   Receipt, Package, Users, Target, CalendarDays, FileCheck2, BarChart3, Wallet, UserCog, Sparkles, Check,
@@ -296,6 +297,7 @@ export const SystemFeaturesSection: React.FC = () => {
           </RevealItem>
         </ScrollReveal>
 
+        <TryFreeCTA />
       </div>
     </section>
   );

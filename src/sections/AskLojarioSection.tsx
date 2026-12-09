@@ -1,4 +1,5 @@
 import React, { useState, useRef } from 'react';
+import { TryFreeCTA } from '../components/TryFreeCTA';
 import { GlassPanel } from '../components/GlassPanel';
 import { ScrollReveal } from '../components/ScrollReveal';
 import { Sparkles, CornerDownLeft, ArrowRight, CheckCircle2 } from 'lucide-react';
@@ -204,6 +205,7 @@ onClick={() => ask(q)}
             </div>
           </GlassPanel>
         </ScrollReveal>
+        <TryFreeCTA />
       </div>
     </section>
   );

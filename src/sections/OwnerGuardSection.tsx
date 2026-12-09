@@ -1,4 +1,5 @@
 import React from 'react';
+import { TryFreeCTA } from '../components/TryFreeCTA';
 import { GlassPanel } from '../components/GlassPanel';
 import { ScrollReveal } from '../components/ScrollReveal';
 import { ShieldCheck, Tag, Banknote, XCircle, ArrowUpRight } from 'lucide-react';
@@ -106,6 +107,7 @@ export const OwnerGuardSection: React.FC = () => {
             </div>
           </GlassPanel>
         </ScrollReveal>
+        <TryFreeCTA />
       </div>
     </section>
   );

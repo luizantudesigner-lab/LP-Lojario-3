@@ -1,4 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
+import { TryFreeCTA } from '../components/TryFreeCTA';
 import { motion, AnimatePresence, useInView } from 'motion/react';
 import { Check, CreditCard, PlugZap, BrainCircuit, Sparkles, Package, Receipt, Users, Percent } from 'lucide-react';
 import { ScrollReveal } from '../components/ScrollReveal';
@@ -221,6 +222,7 @@ export const HowItStartsSection: React.FC = () => {
           </div>
         </ScrollReveal>
         <p className="text-[11px] text-white/35">Números ilustrativos de uma loja de exemplo.</p>
+        <TryFreeCTA />
       </div>
     </section>
   );

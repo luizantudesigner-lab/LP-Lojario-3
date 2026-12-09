@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { TryFreeCTA } from '../components/TryFreeCTA';
 import { GlassPanel } from '../components/GlassPanel';
 import { ScrollReveal } from '../components/ScrollReveal';
 import { Sparkles, AlertTriangle, ArrowRight } from 'lucide-react';
@@ -183,6 +184,7 @@ export const InventoryAISection: React.FC = () => {
             </div>
           </GlassPanel>
         </ScrollReveal>
+        <TryFreeCTA />
       </div>
     </section>
   );

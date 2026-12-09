@@ -1,4 +1,5 @@
 import React from 'react';
+import { TryFreeCTA } from '../components/TryFreeCTA';
 import { ScrollReveal } from '../components/ScrollReveal';
 
 export const SimplicitySection: React.FC = () => {
@@ -57,6 +58,7 @@ export const SimplicitySection: React.FC = () => {
             ))}
           </div>
         </ScrollReveal>
+        <TryFreeCTA />
       </div>
     </section>
   );

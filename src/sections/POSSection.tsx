@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { TryFreeCTA } from '../components/TryFreeCTA';
 import { GlassPanel } from '../components/GlassPanel';
 import { ScrollReveal } from '../components/ScrollReveal';
 import { Search, UserCheck, CreditCard, QrCode, Banknote, Check, Receipt, Tag, User } from 'lucide-react';
@@ -269,6 +270,7 @@ export const POSSection: React.FC = () => {
             </div>
           </GlassPanel>
         </ScrollReveal>
+        <TryFreeCTA />
       </div>
     </section>
   );

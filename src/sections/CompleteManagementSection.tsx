@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { TryFreeCTA } from '../components/TryFreeCTA';
 import { GlassPanel } from '../components/GlassPanel';
 import { ScrollReveal } from '../components/ScrollReveal';
 import { ShoppingBag, Package, Users, Wallet, BarChart2, Target, UserCheck } from 'lucide-react';
@@ -312,6 +313,7 @@ export const CompleteManagementSection: React.FC = () => {
             </GlassPanel>
           </div>
         </ScrollReveal>
+        <TryFreeCTA />
       </div>
     </section>
   );

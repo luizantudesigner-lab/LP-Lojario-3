@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from 'react';
+import { TryFreeCTA } from '../components/TryFreeCTA';
 import { motion, useMotionValue, useSpring, useTransform } from 'motion/react';
 import { Boxes, ShoppingBag, Landmark, HeartHandshake, ShieldCheck, BarChart3, Clock, Wallet } from 'lucide-react';
 import { ScrollReveal } from '../components/ScrollReveal';
@@ -158,6 +159,7 @@ export const SavingsSection: React.FC = () => {
           Valores iniciais são um exemplo; ajuste para a realidade da sua loja. A Lojario entrega a análise pronta e as
           decisões continuam com você, que leva minutos em vez de horas.
         </p>
+        <TryFreeCTA />
       </div>
     </section>
   );

@@ -1,4 +1,5 @@
 import React from 'react';
+import { TryFreeCTA } from '../components/TryFreeCTA';
 import { GlassPanel } from '../components/GlassPanel';
 import { ScrollReveal } from '../components/ScrollReveal';
 import { CircleDollarSign, Clock, AlertOctagon, TrendingDown } from 'lucide-react';
@@ -104,6 +105,7 @@ export const MoneyRadarSection: React.FC = () => {
             </div>
           </GlassPanel>
         </ScrollReveal>
+        <TryFreeCTA />
       </div>
     </section>
   );
