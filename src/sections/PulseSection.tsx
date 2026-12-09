@@ -37,11 +37,11 @@ export const PulseSection: React.FC = () => {
               Seu braço direito
             </div>
             <h2 className="text-3xl sm:text-5xl font-semibold tracking-[-0.03em] text-[#F7F8FA] leading-[1.15]">
-              Todo dia de manhã,{' '}
-              <span className="text-white/60 font-normal">um resumo do que importa.</span>
+              Antes de abrir a loja,{' '}
+              <span className="text-white/60 font-normal">você já sabe onde agir.</span>
             </h2>
             <p className="text-base sm:text-lg text-white/65 leading-relaxed font-normal max-w-2xl">
-              Você abre a Lojario e já sabe onde agir: o que pode faltar, quem precisa de atenção e se a loja vai bater a meta. Como um gerente que chegou mais cedo e já olhou tudo.
+              Todo dia de manhã, a Lojario junta o que importa: produtos que podem faltar, clientes que sumiram e se a loja vai bater a meta do mês. É o trabalho de um gerente que chegou mais cedo e já olhou tudo.
             </p>
           </div>
         </ScrollReveal>

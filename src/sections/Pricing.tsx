@@ -13,7 +13,8 @@ export const Pricing: React.FC<PricingProps> = ({ onOpenAuth }) => {
     'Controle de estoque com alertas de reposição e cobertura',
     'Cadastro de clientes com histórico de compras e pontos',
     'Controle de abertura, sangrias e fechamento de caixa',
-    'Relatórios financeiros de faturamento e lucro estimado',
+    'Relatórios diários, semanais e mensais',
+    'Calendário de faturamento e fechamento do mês',
     'Controle de equipe com permissões por perfil',
     'Acompanhamento de metas da loja e dos vendedores',
   ];

@@ -41,11 +41,11 @@ export const OwnerGuardSection: React.FC = () => {
               Seu supervisor
             </div>
             <h2 className="text-3xl sm:text-5xl font-semibold tracking-[-0.03em] text-[#F7F8FA] leading-[1.15]">
-              De olho na loja,{' '}
-              <span className="text-white/60 font-normal">mesmo quando você não está lá.</span>
+              Cada desconto, cancelamento e fechamento de caixa, conferido.{' '}
+              <span className="text-white/60 font-normal">Se algo sair do padrão, você fica sabendo.</span>
             </h2>
             <p className="text-base sm:text-lg text-white/65 leading-relaxed font-normal max-w-2xl">
-              Desconto fora do padrão, cancelamento, mexida no caixa ou no estoque: a Lojario percebe e te avisa. Você não precisa estar no balcão para saber o que acontece.
+              Você define as regras, como o desconto máximo de cada vendedor. A Lojario acompanha cada venda e registra quem fez o quê, quando e em qual venda. O aviso chega na hora, não no fim do mês.
             </p>
           </div>
         </ScrollReveal>

@@ -20,7 +20,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenAuth }) => {
   const navLinks = [
     { label: 'Seu time de IA', href: '#seu-time' },
     { label: 'Como começa', href: '#como-comeca' },
-    { label: 'Na prática', href: '#como-funciona' },
+    { label: 'O sistema', href: '#sistema' },
     { label: 'Preço', href: '#preco' },
     { label: 'Dúvidas', href: '#faq' },
   ];

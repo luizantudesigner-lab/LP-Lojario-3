@@ -56,11 +56,11 @@ export const CustomersAISection: React.FC = () => {
               Seu relacionamento com clientes
             </div>
             <h2 className="text-3xl sm:text-5xl font-semibold tracking-[-0.03em] text-[#F7F8FA] leading-[1.15]">
-              Ele lembra de cada cliente.{' '}
-              <span className="text-white/60 font-normal">E avisa a hora de chamar de volta.</span>
+              Ele descobre quem parou de comprar{' '}
+              <span className="text-white/60 font-normal">e escreve a mensagem para trazer de volta.</span>
             </h2>
             <p className="text-base sm:text-lg text-white/65 leading-relaxed font-normal max-w-2xl">
-              Guarda contatos, compras e pontos. Percebe quem sumiu, quem compra sempre e quem vale um contato, e deixa a mensagem pronta para você aprovar.
+              A Lojario compara a frequência de cada cliente e avisa quando um cliente fiel some. Mostra quanto ele gastava, o que comprava e deixa a mensagem pronta. Você revisa e envia.
             </p>
           </div>
         </ScrollReveal>

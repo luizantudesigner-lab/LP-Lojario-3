@@ -419,3 +419,42 @@ body {
 .stagger-kids > *:nth-child(4) { animation-delay: 270ms; }
 
 html { scroll-padding-top: 104px; }
+
+/* Slider do simulador */
+.range {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 28px;
+  background: transparent;
+  cursor: pointer;
+}
+.range::-webkit-slider-runnable-track {
+  height: 4px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.1);
+}
+.range::-moz-range-track {
+  height: 4px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.1);
+}
+.range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 18px;
+  height: 18px;
+  margin-top: -7px;
+  border-radius: 50%;
+  background: #fff;
+  border: 4px solid #087CFF;
+  box-shadow: 0 0 0 4px rgba(8, 124, 255, 0.18);
+  transition: transform 200ms var(--ease-out);
+}
+.range::-moz-range-thumb {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: #fff;
+  border: 4px solid #087CFF;
+}
+.range:active::-webkit-slider-thumb { transform: scale(1.15); }
+.range:focus-visible { outline: 2px solid #5AAEFF; outline-offset: 2px; border-radius: 6px; }

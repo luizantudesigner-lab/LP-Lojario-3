@@ -66,11 +66,11 @@ export const InventoryAISection: React.FC = () => {
               Seu gerente de estoque
             </div>
             <h2 className="text-3xl sm:text-5xl font-semibold tracking-[-0.03em] text-[#F7F8FA] leading-[1.15]">
-              Ele sabe o que vai acabar{' '}
-              <span className="text-white/60 font-normal">antes de acabar.</span>
+              Ele calcula quando cada produto vai acabar{' '}
+              <span className="text-white/60 font-normal">e te avisa a tempo de repor.</span>
             </h2>
             <p className="text-base sm:text-lg text-white/65 leading-relaxed font-normal max-w-2xl">
-              Acompanha a quantidade, o custo e o ritmo de venda de cada produto. Avisa quando algo está perto de faltar e mostra o que está parado, ocupando espaço e dinheiro.
+              Olhando o ritmo de venda de cada item, a Lojario mostra quantos dias de estoque ainda restam, quais produtos estão parados há meses e quanto dinheiro está preso neles. Sem contar prateleira, sem planilha.
             </p>
           </div>
         </ScrollReveal>

@@ -30,7 +30,7 @@ export const SmartBuySection: React.FC = () => {
               <span className="text-white/60 font-normal">Ele monta a lista de compras.</span>
             </h2>
             <p className="text-base sm:text-lg text-white/65 leading-relaxed font-normal max-w-2xl">
-              Olhando o que vende, o que está acabando e quanto cada produto dá de lucro, a Lojario sugere o que repor e em que quantidade. Você revisa e aprova.
+              A Lojario cruza o que mais vende, o que está acabando e o lucro de cada produto para montar a reposição que rende mais com o seu dinheiro, item por item e com a quantidade. Você revisa e aprova.
             </p>
           </div>
         </ScrollReveal>

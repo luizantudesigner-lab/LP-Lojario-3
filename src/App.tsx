@@ -9,6 +9,8 @@ import { Hero } from './sections/Hero';
 import { RoutineOfASale } from './sections/RoutineOfASale';
 import { TeamSection } from './sections/TeamSection';
 import { HowItStartsSection } from './sections/HowItStartsSection';
+import { SavingsSection } from './sections/SavingsSection';
+import { SystemFeaturesSection } from './sections/SystemFeaturesSection';
 import { POSSection } from './sections/POSSection';
 import { InventoryAISection } from './sections/InventoryAISection';
 import { CustomersAISection } from './sections/CustomersAISection';
@@ -50,8 +52,17 @@ export default function App() {
         {/* Seu novo time: as funções que a IA assume */}
         <TeamSection />
 
+        {/* Simulador: quanto custa hoje o trabalho que a IA assume */}
+        <SavingsSection />
+
         {/* Como começa: assinar → conectar a IA → ela estuda a loja → trabalha */}
         <HowItStartsSection />
+
+        {/* O sistema: recursos que funcionam sem IA (caixa, estoque, clientes, metas...) */}
+        <SystemFeaturesSection />
+
+        {/* Por dentro do sistema: abas interativas */}
+        <CompleteManagementSection />
 
         {/* 2. Como vender pelo sistema: A Rotina de uma Venda (4 etapas contínuas) */}
         <RoutineOfASale />
@@ -79,9 +90,6 @@ export default function App() {
 
         {/* 10. Owner Guard: Tranquilidade e governança para o proprietário */}
         <OwnerGuardSection />
-
-        {/* 11. Gestão Completa: Toda a administração em um só lugar (Abas interativas) */}
-        <CompleteManagementSection />
 
         {/* 12. Simplicidade: Você não precisa entender de tecnologia para entender sua loja */}
         <SimplicitySection />

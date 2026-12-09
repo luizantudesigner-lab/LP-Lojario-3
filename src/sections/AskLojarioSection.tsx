@@ -39,11 +39,11 @@ export const AskLojarioSection: React.FC = () => {
               Seu analista, a qualquer hora
             </div>
             <h2 className="text-3xl sm:text-5xl font-semibold tracking-[-0.03em] text-[#F7F8FA] leading-[1.15]">
-              Pergunte do seu jeito.{' '}
-              <span className="text-white/60 font-normal">A resposta vem dos números da sua loja.</span>
+              Pergunte qualquer coisa sobre a loja.{' '}
+              <span className="text-white/60 font-normal">Resposta em segundos, com os seus números.</span>
             </h2>
             <p className="text-base sm:text-lg text-white/65 leading-relaxed font-normal max-w-2xl">
-              Sem relatório e sem planilha. Pergunte como perguntaria a um gerente de confiança: quanto lucrei, o que devo comprar, quem parou de vir. A IA responde olhando os dados reais da sua loja.
+              “Quanto lucrei este mês?” “Por que vendi mais e lucrei menos?” “O que eu compro com R$ 3.000?” Você pergunta como perguntaria a um gerente; a IA vai nos dados da sua loja e responde com a conta feita.
             </p>
           </div>
         </ScrollReveal>

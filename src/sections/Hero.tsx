@@ -52,7 +52,7 @@ export const Hero: React.FC<HeroProps> = ({ onOpenAuth }) => {
 
         <ScrollReveal onMount delay={750}>
           <p className="text-base sm:text-lg text-white/60 max-w-2xl mx-auto font-normal leading-relaxed text-balance">
-            A Lojario coloca inteligência artificial na rotina da sua loja. Ela cuida do estoque, das compras, dos clientes e das contas, e te diz o que fazer, com base nos números reais do seu negócio.
+            O sistema completo da sua loja, com uma IA que faz o trabalho de vários funcionários: avisa o que vai acabar, monta a lista de compras, mostra onde o dinheiro está parado e confere cada desconto no caixa. Tudo por R$ 79,90 por mês.
           </p>
         </ScrollReveal>
 

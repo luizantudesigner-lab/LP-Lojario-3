@@ -49,11 +49,11 @@ export const MoneyRadarSection: React.FC = () => {
               Seu analista financeiro
             </div>
             <h2 className="text-3xl sm:text-5xl font-semibold tracking-[-0.03em] text-[#F7F8FA] leading-[1.15]">
-              Ele encontra o dinheiro{' '}
-              <span className="text-white/60 font-normal">que está escondido na sua loja.</span>
+              Ele mostra quanto dinheiro está preso{' '}
+              <span className="text-white/60 font-normal">e onde dá para recuperar.</span>
             </h2>
             <p className="text-base sm:text-lg text-white/65 leading-relaxed font-normal max-w-2xl">
-              Estoque parado, vendas a prazo para receber, produtos que vendem muito mas lucram pouco. A Lojario mostra onde está cada real e o que dá para fazer com ele.
+              A Lojario soma o valor parado em estoque sem giro, as vendas a prazo para receber e os produtos que vendem bem mas quase não dão lucro. Cada item vem com o valor em reais e o que fazer.
             </p>
           </div>
         </ScrollReveal>

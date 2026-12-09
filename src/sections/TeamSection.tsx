@@ -1,6 +1,6 @@
 import React from 'react';
 import { motion } from 'motion/react';
-import { Boxes, ShoppingBag, Landmark, HeartHandshake, ShieldCheck, Sunrise, ArrowRight, UserRound } from 'lucide-react';
+import { Boxes, ShoppingBag, Landmark, HeartHandshake, ShieldCheck, Sunrise, ArrowRight, UserRound, Check } from 'lucide-react';
 import { ScrollReveal, RevealItem } from '../components/ScrollReveal';
 import { GlassPanel } from '../components/GlassPanel';
 import { EASE_OUT } from '../lib/motion';
@@ -9,43 +9,67 @@ const roles = [
   {
     icon: Boxes,
     role: 'Gerente de estoque',
-    does: 'Avisa o que vai faltar antes de faltar e mostra o que está parado na prateleira.',
-    says: '“A Camiseta Essential acaba em 4 dias.”',
+    tasks: [
+      'Calcula em quantos dias cada produto acaba, no ritmo de venda atual',
+      'Avisa antes de zerar, com tempo de pedir ao fornecedor',
+      'Lista o que está parado há mais de 60 dias e quanto dinheiro isso prende',
+    ],
+    stop: 'descobrir que acabou só quando o cliente pede.',
     href: '#estoque',
   },
   {
     icon: ShoppingBag,
     role: 'Comprador',
-    does: 'Você diz quanto pode gastar; ele monta a lista de reposição que dá mais resultado.',
-    says: '“Com R$ 3.000, esta é a melhor reposição.”',
+    tasks: [
+      'Cruza o que vende, o que está acabando e o lucro de cada produto',
+      'Monta a lista de reposição dentro do valor que você tem para gastar',
+      'Explica por que cada item entrou na lista e em que quantidade',
+    ],
+    stop: 'comprar no achismo e encalhar mercadoria.',
     href: '#compras',
   },
   {
     icon: Landmark,
     role: 'Analista financeiro',
-    does: 'Encontra dinheiro preso em estoque, vendas a receber e produtos que lucram pouco.',
-    says: '“Tem R$ 4.820 parados em peças sem giro.”',
+    tasks: [
+      'Soma quanto dinheiro está parado em estoque sem giro',
+      'Mostra as vendas a prazo que você tem para receber nos próximos dias',
+      'Aponta os produtos que vendem muito mas quase não dão lucro',
+    ],
+    stop: 'fechar o mês sem saber para onde foi o dinheiro.',
     href: '#financeiro',
   },
   {
     icon: HeartHandshake,
     role: 'Relacionamento com clientes',
-    does: 'Percebe quem sumiu e quem vale um contato, e deixa a mensagem pronta para você aprovar.',
-    says: '“12 clientes fiéis não compram há 60 dias.”',
+    tasks: [
+      'Encontra os clientes fiéis que pararam de comprar',
+      'Mostra quanto cada um costumava gastar e o que comprava',
+      'Escreve a mensagem para trazer de volta; você revisa e envia',
+    ],
+    stop: 'perder cliente bom sem nem perceber.',
     href: '#clientes',
   },
   {
     icon: ShieldCheck,
     role: 'Supervisor',
-    does: 'Fica de olho em descontos, cancelamentos e mexidas no caixa, mesmo quando você não está.',
-    says: '“Desconto de 25% no caixa, acima do limite.”',
+    tasks: [
+      'Confere cada desconto contra o limite que você definiu',
+      'Avisa cancelamentos depois da venda e diferenças no fechamento do caixa',
+      'Registra quem fez, quando e em qual venda',
+    ],
+    stop: 'descobrir problema só no fim do mês.',
     href: '#supervisao',
   },
   {
     icon: Sunrise,
     role: 'Braço direito do dono',
-    does: 'Te dá um resumo toda manhã e responde qualquer pergunta sobre a loja, a qualquer hora.',
-    says: '“Bom dia! Hoje, três pontos merecem atenção.”',
+    tasks: [
+      'Toda manhã, resume o que mais precisa da sua atenção no dia',
+      'Responde em segundos perguntas como “quanto lucrei este mês?”',
+      'Acompanha a meta e avisa cedo se a loja vai ficar abaixo',
+    ],
+    stop: 'abrir cinco relatórios para entender como a loja está.',
     href: '#resumo-do-dia',
   },
 ];
@@ -62,35 +86,44 @@ export const TeamSection: React.FC = () => {
               <span className="text-white/60 font-normal">Uma IA que faz todas elas.</span>
             </h2>
             <p className="text-base sm:text-lg text-white/65 leading-relaxed font-normal max-w-2xl">
-              Contratar comprador, analista e gerente custa caro. A Lojario faz esse trabalho com os números da sua loja,
-              todos os dias, e te entrega o que importa para decidir.
+              Contratar comprador, analista e gerente custa caro, e fazer tudo isso sozinho toma horas da sua semana.
+              A Lojario faz esse trabalho com os números da sua loja, todos os dias, e te entrega a conclusão pronta.
             </p>
           </div>
         </ScrollReveal>
 
         <ScrollReveal stagger={0.07} className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5">
-          {roles.map(({ icon: Icon, role, does, says, href }) => (
+          {roles.map(({ icon: Icon, role, tasks, stop, href }) => (
             <RevealItem key={role}>
               <a href={href} className="group block h-full">
                 <GlassPanel className="h-full p-5 sm:p-6 border border-white/[0.08] transition-transform duration-500 [transition-timing-function:var(--ease-out)] group-hover:-translate-y-1">
                   <div className="flex flex-col h-full gap-4">
                     <div className="flex items-center justify-between">
-                      <div className="w-10 h-10 rounded-xl bg-[#087CFF]/12 border border-[#087CFF]/25 flex items-center justify-center">
-                        <Icon className="w-[18px] h-[18px] text-[#5AAEFF]" />
+                      <div className="flex items-center gap-3">
+                        <div className="w-10 h-10 rounded-xl bg-[#087CFF]/12 border border-[#087CFF]/25 flex items-center justify-center">
+                          <Icon className="w-[18px] h-[18px] text-[#5AAEFF]" />
+                        </div>
+                        <h3 className="text-base sm:text-lg font-semibold text-white tracking-tight leading-tight">{role}</h3>
                       </div>
-                      <span className="flex items-center gap-1.5 text-[10px] font-medium text-emerald-400/90">
-                        <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
-                        Trabalhando
-                      </span>
-                    </div>
-                    <div className="space-y-1.5">
-                      <h3 className="text-base sm:text-lg font-semibold text-white tracking-tight">{role}</h3>
-                      <p className="text-sm text-white/60 leading-relaxed">{does}</p>
-                    </div>
-                    <div className="mt-auto pt-3 border-t border-white/[0.06] flex items-end justify-between gap-3">
-                      <p className="text-xs text-white/80 italic leading-snug">{says}</p>
                       <ArrowRight className="w-4 h-4 shrink-0 text-white/30 transition-all duration-300 group-hover:text-[#5AAEFF] group-hover:translate-x-0.5" />
                     </div>
+                    <div className="space-y-2">
+                      <div className="text-[11px] font-medium text-emerald-400/90 flex items-center gap-1.5">
+                        <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
+                        Todo dia, ele:
+                      </div>
+                      <ul className="space-y-2">
+                        {tasks.map((t) => (
+                          <li key={t} className="flex gap-2 text-sm text-white/75 leading-snug">
+                            <Check className="w-4 h-4 shrink-0 mt-px text-[#5AAEFF]" />
+                            <span>{t}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                    <p className="mt-auto pt-3 border-t border-white/[0.06] text-xs text-white/50 leading-snug">
+                      Você para de <span className="text-white/80">{stop}</span>
+                    </p>
                   </div>
                 </GlassPanel>
               </a>
