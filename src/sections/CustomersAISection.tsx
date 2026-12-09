@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { TryFreeCTA } from '../components/TryFreeCTA';
 import { GlassPanel } from '../components/GlassPanel';
 import { ScrollReveal } from '../components/ScrollReveal';
 import { Sparkles, MessageCircle, Send, Check } from 'lucide-react';
@@ -47,22 +48,20 @@ export const CustomersAISection: React.FC = () => {
   ];
 
   return (
-    <section className="py-24 sm:py-32 px-4 sm:px-6 relative border-t border-white/[0.05]">
+    <section id="clientes" className="py-24 sm:py-32 px-4 sm:px-6 relative border-t border-white/[0.05]">
       <div className="max-w-5xl mx-auto space-y-12">
         {/* Section Header */}
-        <ScrollReveal>
+        <ScrollReveal cascade>
           <div className="max-w-3xl space-y-4">
             <div className="text-xs font-semibold tracking-[0.2em] text-[#087CFF] uppercase">
-              CLIENTES + INTELIGÊNCIA
+              Seu relacionamento com clientes
             </div>
             <h2 className="text-3xl sm:text-5xl font-semibold tracking-[-0.03em] text-[#F7F8FA] leading-[1.15]">
-              Conheça seus clientes.{' '}
-              <span className="text-white/60 font-normal">
-                E saiba quando vale a pena falar com eles.
-              </span>
+              Ele descobre quem parou de comprar{' '}
+              <span className="text-white/60 font-normal">e escreve a mensagem para trazer de volta.</span>
             </h2>
             <p className="text-base sm:text-lg text-white/65 leading-relaxed font-normal max-w-2xl">
-              Guarde informações de contato, acompanhe compras e pontos e descubra oportunidades para trazer clientes de volta à sua loja.
+              A Lojario compara a frequência de cada cliente e avisa quando um cliente fiel some. Mostra quanto ele gastava, o que comprava e deixa a mensagem pronta. Você revisa e envia.
             </p>
           </div>
         </ScrollReveal>
@@ -157,7 +156,7 @@ export const CustomersAISection: React.FC = () => {
                         <div className="flex items-center gap-2 pt-1">
                           <button
                             onClick={() => setCampaignConfirmed(true)}
-                            className="flex-1 py-2 rounded-lg bg-[#087CFF] hover:bg-[#2B92FF] text-white text-xs font-semibold flex items-center justify-center gap-1.5 transition-colors"
+                            className="btn-primary flex-1 py-2 rounded-lg bg-[#087CFF] hover:bg-[#2B92FF] text-white text-xs font-semibold flex items-center justify-center gap-1.5 transition-colors"
                           >
                             <Send className="w-3.5 h-3.5" />
                             <span>Confirmar e enviar</span>
@@ -175,7 +174,7 @@ export const CustomersAISection: React.FC = () => {
                     <div className="flex items-center gap-2 pt-2">
                       <button
                         onClick={() => setPreparingCampaign(true)}
-                        className="flex-1 py-2.5 rounded-xl bg-[#087CFF] hover:bg-[#2B92FF] text-white text-xs font-semibold transition-colors flex items-center justify-center gap-2 shadow-[0_4px_16px_rgba(8,124,255,0.3)]"
+                        className="btn-primary flex-1 py-2.5 rounded-xl bg-[#087CFF] hover:bg-[#2B92FF] text-white text-xs font-semibold transition-colors flex items-center justify-center gap-2 shadow-[0_4px_16px_rgba(8,124,255,0.3)]"
                       >
                         <MessageCircle className="w-3.5 h-3.5" />
                         <span>Preparar campanha</span>
@@ -191,6 +190,7 @@ export const CustomersAISection: React.FC = () => {
             </div>
           </div>
         </ScrollReveal>
+        <TryFreeCTA />
       </div>
     </section>
   );

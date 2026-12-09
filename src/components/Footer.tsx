@@ -11,7 +11,7 @@ export const Footer: React.FC = () => {
               Lojario
             </span>
             <p className="text-xs text-white/50 max-w-xs leading-relaxed">
-              Sistema de gestão para lojas com inteligência artificial integrada à administração do negócio.
+              O sistema da sua loja com uma equipe de inteligência artificial trabalhando junto com você.
             </p>
           </div>
 

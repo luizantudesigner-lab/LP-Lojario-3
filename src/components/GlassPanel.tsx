@@ -1,4 +1,4 @@
-import React, { useRef, useState } from 'react';
+import React, { useRef } from 'react';
 
 interface GlassPanelProps {
   children: React.ReactNode;
@@ -7,46 +7,36 @@ interface GlassPanelProps {
   onClick?: () => void;
 }
 
+/**
+ * Painel de vidro com "spotlight" estilo Raycast:
+ * - brilho suave no interior seguindo o cursor
+ * - a borda acende só perto do cursor (máscara radial na borda)
+ * A posição é escrita direto em CSS vars no elemento — sem setState,
+ * então mover o mouse não re-renderiza o conteúdo.
+ */
 export const GlassPanel: React.FC<GlassPanelProps> = ({
   children,
   className = '',
   enableMouseGlow = true,
   onClick,
 }) => {
-  const panelRef = useRef<HTMLDivElement>(null);
-  const [mousePosition, setMousePosition] = useState<{ x: number; y: number } | null>(null);
+  const ref = useRef<HTMLDivElement>(null);
 
-  const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
-    if (!enableMouseGlow || !panelRef.current) return;
-    const rect = panelRef.current.getBoundingClientRect();
-    setMousePosition({
-      x: e.clientX - rect.left,
-      y: e.clientY - rect.top,
-    });
-  };
-
-  const handleMouseLeave = () => {
-    setMousePosition(null);
+  const handleMove = (e: React.PointerEvent<HTMLDivElement>) => {
+    const el = ref.current;
+    if (!enableMouseGlow || !el || e.pointerType !== 'mouse') return;
+    const r = el.getBoundingClientRect();
+    el.style.setProperty('--mx', `${e.clientX - r.left}px`);
+    el.style.setProperty('--my', `${e.clientY - r.top}px`);
   };
 
   return (
     <div
-      ref={panelRef}
-      onMouseMove={handleMouseMove}
-      onMouseLeave={handleMouseLeave}
+      ref={ref}
+      onPointerMove={handleMove}
       onClick={onClick}
-      className={`relative rounded-2xl liquid-glass overflow-hidden ${className}`}
+      className={`group/spot relative rounded-2xl liquid-glass overflow-hidden ${enableMouseGlow ? 'spotlight' : ''} ${className}`}
     >
-      {/* Specular Radial Glow following cursor */}
-      {enableMouseGlow && mousePosition && (
-        <div
-          className="pointer-events-none absolute -inset-px transition-opacity duration-300 z-0 opacity-100"
-          style={{
-            background: `radial-gradient(400px circle at ${mousePosition.x}px ${mousePosition.y}px, rgba(26, 140, 255, 0.08), transparent 60%)`,
-          }}
-          aria-hidden="true"
-        />
-      )}
       <div className="relative z-10">{children}</div>
     </div>
   );

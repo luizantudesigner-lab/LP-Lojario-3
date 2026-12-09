@@ -1,4 +1,5 @@
-import React, { useState } from 'react';
+import React, { useState, useRef } from 'react';
+import { TryFreeCTA } from '../components/TryFreeCTA';
 import { GlassPanel } from '../components/GlassPanel';
 import { ScrollReveal } from '../components/ScrollReveal';
 import { Sparkles, CornerDownLeft, ArrowRight, CheckCircle2 } from 'lucide-react';
@@ -8,6 +9,17 @@ export const AskLojarioSection: React.FC = () => {
     'Por que estou vendendo mais, mas lucrando menos?'
   );
   const [selectedAction, setSelectedAction] = useState<'products' | 'discounts' | null>(null);
+  const [thinking, setThinking] = useState(false);
+  const thinkTimer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
+
+  // Ao escolher uma pergunta, a IA "pensa" por um instante antes de responder
+  const ask = (q: string) => {
+    setActiveQuestion(q);
+    setSelectedAction(null);
+    setThinking(true);
+    clearTimeout(thinkTimer.current);
+    thinkTimer.current = setTimeout(() => setThinking(false), 850);
+  };
 
   const suggestedQuestions = [
     'Por que estou vendendo mais, mas lucrando menos?',
@@ -22,17 +34,17 @@ export const AskLojarioSection: React.FC = () => {
     <section id="inteligencia" className="py-24 sm:py-32 px-4 sm:px-6 relative border-t border-white/[0.05]">
       <div className="max-w-5xl mx-auto space-y-12">
         {/* Section Header */}
-        <ScrollReveal>
+        <ScrollReveal cascade>
           <div className="max-w-3xl space-y-4">
             <div className="text-xs font-semibold tracking-[0.2em] text-[#087CFF] uppercase">
-              ASSISTENTE INTELIGENTE
+              Seu analista, a qualquer hora
             </div>
             <h2 className="text-3xl sm:text-5xl font-semibold tracking-[-0.03em] text-[#F7F8FA] leading-[1.15]">
-              Sua loja tem perguntas.{' '}
-              <span className="text-white/60 font-normal">A Lojario tem respostas.</span>
+              Pergunte qualquer coisa sobre a loja.{' '}
+              <span className="text-white/60 font-normal">Resposta em segundos, com os seus números.</span>
             </h2>
             <p className="text-base sm:text-lg text-white/65 leading-relaxed font-normal max-w-2xl">
-              Converse com a inteligência artificial e entenda melhor suas vendas, produtos, clientes, metas e resultados. Basta perguntar.
+              “Quanto lucrei este mês?” “Por que vendi mais e lucrei menos?” “O que eu compro com R$ 3.000?” Você pergunta como perguntaria a um gerente; a IA vai nos dados da sua loja e responde com a conta feita.
             </p>
           </div>
         </ScrollReveal>
@@ -70,10 +82,7 @@ export const AskLojarioSection: React.FC = () => {
                 {suggestedQuestions.map((q, i) => (
                   <button
                     key={i}
-                    onClick={() => {
-                      setActiveQuestion(q);
-                      setSelectedAction(null);
-                    }}
+onClick={() => ask(q)}
                     className={`text-xs px-3 py-2 rounded-xl border transition-all text-left ${
                       activeQuestion === q
                         ? 'bg-white/[0.08] border-[#087CFF]/50 text-white'
@@ -101,8 +110,22 @@ export const AskLojarioSection: React.FC = () => {
                   </span>
                 </div>
 
-                {activeQuestion.includes('lucrando menos') ? (
-                  <div className="space-y-4 text-sm sm:text-base text-white/90 leading-relaxed font-normal">
+                {thinking ? (
+                  <div className="space-y-3 animate-fade-in">
+                    <div className="flex items-center gap-2 text-xs font-medium">
+                      <Sparkles className="w-3.5 h-3.5 text-[#087CFF] animate-pulse" />
+                      <span className="text-shimmer">Cruzando vendas, margens e descontos…</span>
+                    </div>
+                    {[92, 78, 64, 40].map((w, i) => (
+                      <div
+                        key={i}
+                        className="h-2.5 rounded-full bg-white/[0.06] animate-pulse"
+                        style={{ width: `${w}%`, animationDelay: `${i * 120}ms` }}
+                      />
+                    ))}
+                  </div>
+                ) : activeQuestion.includes('lucrando menos') ? (
+                  <div key={activeQuestion} className="space-y-4 text-sm sm:text-base text-white/90 leading-relaxed font-normal stagger-kids">
                     <p>
                       “Seu faturamento cresceu <strong className="text-emerald-400 font-semibold">+12%</strong> este mês, mas sua margem diminuiu.”
                     </p>
@@ -164,7 +187,7 @@ export const AskLojarioSection: React.FC = () => {
                     )}
                   </div>
                 ) : (
-                  <div className="space-y-3 text-sm sm:text-base text-white/90 leading-relaxed font-normal">
+                  <div key={activeQuestion} className="space-y-3 text-sm sm:text-base text-white/90 leading-relaxed font-normal stagger-kids">
                     <p>
                       “Analisando as vendas dos últimos 30 dias: seu lucro estimado foi de <strong className="text-emerald-400 font-semibold">R$ 14.820,00</strong>, com margem média líquida de 42,4%.”
                     </p>
@@ -182,6 +205,7 @@ export const AskLojarioSection: React.FC = () => {
             </div>
           </GlassPanel>
         </ScrollReveal>
+        <TryFreeCTA />
       </div>
     </section>
   );

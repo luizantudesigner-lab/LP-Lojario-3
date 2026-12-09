@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { TryFreeCTA } from '../components/TryFreeCTA';
 import { GlassPanel } from '../components/GlassPanel';
 import { ScrollReveal } from '../components/ScrollReveal';
 import { ShoppingBag, Package, Users, Wallet, BarChart2, Target, UserCheck } from 'lucide-react';
@@ -22,16 +23,16 @@ export const CompleteManagementSection: React.FC = () => {
     <section id="recursos" className="py-24 sm:py-32 px-4 sm:px-6 relative border-t border-white/[0.05]">
       <div className="max-w-5xl mx-auto space-y-12">
         {/* Section Header */}
-        <ScrollReveal>
+        <ScrollReveal cascade>
           <div className="max-w-3xl space-y-4">
             <div className="text-xs font-semibold tracking-[0.2em] text-[#087CFF] uppercase">
-              GESTÃO INTEGRADA
+              Por dentro do sistema
             </div>
             <h2 className="text-3xl sm:text-5xl font-semibold tracking-[-0.03em] text-[#F7F8FA] leading-[1.15]">
-              Toda a administração da sua loja em um só lugar.
+              Cada área da loja, organizada.
             </h2>
             <p className="text-base sm:text-lg text-white/65 leading-relaxed font-normal max-w-2xl">
-              Acompanhe o que acontece no caixa, no estoque, nas vendas e nos resultados da equipe sem depender de várias planilhas e aplicativos.
+              Clique nas abas para ver como a Lojario mostra vendas, estoque, clientes, caixa, relatórios, metas e equipe.
             </p>
           </div>
         </ScrollReveal>
@@ -312,6 +313,7 @@ export const CompleteManagementSection: React.FC = () => {
             </GlassPanel>
           </div>
         </ScrollReveal>
+        <TryFreeCTA />
       </div>
     </section>
   );

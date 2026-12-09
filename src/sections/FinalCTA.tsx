@@ -15,19 +15,24 @@ export const FinalCTA: React.FC<FinalCTAProps> = ({ onOpenAuth }) => {
         aria-hidden="true"
       />
 
+      {/* Aurora atrás do CTA final, ecoando o hero */}
+      <div className="absolute left-1/2 top-[45%] -translate-x-1/2 -translate-y-1/2 w-[1200px] h-[800px] pointer-events-none -z-10 [mask-image:radial-gradient(ellipse_45%_40%_at_50%_50%,black,transparent)]" aria-hidden="true">
+        <div className="aurora" />
+      </div>
+
       <div className="max-w-3xl mx-auto space-y-7 relative z-10">
         <ScrollReveal>
           <div className="text-xs font-semibold tracking-[0.2em] text-[#087CFF] uppercase mb-4">
-            EXPERIÊNCIA COMPLETA
+            Comece hoje
           </div>
           <h2 className="text-3xl sm:text-5xl font-semibold tracking-[-0.03em] text-[#F7F8FA] leading-[1.15]">
-            Sua loja merece mais do que um sistema de caixa.
+            Coloque a IA para trabalhar na sua loja.
           </h2>
         </ScrollReveal>
 
         <ScrollReveal delay={100}>
           <p className="text-base sm:text-lg text-white/65 max-w-xl mx-auto font-normal leading-relaxed text-balance">
-            Tenha tudo organizado em um só lugar e conte com uma inteligência artificial para ajudar nas decisões do dia a dia.
+            Crie sua conta, conecte sua IA e deixe ela estudar sua loja. A partir daí, você tem uma equipe olhando os números todos os dias, e continua no comando.
           </p>
         </ScrollReveal>
 
@@ -36,7 +41,7 @@ export const FinalCTA: React.FC<FinalCTAProps> = ({ onOpenAuth }) => {
             <button
               type="button"
               onClick={() => onOpenAuth('signup')}
-              className="w-full sm:w-auto px-8 py-4 rounded-xl bg-[#087CFF] hover:bg-[#2B92FF] text-white font-semibold text-base transition-all duration-200 shadow-[0_12px_28px_-6px_rgba(8,124,255,0.45)] hover:shadow-[0_16px_36px_-6px_rgba(8,124,255,0.6)] active:scale-[0.99] whitespace-nowrap"
+              className="btn-primary w-full sm:w-auto px-8 py-4 rounded-xl bg-[#087CFF] hover:bg-[#2B92FF] text-white font-semibold text-base transition-all duration-200 shadow-[0_12px_28px_-6px_rgba(8,124,255,0.45)] hover:shadow-[0_16px_36px_-6px_rgba(8,124,255,0.6)] active:scale-[0.99] whitespace-nowrap"
             >
               Começar grátis
             </button>
@@ -68,7 +73,7 @@ export const FinalCTA: React.FC<FinalCTAProps> = ({ onOpenAuth }) => {
                 <span className="w-2.5 h-2.5 rounded-full bg-white/20" />
                 <span className="w-2.5 h-2.5 rounded-full bg-white/20" />
                 <span className="w-2.5 h-2.5 rounded-full bg-white/20" />
-                <span className="text-xs text-white/60 font-mono ml-2">Lojario + Ask Lojario</span>
+                <span className="text-xs text-white/60 font-mono ml-2">Lojario · sua equipe de IA</span>
               </div>
               <div className="text-xs text-emerald-400 font-medium">Operação Ativa</div>
             </div>

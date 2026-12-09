@@ -209,6 +209,174 @@ body {
     radial-gradient(ellipse 50% 35% at 15% 40%, rgba(255, 255, 255, 0.02), transparent 70%);
 }
 
+/* ------------------------------------------------------------------ */
+/* Motion system (CSS side)                                            */
+/* ------------------------------------------------------------------ */
+:root {
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+/* Era usada nas seções mas nunca tinha sido definida → trocas de estado eram cortes secos */
+@keyframes fade-in {
+  from { opacity: 0; transform: translateY(8px); filter: blur(4px); }
+  to   { opacity: 1; transform: translateY(0);   filter: blur(0); }
+}
+.animate-fade-in {
+  animation: fade-in 480ms var(--ease-out) both;
+}
+
+@layer components {
+/* Spotlight: brilho interno + borda que acende perto do cursor */
+.spotlight::before,
+.spotlight::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 400ms var(--ease-out);
+  z-index: 1;
+}
+.spotlight::before {
+  background: radial-gradient(520px circle at var(--mx, 50%) var(--my, 0%), rgba(26, 140, 255, 0.09), transparent 45%);
+}
+.spotlight::after {
+  padding: 1px;
+  background: radial-gradient(360px circle at var(--mx, 50%) var(--my, 0%), rgba(120, 190, 255, 0.55), transparent 40%);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+}
+.spotlight:hover::before,
+.spotlight:hover::after {
+  opacity: 1;
+}
+
+/* Botão primário: brilho que atravessa no hover + leve elevação */
+.btn-primary {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  transition: transform 300ms var(--ease-out), box-shadow 300ms var(--ease-out), background-color 200ms;
+}
+.btn-primary::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35), inset 0 -1px 0 rgba(0, 0, 0, 0.15);
+  pointer-events: none;
+}
+.btn-primary::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -60%;
+  width: 45%;
+  height: 100%;
+  background: linear-gradient(100deg, transparent, rgba(255, 255, 255, 0.35), transparent);
+  transform: skewX(-20deg);
+  transition: left 0s;
+  pointer-events: none;
+  z-index: -1;
+}
+.btn-primary:hover {
+  transform: translateY(-1px);
+}
+.btn-primary:hover::after {
+  left: 130%;
+  transition: left 700ms var(--ease-out);
+}
+.btn-primary:active {
+  transform: translateY(0) scale(0.98);
+  transition-duration: 80ms;
+}
+
+}
+
+/* Linha de luz que percorre a borda superior da janela do produto */
+@keyframes beam-sweep {
+  0%   { transform: translateX(-120%); opacity: 0; }
+  15%  { opacity: 1; }
+  85%  { opacity: 1; }
+  100% { transform: translateX(220%); opacity: 0; }
+}
+.beam-top {
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 1px;
+  width: 40%;
+  background: linear-gradient(90deg, transparent, rgba(140, 200, 255, 0.9), transparent);
+  animation: beam-sweep 6s var(--ease-in-out) 1.6s infinite;
+  pointer-events: none;
+  z-index: 40;
+}
+
+/* Aurora do hero: gradiente cônico girando devagar (barato: só transform) */
+@keyframes aurora-spin {
+  to { transform: translate(-50%, -50%) rotate(360deg); }
+}
+.aurora {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 1400px;
+  height: 1400px;
+  transform: translate(-50%, -50%);
+  background: conic-gradient(
+    from 0deg,
+    transparent 0deg,
+    rgba(8, 124, 255, 0.0) 40deg,
+    rgba(8, 124, 255, 0.35) 90deg,
+    rgba(0, 210, 255, 0.18) 130deg,
+    transparent 180deg,
+    rgba(37, 99, 235, 0.28) 260deg,
+    transparent 320deg
+  );
+  filter: blur(80px);
+  animation: aurora-spin 40s linear infinite;
+  will-change: transform;
+}
+
+/* Grão sutil por cima de tudo: tira o aspecto "digital chapado" dos gradientes */
+.grain::after {
+  content: '';
+  position: fixed;
+  inset: -50%;
+  pointer-events: none;
+  z-index: 60;
+  opacity: 0.035;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+}
+
+/* Shimmer de "pensando" para a IA */
+@keyframes shimmer {
+  from { background-position: -200% 0; }
+  to   { background-position: 200% 0; }
+}
+.text-shimmer {
+  background: linear-gradient(90deg, rgba(255,255,255,0.35) 0%, rgba(255,255,255,0.95) 50%, rgba(255,255,255,0.35) 100%);
+  background-size: 200% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: shimmer 1.6s linear infinite;
+}
+
+/* Acessibilidade: quem pede menos movimento recebe só fades */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .aurora, .beam-top { display: none; }
+}
+
 /* Custom scrollbar */
 ::-webkit-scrollbar {
   width: 6px;
@@ -224,3 +392,69 @@ body {
 ::-webkit-scrollbar-thumb:hover {
   background: rgba(255, 255, 255, 0.25);
 }
+
+/* Cabeçalhos de seção em cascata: rótulo → título → (parte em cinza do título) → texto */
+@keyframes rise {
+  from { opacity: 0; transform: translateY(18px); filter: blur(8px); }
+  to   { opacity: 1; transform: translateY(0);    filter: blur(0); }
+}
+.cascade > * > * { opacity: 0; }
+.cascade[data-in="true"] > * > * { animation: rise 900ms var(--ease-out) both; }
+.cascade[data-in="true"] > * > *:nth-child(2) { animation-delay: 90ms; }
+.cascade[data-in="true"] > * > *:nth-child(3) { animation-delay: 200ms; }
+.cascade[data-in="true"] > * > *:nth-child(4) { animation-delay: 290ms; }
+@keyframes fade-blur {
+  from { opacity: 0; filter: blur(6px); }
+  to   { opacity: 1; filter: blur(0); }
+}
+.cascade[data-in="true"] h2 > span { animation: fade-blur 1000ms var(--ease-out) 380ms both; }
+@media (prefers-reduced-motion: reduce) {
+  .cascade > * > * { opacity: 1; }
+}
+
+/* Filhos entram um após o outro quando o bloco troca de estado */
+.stagger-kids > * { animation: fade-in 520ms var(--ease-out) both; }
+.stagger-kids > *:nth-child(2) { animation-delay: 90ms; }
+.stagger-kids > *:nth-child(3) { animation-delay: 180ms; }
+.stagger-kids > *:nth-child(4) { animation-delay: 270ms; }
+
+html { scroll-padding-top: 104px; }
+
+/* Slider do simulador */
+.range {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 28px;
+  background: transparent;
+  cursor: pointer;
+}
+.range::-webkit-slider-runnable-track {
+  height: 4px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.1);
+}
+.range::-moz-range-track {
+  height: 4px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.1);
+}
+.range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 18px;
+  height: 18px;
+  margin-top: -7px;
+  border-radius: 50%;
+  background: #fff;
+  border: 4px solid #087CFF;
+  box-shadow: 0 0 0 4px rgba(8, 124, 255, 0.18);
+  transition: transform 200ms var(--ease-out);
+}
+.range::-moz-range-thumb {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: #fff;
+  border: 4px solid #087CFF;
+}
+.range:active::-webkit-slider-thumb { transform: scale(1.15); }
+.range:focus-visible { outline: 2px solid #5AAEFF; outline-offset: 2px; border-radius: 6px; }

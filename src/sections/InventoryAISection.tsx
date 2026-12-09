@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { TryFreeCTA } from '../components/TryFreeCTA';
 import { GlassPanel } from '../components/GlassPanel';
 import { ScrollReveal } from '../components/ScrollReveal';
 import { Sparkles, AlertTriangle, ArrowRight } from 'lucide-react';
@@ -57,22 +58,20 @@ export const InventoryAISection: React.FC = () => {
   ];
 
   return (
-    <section className="py-24 sm:py-32 px-4 sm:px-6 relative border-t border-white/[0.05]">
+    <section id="estoque" className="py-24 sm:py-32 px-4 sm:px-6 relative border-t border-white/[0.05]">
       <div className="max-w-5xl mx-auto space-y-12">
         {/* Section Header */}
-        <ScrollReveal>
+        <ScrollReveal cascade>
           <div className="max-w-3xl space-y-4">
             <div className="text-xs font-semibold tracking-[0.2em] text-[#087CFF] uppercase">
-              ESTOQUE + INTELIGÊNCIA
+              Seu gerente de estoque
             </div>
             <h2 className="text-3xl sm:text-5xl font-semibold tracking-[-0.03em] text-[#F7F8FA] leading-[1.15]">
-              Seu estoque organizado.{' '}
-              <span className="text-white/60 font-normal">
-                E uma ajuda para saber o que fazer com ele.
-              </span>
+              Ele calcula quando cada produto vai acabar{' '}
+              <span className="text-white/60 font-normal">e te avisa a tempo de repor.</span>
             </h2>
             <p className="text-base sm:text-lg text-white/65 leading-relaxed font-normal max-w-2xl">
-              Acompanhe quantidades, preços e custos. A Lojario também analisa o ritmo das vendas para ajudar você a identificar produtos que podem acabar ou estão parados.
+              Olhando o ritmo de venda de cada item, a Lojario mostra quantos dias de estoque ainda restam, quais produtos estão parados há meses e quanto dinheiro está preso neles. Sem contar prateleira, sem planilha.
             </p>
           </div>
         </ScrollReveal>
@@ -185,6 +184,7 @@ export const InventoryAISection: React.FC = () => {
             </div>
           </GlassPanel>
         </ScrollReveal>
+        <TryFreeCTA />
       </div>
     </section>
   );

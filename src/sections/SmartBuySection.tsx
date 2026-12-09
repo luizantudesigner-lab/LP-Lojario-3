@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { TryFreeCTA } from '../components/TryFreeCTA';
 import { GlassPanel } from '../components/GlassPanel';
 import { ScrollReveal } from '../components/ScrollReveal';
 import { Sparkles, ArrowRight, Check } from 'lucide-react';
@@ -17,20 +18,20 @@ export const SmartBuySection: React.FC = () => {
   const estimatedTotal = 2940.0;
 
   return (
-    <section className="py-24 sm:py-32 px-4 sm:px-6 relative border-t border-white/[0.05]">
+    <section id="compras" className="py-24 sm:py-32 px-4 sm:px-6 relative border-t border-white/[0.05]">
       <div className="max-w-5xl mx-auto space-y-12">
         {/* Section Header */}
-        <ScrollReveal>
+        <ScrollReveal cascade>
           <div className="max-w-3xl space-y-4">
             <div className="text-xs font-semibold tracking-[0.2em] text-[#087CFF] uppercase">
-              SMART BUY
+              Seu comprador
             </div>
             <h2 className="text-3xl sm:text-5xl font-semibold tracking-[-0.03em] text-[#F7F8FA] leading-[1.15]">
-              Não sabe o que comprar para repor sua loja?{' '}
-              <span className="text-white/60 font-normal">Pergunte à Lojario.</span>
+              Diga quanto pode gastar.{' '}
+              <span className="text-white/60 font-normal">Ele monta a lista de compras.</span>
             </h2>
             <p className="text-base sm:text-lg text-white/65 leading-relaxed font-normal max-w-2xl">
-              Informe quanto pode investir. A Lojario analisa vendas, estoque, custos e margens para sugerir uma lista de reposição.
+              A Lojario cruza o que mais vende, o que está acabando e o lucro de cada produto para montar a reposição que rende mais com o seu dinheiro, item por item e com a quantidade. Você revisa e aprova.
             </p>
           </div>
         </ScrollReveal>
@@ -118,7 +119,7 @@ export const SmartBuySection: React.FC = () => {
                 ) : (
                   <button
                     onClick={() => setIsApproved(true)}
-                    className="px-6 py-3 rounded-xl bg-[#087CFF] hover:bg-[#2B92FF] text-white text-xs sm:text-sm font-semibold transition-all shadow-[0_6px_20px_rgba(8,124,255,0.35)] flex items-center justify-center gap-2"
+                    className="btn-primary px-6 py-3 rounded-xl bg-[#087CFF] hover:bg-[#2B92FF] text-white text-xs sm:text-sm font-semibold transition-all shadow-[0_6px_20px_rgba(8,124,255,0.35)] flex items-center justify-center gap-2"
                   >
                     <span>Revisar sugestão</span>
                     <ArrowRight className="w-3.5 h-3.5" />
@@ -133,6 +134,7 @@ export const SmartBuySection: React.FC = () => {
             </div>
           </GlassPanel>
         </ScrollReveal>
+        <TryFreeCTA />
       </div>
     </section>
   );

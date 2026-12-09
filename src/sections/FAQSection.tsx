@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { TryFreeCTA } from '../components/TryFreeCTA';
 import { ScrollReveal } from '../components/ScrollReveal';
 import { ChevronDown } from 'lucide-react';
 
@@ -7,36 +8,36 @@ export const FAQSection: React.FC = () => {
 
   const faqs = [
     {
-      q: 'A Lojario é um sistema de caixa ou uma inteligência artificial?',
-      a: 'Os dois. A Lojario reúne as ferramentas para registrar vendas e administrar sua loja com um assistente de inteligência artificial que ajuda a analisar informações e tomar decisões.',
+      q: 'O que é a Lojario, afinal?',
+      a: 'É o sistema da sua loja (caixa, estoque, clientes e gestão) com uma equipe de inteligência artificial trabalhando dentro dele. A IA acompanha a operação, faz as análises que tomariam horas e te diz o que precisa de atenção.',
     },
     {
       q: 'Preciso entender de inteligência artificial para usar?',
-      a: 'Não. Você pode utilizar normalmente o sistema e conversar com a IA fazendo perguntas do seu jeito.',
+      a: 'Não. Você usa o sistema normalmente e conversa com a IA do seu jeito, em português, como falaria com um funcionário de confiança.',
     },
     {
-      q: 'A IA consegue saber quanto eu vendi?',
-      a: 'Sim. Ela consulta as informações registradas na sua loja e pode ajudar a entender vendas, estoque, clientes e resultados.',
+      q: 'Qual IA eu uso? Preciso pagar por ela?',
+      a: 'Você escolhe. O Gemini, do Google, pode ser usado sem custo. Se você já tem um plano do ChatGPT ou do Claude, pode conectar o seu. A conexão é feita uma vez, logo depois da assinatura.',
     },
     {
-      q: 'A Lojario controla o estoque automaticamente?',
-      a: 'As quantidades dos produtos vendidos são atualizadas quando uma venda é registrada. A Lojario também ajuda a identificar produtos com baixo estoque e necessidades de reposição.',
+      q: 'Como a IA aprende sobre a minha loja?',
+      a: 'Ela lê o que está registrado na Lojario: produtos e estoque, vendas, clientes e custos. Quanto mais você usa o caixa no dia a dia, melhor ela entende o ritmo da sua loja.',
     },
     {
-      q: 'A IA pode tomar decisões pela minha loja?',
-      a: 'A Lojario fornece análises e sugestões. Ações que alterem dados, movimentem dinheiro ou enviem comunicações dependem sempre da sua autorização expressa.',
+      q: 'A IA faz coisas sozinha na minha loja?',
+      a: 'Não sem você. Ela analisa, sugere e avisa. Qualquer ação que altere dados, movimente dinheiro ou envie mensagens a clientes depende sempre da sua aprovação.',
     },
     {
-      q: 'Consigo cadastrar funcionários?',
-      a: 'Sim. É possível cadastrar vendedores, configurar permissões e acompanhar metas.',
+      q: 'A Lojario substitui meus funcionários?',
+      a: 'Ela faz o trabalho de análise que normalmente exigiria um comprador, um analista ou um gerente dedicado. Sua equipe continua atendendo e vendendo, agora com informação melhor.',
     },
     {
-      q: 'Consigo administrar a loja pelo celular?',
-      a: 'Sim. A interface é totalmente responsiva e permite acesso completo pelo navegador em smartphones e tablets.',
+      q: 'Consigo cadastrar meus vendedores?',
+      a: 'Sim. Você cadastra vendedores, define o que cada um pode fazer no sistema e acompanha as metas.',
     },
     {
-      q: 'Preciso configurar alguma API de inteligência artificial?',
-      a: 'Não. A inteligência artificial da Lojario já vem totalmente integrada ao sistema. Você não precisa contratar planos externos nem configurar chaves técnicas.',
+      q: 'Consigo usar pelo celular?',
+      a: 'Sim. A Lojario funciona no navegador do celular, do tablet e do computador.',
     },
   ];
 
@@ -44,16 +45,16 @@ export const FAQSection: React.FC = () => {
     <section id="faq" className="py-24 sm:py-32 px-4 sm:px-6 relative border-t border-white/[0.05]">
       <div className="max-w-3xl mx-auto space-y-12">
         {/* Section Header */}
-        <ScrollReveal>
+        <ScrollReveal cascade>
           <div className="text-center space-y-4">
             <div className="text-xs font-semibold tracking-[0.2em] text-[#087CFF] uppercase">
-              DÚVIDAS FREQUENTES
+              Dúvidas frequentes
             </div>
             <h2 className="text-3xl sm:text-5xl font-semibold tracking-[-0.03em] text-[#F7F8FA] leading-[1.15]">
-              Tudo o que você precisa saber.
+              Perguntas de quem está chegando.
             </h2>
             <p className="text-base sm:text-lg text-white/65 leading-relaxed font-normal max-w-xl mx-auto">
-              Respostas diretas e transparentes sobre o funcionamento da Lojario no dia a dia da sua loja.
+              O que os donos de loja mais perguntam antes de colocar a IA para trabalhar.
             </p>
           </div>
         </ScrollReveal>
@@ -97,6 +98,7 @@ export const FAQSection: React.FC = () => {
             })}
           </div>
         </ScrollReveal>
+        <TryFreeCTA align="center" />
       </div>
     </section>
   );

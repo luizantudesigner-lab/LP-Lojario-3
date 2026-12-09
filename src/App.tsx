@@ -7,6 +7,10 @@ import React, { useState } from 'react';
 import { Navbar } from './components/Navbar';
 import { Hero } from './sections/Hero';
 import { RoutineOfASale } from './sections/RoutineOfASale';
+import { TeamSection } from './sections/TeamSection';
+import { HowItStartsSection } from './sections/HowItStartsSection';
+import { SavingsSection } from './sections/SavingsSection';
+import { SystemFeaturesSection } from './sections/SystemFeaturesSection';
 import { POSSection } from './sections/POSSection';
 import { InventoryAISection } from './sections/InventoryAISection';
 import { CustomersAISection } from './sections/CustomersAISection';
@@ -33,7 +37,7 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-screen bg-[#05070B] text-[#F7F8FA] relative selection:bg-[#087CFF]/20 selection:text-white">
+    <div className="grain min-h-screen bg-[#05070B] text-[#F7F8FA] relative selection:bg-[#087CFF]/20 selection:text-white">
       {/* Ambient background illumination */}
       <div className="fixed inset-0 bg-atmosphere pointer-events-none -z-10" />
 
@@ -44,6 +48,21 @@ export default function App() {
       <main>
         {/* 1. Hero: O que é a Lojario e como a IA ajuda (Frente de caixa + Ask Lojario) */}
         <Hero onOpenAuth={handleOpenAuth} />
+
+        {/* Seu novo time: as funções que a IA assume */}
+        <TeamSection />
+
+        {/* Simulador: quanto custa hoje o trabalho que a IA assume */}
+        <SavingsSection />
+
+        {/* Como começa: assinar → conectar a IA → ela estuda a loja → trabalha */}
+        <HowItStartsSection />
+
+        {/* O sistema: recursos que funcionam sem IA (caixa, estoque, clientes, metas...) */}
+        <SystemFeaturesSection />
+
+        {/* Por dentro do sistema: abas interativas */}
+        <CompleteManagementSection />
 
         {/* 2. Como vender pelo sistema: A Rotina de uma Venda (4 etapas contínuas) */}
         <RoutineOfASale />
@@ -71,9 +90,6 @@ export default function App() {
 
         {/* 10. Owner Guard: Tranquilidade e governança para o proprietário */}
         <OwnerGuardSection />
-
-        {/* 11. Gestão Completa: Toda a administração em um só lugar (Abas interativas) */}
-        <CompleteManagementSection />
 
         {/* 12. Simplicidade: Você não precisa entender de tecnologia para entender sua loja */}
         <SimplicitySection />
