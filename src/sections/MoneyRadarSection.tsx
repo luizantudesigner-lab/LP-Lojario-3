@@ -40,19 +40,20 @@ export const MoneyRadarSection: React.FC = () => {
   ];
 
   return (
-    <section className="py-24 sm:py-32 px-4 sm:px-6 relative border-t border-white/[0.05]">
+    <section id="financeiro" className="py-24 sm:py-32 px-4 sm:px-6 relative border-t border-white/[0.05]">
       <div className="max-w-5xl mx-auto space-y-12">
         {/* Section Header */}
         <ScrollReveal cascade>
           <div className="max-w-3xl space-y-4">
             <div className="text-xs font-semibold tracking-[0.2em] text-[#087CFF] uppercase">
-              MONEY RADAR
+              Seu analista financeiro
             </div>
             <h2 className="text-3xl sm:text-5xl font-semibold tracking-[-0.03em] text-[#F7F8FA] leading-[1.15]">
-              Descubra onde o dinheiro da sua loja está parado.
+              Ele encontra o dinheiro{' '}
+              <span className="text-white/60 font-normal">que está escondido na sua loja.</span>
             </h2>
             <p className="text-base sm:text-lg text-white/65 leading-relaxed font-normal max-w-2xl">
-              A Lojario ajuda a encontrar situações que podem afetar seu caixa, sua margem e suas vendas.
+              Estoque parado, vendas a prazo para receber, produtos que vendem muito mas lucram pouco. A Lojario mostra onde está cada real e o que dá para fazer com ele.
             </p>
           </div>
         </ScrollReveal>

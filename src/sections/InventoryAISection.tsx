@@ -57,22 +57,20 @@ export const InventoryAISection: React.FC = () => {
   ];
 
   return (
-    <section className="py-24 sm:py-32 px-4 sm:px-6 relative border-t border-white/[0.05]">
+    <section id="estoque" className="py-24 sm:py-32 px-4 sm:px-6 relative border-t border-white/[0.05]">
       <div className="max-w-5xl mx-auto space-y-12">
         {/* Section Header */}
         <ScrollReveal cascade>
           <div className="max-w-3xl space-y-4">
             <div className="text-xs font-semibold tracking-[0.2em] text-[#087CFF] uppercase">
-              ESTOQUE + INTELIGÊNCIA
+              Seu gerente de estoque
             </div>
             <h2 className="text-3xl sm:text-5xl font-semibold tracking-[-0.03em] text-[#F7F8FA] leading-[1.15]">
-              Seu estoque organizado.{' '}
-              <span className="text-white/60 font-normal">
-                E uma ajuda para saber o que fazer com ele.
-              </span>
+              Ele sabe o que vai acabar{' '}
+              <span className="text-white/60 font-normal">antes de acabar.</span>
             </h2>
             <p className="text-base sm:text-lg text-white/65 leading-relaxed font-normal max-w-2xl">
-              Acompanhe quantidades, preços e custos. A Lojario também analisa o ritmo das vendas para ajudar você a identificar produtos que podem acabar ou estão parados.
+              Acompanha a quantidade, o custo e o ritmo de venda de cada produto. Avisa quando algo está perto de faltar e mostra o que está parado, ocupando espaço e dinheiro.
             </p>
           </div>
         </ScrollReveal>

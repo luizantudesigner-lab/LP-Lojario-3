@@ -54,13 +54,14 @@ export const RoutineOfASale: React.FC = () => {
         <ScrollReveal cascade>
           <div className="max-w-3xl space-y-4">
             <div className="text-xs font-semibold tracking-[0.2em] text-[#087CFF] uppercase">
-              FLUXO CONTÍNUO
+              Como a IA aprende
             </div>
             <h2 className="text-3xl sm:text-5xl font-semibold tracking-[-0.03em] text-[#F7F8FA] leading-[1.15]">
-              Você vende. <span className="text-white/60 font-normal">A Lojario organiza o resto.</span>
+              Você vende.{' '}
+              <span className="text-white/60 font-normal">A IA cuida do resto.</span>
             </h2>
             <p className="text-base sm:text-lg text-white/65 leading-relaxed font-normal max-w-2xl">
-              Registre uma venda em poucos cliques e mantenha as informações da sua loja conectadas, sem precisar atualizar tudo manualmente.
+              A cada venda, o estoque baixa sozinho, o cliente ganha pontos e os números do dia se atualizam. É assim que a IA conhece sua loja de verdade, sem você digitar nada a mais.
             </p>
           </div>
         </ScrollReveal>

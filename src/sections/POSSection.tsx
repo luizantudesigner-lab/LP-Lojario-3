@@ -40,13 +40,14 @@ export const POSSection: React.FC = () => {
         <ScrollReveal cascade>
           <div className="max-w-3xl space-y-4">
             <div className="text-xs font-semibold tracking-[0.2em] text-[#087CFF] uppercase">
-              FRENTE DE CAIXA RÁPIDA
+              O caixa
             </div>
             <h2 className="text-3xl sm:text-5xl font-semibold tracking-[-0.03em] text-[#F7F8FA] leading-[1.15]">
-              Um caixa simples para quem precisa vender rápido.
+              Vender continua simples.{' '}
+              <span className="text-white/60 font-normal">E cada venda ensina a IA sobre sua loja.</span>
             </h2>
             <p className="text-base sm:text-lg text-white/65 leading-relaxed font-normal max-w-2xl">
-              Encontre produtos, registre vendas, identifique clientes e finalize atendimentos sem complicar sua rotina.
+              Busque o produto, escolha o pagamento e finalize. Enquanto isso, a Lojario anota tudo o que a sua equipe de IA precisa para trabalhar: o que saiu, para quem e por quanto.
             </p>
           </div>
         </ScrollReveal>

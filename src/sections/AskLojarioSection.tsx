@@ -36,14 +36,14 @@ export const AskLojarioSection: React.FC = () => {
         <ScrollReveal cascade>
           <div className="max-w-3xl space-y-4">
             <div className="text-xs font-semibold tracking-[0.2em] text-[#087CFF] uppercase">
-              ASSISTENTE INTELIGENTE
+              Seu analista, a qualquer hora
             </div>
             <h2 className="text-3xl sm:text-5xl font-semibold tracking-[-0.03em] text-[#F7F8FA] leading-[1.15]">
-              Sua loja tem perguntas.{' '}
-              <span className="text-white/60 font-normal">A Lojario tem respostas.</span>
+              Pergunte do seu jeito.{' '}
+              <span className="text-white/60 font-normal">A resposta vem dos números da sua loja.</span>
             </h2>
             <p className="text-base sm:text-lg text-white/65 leading-relaxed font-normal max-w-2xl">
-              Converse com a inteligência artificial e entenda melhor suas vendas, produtos, clientes, metas e resultados. Basta perguntar.
+              Sem relatório e sem planilha. Pergunte como perguntaria a um gerente de confiança: quanto lucrei, o que devo comprar, quem parou de vir. A IA responde olhando os dados reais da sua loja.
             </p>
           </div>
         </ScrollReveal>

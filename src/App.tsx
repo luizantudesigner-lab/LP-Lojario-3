@@ -7,6 +7,8 @@ import React, { useState } from 'react';
 import { Navbar } from './components/Navbar';
 import { Hero } from './sections/Hero';
 import { RoutineOfASale } from './sections/RoutineOfASale';
+import { TeamSection } from './sections/TeamSection';
+import { HowItStartsSection } from './sections/HowItStartsSection';
 import { POSSection } from './sections/POSSection';
 import { InventoryAISection } from './sections/InventoryAISection';
 import { CustomersAISection } from './sections/CustomersAISection';
@@ -44,6 +46,12 @@ export default function App() {
       <main>
         {/* 1. Hero: O que é a Lojario e como a IA ajuda (Frente de caixa + Ask Lojario) */}
         <Hero onOpenAuth={handleOpenAuth} />
+
+        {/* Seu novo time: as funções que a IA assume */}
+        <TeamSection />
+
+        {/* Como começa: assinar → conectar a IA → ela estuda a loja → trabalha */}
+        <HowItStartsSection />
 
         {/* 2. Como vender pelo sistema: A Rotina de uma Venda (4 etapas contínuas) */}
         <RoutineOfASale />

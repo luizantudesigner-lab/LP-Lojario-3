@@ -37,7 +37,7 @@ export const Hero: React.FC<HeroProps> = ({ onOpenAuth }) => {
               <span className="absolute inline-flex h-full w-full rounded-full bg-[#1A8CFF] opacity-75 animate-ping" />
               <span className="relative inline-flex rounded-full w-1.5 h-1.5 bg-[#1A8CFF]" />
             </span>
-            Sua loja. Mais organizada. Mais inteligente.
+            Inteligência artificial para lojas
           </div>
         </ScrollReveal>
 
@@ -46,13 +46,13 @@ export const Hero: React.FC<HeroProps> = ({ onOpenAuth }) => {
           onMount
           delay={0.25}
           stagger={0.055}
-          text="Deixa a IA te ajudar no dia a dia da sua loja."
+          text="Uma equipe de IA trabalhando na sua loja. Junto com você."
           className="text-4xl sm:text-5xl lg:text-[64px] font-semibold tracking-[-0.035em] leading-[1.06] text-[#F7F8FA] text-balance max-w-3xl mx-auto"
         />
 
         <ScrollReveal onMount delay={750}>
           <p className="text-base sm:text-lg text-white/60 max-w-2xl mx-auto font-normal leading-relaxed text-balance">
-            Um sistema para vender, controlar o estoque, organizar clientes e administrar sua loja — com uma inteligência artificial que ajuda você a entender os números e tomar decisões melhores.
+            A Lojario coloca inteligência artificial na rotina da sua loja. Ela cuida do estoque, das compras, dos clientes e das contas, e te diz o que fazer, com base nos números reais do seu negócio.
           </p>
         </ScrollReveal>
 
@@ -65,10 +65,10 @@ export const Hero: React.FC<HeroProps> = ({ onOpenAuth }) => {
               Começar grátis
             </button>
             <a
-              href="#como-funciona"
+              href="#seu-time"
               className="group w-full sm:w-auto px-6 py-3.5 rounded-xl liquid-glass-interactive text-white/80 hover:text-white font-medium text-sm sm:text-base text-center whitespace-nowrap flex items-center justify-center gap-2"
             >
-              <span>Ver como funciona</span>
+              <span>Conhecer o time</span>
               <ArrowDown className="w-4 h-4 stroke-[1.5] transition-transform duration-300 [transition-timing-function:var(--ease-out)] group-hover:translate-y-0.5" />
             </a>
           </div>
@@ -77,6 +77,8 @@ export const Hero: React.FC<HeroProps> = ({ onOpenAuth }) => {
             <span>7 dias grátis para testar</span>
             <span className="text-white/20">·</span>
             <span>R$ 79,90/mês</span>
+            <span className="text-white/20 hidden sm:inline">·</span>
+            <span className="hidden sm:inline">Funciona com Gemini, ChatGPT e Claude</span>
           </div>
         </ScrollReveal>
       </div>

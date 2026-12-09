@@ -5,15 +5,15 @@ export const SimplicitySection: React.FC = () => {
   const pillars = [
     {
       title: 'Simples para vender.',
-      desc: 'Um caixa rápido e direto, sem telas confusas ou dezenas de cliques desnecessários. Quem atende foca no cliente.',
+      desc: 'Um caixa rápido e direto, sem telas confusas. Quem atende presta atenção no cliente, não no sistema.',
     },
     {
       title: 'Clara para administrar.',
-      desc: 'Estoque, clientes, faturamento e despesas organizados em um único ambiente, sem depender de fórmulas de planilhas.',
+      desc: 'Estoque, clientes, faturamento e despesas no mesmo lugar. Nada de fórmula de planilha.',
     },
     {
-      title: 'Inteligente para decidir.',
-      desc: 'Um assistente pronto para responder às suas dúvidas em português claro e apontar onde sua atenção é mais urgente.',
+      title: 'Você no comando.',
+      desc: 'A IA faz o trabalho pesado de olhar números e te traz a conclusão em português claro. Nada que mexa em dinheiro, estoque ou clientes acontece sem a sua aprovação.',
     },
   ];
 
@@ -24,13 +24,14 @@ export const SimplicitySection: React.FC = () => {
         <ScrollReveal cascade>
           <div className="max-w-3xl space-y-5">
             <div className="text-xs font-semibold tracking-[0.2em] text-[#087CFF] uppercase">
-              FEITA PARA O VAREJO REAL
+              Feita para quem vive o comércio
             </div>
             <h2 className="text-3xl sm:text-5xl font-semibold tracking-[-0.03em] text-[#F7F8FA] leading-[1.15]">
-              Você não precisa entender de tecnologia para entender sua loja.
+              Você não precisa entender de tecnologia.{' '}
+              <span className="text-white/60 font-normal">Só da sua loja.</span>
             </h2>
             <p className="text-base sm:text-lg text-white/65 leading-relaxed font-normal max-w-2xl">
-              A Lojario foi feita para ajudar quem vive a rotina do comércio. Informações claras, ferramentas simples e uma IA pronta para responder às suas dúvidas.
+              Se você usa o WhatsApp, consegue usar a Lojario. Você conversa em português; a IA faz as contas, cruza os dados e te conta o que encontrou.
             </p>
           </div>
         </ScrollReveal>

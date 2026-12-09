@@ -19,11 +19,12 @@ export const Pricing: React.FC<PricingProps> = ({ onOpenAuth }) => {
   ];
 
   const inteligenciaFeatures = [
-    'Ask Lojario: tire dúvidas sobre seu negócio em linguagem natural',
-    'Lojario Pulse: resumo matinal das prioridades da sua loja',
-    'Money Radar: identifique capital parado e margens comprimidas',
-    'Smart Buy: sugestões de reposição baseadas no seu orçamento',
-    'Recomendações operacionais e avisos preventivos',
+    'Gerente de estoque: avisa o que vai faltar e o que está parado',
+    'Comprador: monta a lista de reposição dentro do seu orçamento',
+    'Analista financeiro: mostra onde o dinheiro está preso',
+    'Relacionamento: aponta quais clientes chamar de volta',
+    'Supervisor: avisa descontos, cancelamentos e mexidas fora do padrão',
+    'Braço direito: resumo do dia e respostas para qualquer pergunta',
   ];
 
   return (
@@ -33,13 +34,14 @@ export const Pricing: React.FC<PricingProps> = ({ onOpenAuth }) => {
         <ScrollReveal cascade>
           <div className="text-center max-w-2xl mx-auto space-y-4">
             <div className="text-xs font-semibold tracking-[0.2em] text-[#087CFF] uppercase">
-              PLANO ÚNICO
+              Plano único
             </div>
             <h2 className="text-3xl sm:text-5xl font-semibold tracking-[-0.03em] text-[#F7F8FA] leading-[1.15]">
-              Sua loja mais organizada e inteligente por menos de R$ 3 por dia.
+              Uma equipe inteira de IA{' '}
+              <span className="text-white/60 font-normal">por R$ 79,90 por mês.</span>
             </h2>
             <p className="text-base sm:text-lg text-white/65 leading-relaxed font-normal">
-              Frente de caixa, estoque, clientes, gestão e inteligência artificial em um único sistema.
+              Caixa, estoque, clientes, gestão e todos os funcionários de IA em um plano só. Menos de R$ 3 por dia.
             </p>
           </div>
         </ScrollReveal>
@@ -53,7 +55,7 @@ export const Pricing: React.FC<PricingProps> = ({ onOpenAuth }) => {
                   Lojario
                 </div>
                 <div className="text-xs text-white/50 mt-1">
-                  Plano completo para a sua loja
+                  Sistema completo + equipe de IA
                 </div>
               </div>
 
@@ -75,7 +77,7 @@ export const Pricing: React.FC<PricingProps> = ({ onOpenAuth }) => {
               {/* Group 1: Gestão */}
               <div className="space-y-3">
                 <div className="text-xs uppercase font-semibold text-[#087CFF] tracking-wider">
-                  GESTÃO
+                  O sistema da loja
                 </div>
                 <div className="grid grid-cols-1 gap-2.5">
                   {gestaoFeatures.map((feat, idx) => (
@@ -90,7 +92,7 @@ export const Pricing: React.FC<PricingProps> = ({ onOpenAuth }) => {
               {/* Group 2: Inteligência */}
               <div className="space-y-3 pt-4 border-t border-white/[0.06]">
                 <div className="text-xs uppercase font-semibold text-[#087CFF] tracking-wider">
-                  INTELIGÊNCIA
+                  Sua equipe de IA
                 </div>
                 <div className="grid grid-cols-1 gap-2.5">
                   {inteligenciaFeatures.map((feat, idx) => (
@@ -105,9 +107,9 @@ export const Pricing: React.FC<PricingProps> = ({ onOpenAuth }) => {
 
             {/* Fair Use Policy Transparency */}
             <div className="p-3.5 rounded-xl bg-white/[0.02] border border-white/[0.06] text-xs text-white/55 space-y-1">
-              <strong className="text-white/80 block">Uso da inteligência artificial:</strong>
+              <strong className="text-white/80 block">Você escolhe a IA que trabalha na sua loja:</strong>
               <p>
-                O assistente Ask Lojario e as análises inteligentes estão incluídos na assinatura com franquia generosa de consultas sob política de uso justo comercial, dimensionada para o fluxo diário de pequenas e médias lojas.
+                Conecte o Gemini, do Google, e use sem pagar nada a mais. Se você tem um plano do ChatGPT ou do Claude, pode usar o seu.
               </p>
             </div>
 

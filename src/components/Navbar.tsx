@@ -18,11 +18,11 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenAuth }) => {
   }, []);
 
   const navLinks = [
-    { label: 'Como funciona', href: '#como-funciona' },
-    { label: 'Frente de caixa', href: '#frente-de-caixa' },
-    { label: 'Inteligência artificial', href: '#inteligencia' },
-    { label: 'Recursos', href: '#recursos' },
+    { label: 'Seu time de IA', href: '#seu-time' },
+    { label: 'Como começa', href: '#como-comeca' },
+    { label: 'Na prática', href: '#como-funciona' },
     { label: 'Preço', href: '#preco' },
+    { label: 'Dúvidas', href: '#faq' },
   ];
 
   return (

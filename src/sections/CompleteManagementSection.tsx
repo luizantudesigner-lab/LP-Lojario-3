@@ -25,13 +25,13 @@ export const CompleteManagementSection: React.FC = () => {
         <ScrollReveal cascade>
           <div className="max-w-3xl space-y-4">
             <div className="text-xs font-semibold tracking-[0.2em] text-[#087CFF] uppercase">
-              GESTÃO INTEGRADA
+              Gestão completa
             </div>
             <h2 className="text-3xl sm:text-5xl font-semibold tracking-[-0.03em] text-[#F7F8FA] leading-[1.15]">
-              Toda a administração da sua loja em um só lugar.
+              E tudo o que a loja precisa para funcionar.
             </h2>
             <p className="text-base sm:text-lg text-white/65 leading-relaxed font-normal max-w-2xl">
-              Acompanhe o que acontece no caixa, no estoque, nas vendas e nos resultados da equipe sem depender de várias planilhas e aplicativos.
+              Vendas, caixa, estoque, equipe e resultados no mesmo lugar. Chega de pular entre planilha, caderno e aplicativo.
             </p>
           </div>
         </ScrollReveal>

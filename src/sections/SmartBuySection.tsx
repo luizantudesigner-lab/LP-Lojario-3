@@ -17,20 +17,20 @@ export const SmartBuySection: React.FC = () => {
   const estimatedTotal = 2940.0;
 
   return (
-    <section className="py-24 sm:py-32 px-4 sm:px-6 relative border-t border-white/[0.05]">
+    <section id="compras" className="py-24 sm:py-32 px-4 sm:px-6 relative border-t border-white/[0.05]">
       <div className="max-w-5xl mx-auto space-y-12">
         {/* Section Header */}
         <ScrollReveal cascade>
           <div className="max-w-3xl space-y-4">
             <div className="text-xs font-semibold tracking-[0.2em] text-[#087CFF] uppercase">
-              SMART BUY
+              Seu comprador
             </div>
             <h2 className="text-3xl sm:text-5xl font-semibold tracking-[-0.03em] text-[#F7F8FA] leading-[1.15]">
-              Não sabe o que comprar para repor sua loja?{' '}
-              <span className="text-white/60 font-normal">Pergunte à Lojario.</span>
+              Diga quanto pode gastar.{' '}
+              <span className="text-white/60 font-normal">Ele monta a lista de compras.</span>
             </h2>
             <p className="text-base sm:text-lg text-white/65 leading-relaxed font-normal max-w-2xl">
-              Informe quanto pode investir. A Lojario analisa vendas, estoque, custos e margens para sugerir uma lista de reposição.
+              Olhando o que vende, o que está acabando e quanto cada produto dá de lucro, a Lojario sugere o que repor e em que quantidade. Você revisa e aprova.
             </p>
           </div>
         </ScrollReveal>

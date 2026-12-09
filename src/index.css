@@ -417,3 +417,5 @@ body {
 .stagger-kids > *:nth-child(2) { animation-delay: 90ms; }
 .stagger-kids > *:nth-child(3) { animation-delay: 180ms; }
 .stagger-kids > *:nth-child(4) { animation-delay: 270ms; }
+
+html { scroll-padding-top: 104px; }

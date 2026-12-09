@@ -28,19 +28,20 @@ export const PulseSection: React.FC = () => {
   ];
 
   return (
-    <section className="py-24 sm:py-32 px-4 sm:px-6 relative border-t border-white/[0.05]">
+    <section id="resumo-do-dia" className="py-24 sm:py-32 px-4 sm:px-6 relative border-t border-white/[0.05]">
       <div className="max-w-5xl mx-auto space-y-12">
         {/* Section Header */}
         <ScrollReveal cascade>
           <div className="max-w-3xl space-y-4">
             <div className="text-xs font-semibold tracking-[0.2em] text-[#087CFF] uppercase">
-              LOJARIO PULSE
+              Seu braço direito
             </div>
             <h2 className="text-3xl sm:text-5xl font-semibold tracking-[-0.03em] text-[#F7F8FA] leading-[1.15]">
-              Abra a Lojario e saiba o que merece sua atenção hoje.
+              Todo dia de manhã,{' '}
+              <span className="text-white/60 font-normal">um resumo do que importa.</span>
             </h2>
             <p className="text-base sm:text-lg text-white/65 leading-relaxed font-normal max-w-2xl">
-              Em vez de procurar problemas em vários relatórios, receba um resumo do que está acontecendo na sua loja.
+              Você abre a Lojario e já sabe onde agir: o que pode faltar, quem precisa de atenção e se a loja vai bater a meta. Como um gerente que chegou mais cedo e já olhou tudo.
             </p>
           </div>
         </ScrollReveal>

@@ -32,22 +32,20 @@ export const OwnerGuardSection: React.FC = () => {
   ];
 
   return (
-    <section className="py-24 sm:py-32 px-4 sm:px-6 relative border-t border-white/[0.05]">
+    <section id="supervisao" className="py-24 sm:py-32 px-4 sm:px-6 relative border-t border-white/[0.05]">
       <div className="max-w-5xl mx-auto space-y-12">
         {/* Section Header */}
         <ScrollReveal cascade>
           <div className="max-w-3xl space-y-4">
             <div className="text-xs font-semibold tracking-[0.2em] text-[#087CFF] uppercase">
-              TRANSPARÊNCIA E GOVERNANÇA
+              Seu supervisor
             </div>
             <h2 className="text-3xl sm:text-5xl font-semibold tracking-[-0.03em] text-[#F7F8FA] leading-[1.15]">
-              Mais tranquilidade para administrar,{' '}
-              <span className="text-white/60 font-normal">
-                mesmo quando você não está na loja.
-              </span>
+              De olho na loja,{' '}
+              <span className="text-white/60 font-normal">mesmo quando você não está lá.</span>
             </h2>
             <p className="text-base sm:text-lg text-white/65 leading-relaxed font-normal max-w-2xl">
-              Acompanhe atividades importantes da operação, como descontos fora do padrão, cancelamentos, movimentações de caixa e alterações de estoque.
+              Desconto fora do padrão, cancelamento, mexida no caixa ou no estoque: a Lojario percebe e te avisa. Você não precisa estar no balcão para saber o que acontece.
             </p>
           </div>
         </ScrollReveal>
