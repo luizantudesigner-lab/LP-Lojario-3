@@ -32,7 +32,7 @@ export const FinalCTA: React.FC<FinalCTAProps> = ({ onOpenAuth }) => {
 
         <ScrollReveal delay={100}>
           <p className="text-base sm:text-lg text-white/65 max-w-xl mx-auto font-normal leading-relaxed text-balance">
-            Crie sua conta, conecte sua IA e deixe ela estudar sua loja. A partir daí, você tem uma equipe olhando os números todos os dias, e continua no comando.
+            Crie sua conta, traga seus dados e deixe a IA estudar sua loja. A partir daí, você tem uma equipe olhando os números todos os dias, e continua no comando.
           </p>
         </ScrollReveal>
 

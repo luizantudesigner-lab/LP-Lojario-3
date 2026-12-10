@@ -1,7 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { TryFreeCTA } from '../components/TryFreeCTA';
 import { motion, AnimatePresence, useInView } from 'motion/react';
-import { Check, CreditCard, PlugZap, BrainCircuit, Sparkles, Package, Receipt, Users, Percent } from 'lucide-react';
+import { Check, CreditCard, FileSpreadsheet, FileText, BrainCircuit, Sparkles, Package, Receipt, Users, Percent } from 'lucide-react';
 import { ScrollReveal } from '../components/ScrollReveal';
 import { GlassPanel } from '../components/GlassPanel';
 import { EASE_OUT, SPRING, swap } from '../lib/motion';
@@ -10,12 +10,12 @@ const steps = [
   {
     icon: CreditCard,
     title: 'Assine a Lojario',
-    desc: 'Crie sua conta e teste por 7 dias grátis. Seu caixa, estoque e clientes ficam prontos para usar.',
+    desc: 'Crie sua conta e teste por 7 dias grátis. O sistema e a IA já vêm prontos e ligados, sem configurar nada.',
   },
   {
-    icon: PlugZap,
-    title: 'Conecte a sua IA',
-    desc: 'Escolha quem vai trabalhar na sua loja: o Gemini, sem custo, ou o ChatGPT e o Claude, se você já tem um plano.',
+    icon: FileSpreadsheet,
+    title: 'Traga seus dados',
+    desc: 'Importe produtos e clientes da planilha do seu sistema atual, ou dê entrada nos produtos pelo XML da nota de compra.',
   },
   {
     icon: BrainCircuit,
@@ -27,12 +27,6 @@ const steps = [
     title: 'E começa a trabalhar',
     desc: 'A partir daí, ela acompanha tudo, te avisa do que importa e responde quando você perguntar.',
   },
-];
-
-const providers = [
-  { name: 'Gemini', note: 'Uso gratuito', tone: 'emerald' },
-  { name: 'ChatGPT', note: 'Com o seu plano', tone: 'white' },
-  { name: 'Claude', note: 'Com o seu plano', tone: 'white' },
 ];
 
 const learning = [
@@ -63,12 +57,12 @@ export const HowItStartsSection: React.FC = () => {
           <div className="max-w-3xl space-y-4">
             <div className="text-xs font-semibold tracking-[0.2em] text-[#087CFF] uppercase">Como começa</div>
             <h2 className="text-3xl sm:text-5xl font-semibold tracking-[-0.03em] text-[#F7F8FA] leading-[1.12] text-balance">
-              Assine, conecte sua IA{' '}
-              <span className="text-white/60 font-normal">e ela começa a conhecer sua loja.</span>
+              Assine, traga seus dados{' '}
+              <span className="text-white/60 font-normal">e a IA começa a conhecer sua loja.</span>
             </h2>
             <p className="text-base sm:text-lg text-white/65 leading-relaxed font-normal max-w-2xl">
-              Você não precisa configurar nada complicado nem ensinar a IA. Ela aprende com o que já está registrado
-              na sua loja e fica mais precisa a cada venda.
+              A IA já vem inclusa e ligada: sem chave, sem conta extra, sem plano de outra empresa. Ela aprende com
+              o que você importa e registra, e fica mais precisa a cada venda.
             </p>
           </div>
         </ScrollReveal>
@@ -160,7 +154,7 @@ export const HowItStartsSection: React.FC = () => {
                           <div className="text-[11px] text-emerald-400">7 dias grátis</div>
                         </div>
                       </div>
-                      {['Caixa e estoque prontos', 'Cadastro de clientes', 'Acesso pelo celular e computador'].map((t, i) => (
+                      {['Caixa e estoque prontos', 'Equipe de IA já ligada', 'Acesso pelo celular e computador'].map((t, i) => (
                         <motion.div
                           key={t}
                           initial={{ opacity: 0, x: -8 }}
@@ -178,12 +172,12 @@ export const HowItStartsSection: React.FC = () => {
                       transition={{ delay: 0.8, ...SPRING.snappy }}
                       className="p-3 rounded-xl bg-emerald-500/10 border border-emerald-500/25 text-emerald-300 text-sm flex items-center gap-2"
                     >
-                      <Check className="w-4 h-4" /> Conta criada. Próximo passo: escolher sua IA.
+                      <Check className="w-4 h-4" /> Conta criada. Próximo passo: trazer seus dados.
                     </motion.div>
                   </motion.div>
                 )}
 
-                {active === 1 && <ConnectStep key="s1" />}
+                {active === 1 && <ImportStep key="s1" />}
                 {active === 2 && <LearnStep key="s2" />}
 
                 {active === 3 && (
@@ -228,68 +222,55 @@ export const HowItStartsSection: React.FC = () => {
   );
 };
 
-/** Passo 2: escolha da IA — o destaque passa pelas opções e "conecta" o Gemini. */
-const ConnectStep: React.FC = () => {
-  const [picked, setPicked] = useState<number | null>(null);
-  const [connected, setConnected] = useState(false);
+/** Passo 2: importação dos dados do sistema antigo, arquivo por arquivo. */
+const imports = [
+  { icon: FileSpreadsheet, file: 'produtos-sistema-antigo.xlsx', result: '1.429 produtos reconhecidos' },
+  { icon: FileSpreadsheet, file: 'clientes.csv', result: '482 clientes importados' },
+  { icon: FileText, file: 'nota-compra-4512.xml', result: '+38 peças no estoque' },
+];
+
+const ImportStep: React.FC = () => {
+  const [done, setDone] = useState(0);
 
   useEffect(() => {
-    const a = setTimeout(() => setPicked(0), 500);
-    const b = setTimeout(() => setConnected(true), 1700);
-    return () => {
-      clearTimeout(a);
-      clearTimeout(b);
-    };
+    const timers = imports.map((_, i) => setTimeout(() => setDone(i + 1), 700 + i * 900));
+    return () => timers.forEach(clearTimeout);
   }, []);
 
   return (
-    <motion.div {...swap} className="space-y-4">
-      <div className="text-sm text-white/70">Qual IA vai trabalhar na sua loja?</div>
-      <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
-        {providers.map((p, i) => (
-          <button
-            key={p.name}
-            type="button"
-            onClick={() => {
-              setPicked(i);
-              setConnected(false);
-              setTimeout(() => setConnected(true), 900);
-            }}
-            className="relative p-4 rounded-xl text-left border border-white/[0.08] bg-white/[0.02] hover:bg-white/[0.04] transition-colors"
-          >
-            {picked === i && (
-              <motion.span
-                layoutId="provider-pick"
-                transition={SPRING.snappy}
-                className="absolute inset-0 rounded-xl border border-[#087CFF]/60 bg-[#087CFF]/[0.08] shadow-[0_0_24px_-6px_rgba(8,124,255,0.5)]"
-              />
+    <motion.div {...swap} className="space-y-3">
+      <div className="text-sm text-white/70">Traga o que você já tem, sem digitar tudo de novo:</div>
+      {imports.map(({ icon: Icon, file, result }, i) => (
+        <motion.div
+          key={file}
+          initial={{ opacity: 0, y: 8 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: i * 0.15, duration: 0.5, ease: EASE_OUT }}
+          className="p-3.5 rounded-xl bg-white/[0.03] border border-white/[0.07] flex items-center justify-between gap-3"
+        >
+          <span className="flex items-center gap-2.5 text-sm text-white/85 min-w-0">
+            <Icon className="w-4 h-4 text-[#5AAEFF] shrink-0" />
+            <span className="truncate">{file}</span>
+          </span>
+          <AnimatePresence mode="wait" initial={false}>
+            {done > i ? (
+              <motion.span key="ok" {...swap} className="flex items-center gap-1.5 text-xs text-emerald-400 shrink-0">
+                <Check className="w-3.5 h-3.5" /> {result}
+              </motion.span>
+            ) : (
+              <motion.span key="wait" {...swap} className="flex items-center gap-1.5 text-xs text-white/45 shrink-0">
+                <motion.span
+                  className="w-3.5 h-3.5 rounded-full border-2 border-[#087CFF] border-t-transparent"
+                  animate={{ rotate: 360 }}
+                  transition={{ repeat: Infinity, duration: 0.8, ease: 'linear' }}
+                />
+                Lendo…
+              </motion.span>
             )}
-            <span className="relative block text-sm font-semibold text-white">{p.name}</span>
-            <span className={`relative block text-[11px] mt-0.5 ${p.tone === 'emerald' ? 'text-emerald-400' : 'text-white/45'}`}>
-              {p.note}
-            </span>
-          </button>
-        ))}
-      </div>
-      <div className="h-12">
-        <AnimatePresence mode="wait">
-          {picked !== null && !connected && (
-            <motion.div key="c" {...swap} className="p-3 rounded-xl bg-white/[0.03] border border-white/[0.07] text-sm flex items-center gap-2">
-              <motion.span
-                className="w-4 h-4 rounded-full border-2 border-[#087CFF] border-t-transparent"
-                animate={{ rotate: 360 }}
-                transition={{ repeat: Infinity, duration: 0.8, ease: 'linear' }}
-              />
-              <span className="text-shimmer">Conectando {providers[picked].name}…</span>
-            </motion.div>
-          )}
-          {picked !== null && connected && (
-            <motion.div key="ok" {...swap} className="p-3 rounded-xl bg-emerald-500/10 border border-emerald-500/25 text-emerald-300 text-sm flex items-center gap-2">
-              <Check className="w-4 h-4" /> {providers[picked].name} conectado à sua loja.
-            </motion.div>
-          )}
-        </AnimatePresence>
-      </div>
+          </AnimatePresence>
+        </motion.div>
+      ))}
+      <p className="text-xs text-white/45 pt-1">Planilha do seu sistema atual, uma planilha sua ou o XML das notas de compra.</p>
     </motion.div>
   );
 };
