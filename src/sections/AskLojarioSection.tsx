@@ -39,7 +39,7 @@ export const AskLojarioSection: React.FC = () => {
             <div className="text-xs font-semibold tracking-[0.2em] text-[#087CFF] uppercase">
               Seu analista, a qualquer hora
             </div>
-            <h2 className="text-3xl sm:text-5xl font-semibold tracking-[-0.03em] text-[#F7F8FA] leading-[1.15]">
+            <h2 className="text-3xl sm:text-5xl font-semibold tracking-[-0.03em] text-[#F7F8FA] leading-[1.12] text-balance">
               Pergunte qualquer coisa sobre a loja.{' '}
               <span className="text-white/60 font-normal">Resposta em segundos, com os seus números.</span>
             </h2>
@@ -78,7 +78,7 @@ export const AskLojarioSection: React.FC = () => {
               <div className="text-xs text-white/40 uppercase tracking-wider font-semibold">
                 Sugestões de perguntas para testar
               </div>
-              <div className="flex flex-wrap gap-2">
+              <div className="stagger-in flex flex-wrap gap-2">
                 {suggestedQuestions.map((q, i) => (
                   <button
                     key={i}

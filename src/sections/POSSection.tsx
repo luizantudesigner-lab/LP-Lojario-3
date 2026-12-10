@@ -4,6 +4,17 @@ import { GlassPanel } from '../components/GlassPanel';
 import { ScrollReveal } from '../components/ScrollReveal';
 import { Search, UserCheck, CreditCard, QrCode, Banknote, Check, Receipt, Tag, User } from 'lucide-react';
 
+const brl = (n: number) => n.toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+
+const quickItems = [
+  { name: 'Blazer Alfaiataria Navy', sku: 'BLZ-501', price: 349, stock: 9 },
+  { name: 'Calça Jeans Skinny Dark', sku: 'JNS-204', price: 219, stock: 16 },
+  { name: 'Camisa Linho Off-White', sku: 'CMS-102', price: 189, stock: 12 },
+  { name: 'Vestido Chemise Listrado', sku: 'VST-311', price: 259, stock: 7 },
+  { name: 'Bolsa Palha Natural', sku: 'BLS-020', price: 219.9, stock: 5 },
+  { name: 'Tênis Couro Branco', sku: 'TNS-410', price: 329, stock: 11 },
+];
+
 export const POSSection: React.FC = () => {
   const [selectedSeller, setSelectedSeller] = useState<'Lucas M.' | 'Camila R.'>('Lucas M.');
   const [appliedDiscount, setAppliedDiscount] = useState<number>(15);
@@ -43,7 +54,7 @@ export const POSSection: React.FC = () => {
             <div className="text-xs font-semibold tracking-[0.2em] text-[#087CFF] uppercase">
               O caixa
             </div>
-            <h2 className="text-3xl sm:text-5xl font-semibold tracking-[-0.03em] text-[#F7F8FA] leading-[1.15]">
+            <h2 className="text-3xl sm:text-5xl font-semibold tracking-[-0.03em] text-[#F7F8FA] leading-[1.12] text-balance">
               Vender continua simples.{' '}
               <span className="text-white/60 font-normal">E cada venda ensina a IA sobre sua loja.</span>
             </h2>
@@ -112,28 +123,22 @@ export const POSSection: React.FC = () => {
                     Atalhos de Venda Rápida
                   </div>
 
-                  <div className="grid grid-cols-2 gap-2">
-                    <button
-                      onClick={() =>
-                        addItem({ name: 'Blazer Alfaiataria Navy', sku: 'BLZ-501', price: 349.0 })
-                      }
-                      className="p-3 rounded-xl bg-white/[0.02] border border-white/[0.06] hover:bg-white/[0.05] hover:border-[#087CFF]/40 text-left transition-all"
-                    >
-                      <div className="text-xs font-medium text-white truncate">Blazer Alfaiataria Navy</div>
-                      <div className="text-[11px] text-white/40">BLZ-501 · 9 un</div>
-                      <div className="text-xs font-semibold text-white mt-1">R$ 349,00</div>
-                    </button>
-
-                    <button
-                      onClick={() =>
-                        addItem({ name: 'Calça Jeans Skinny Dark', sku: 'JNS-204', price: 219.0 })
-                      }
-                      className="p-3 rounded-xl bg-white/[0.02] border border-white/[0.06] hover:bg-white/[0.05] hover:border-[#087CFF]/40 text-left transition-all"
-                    >
-                      <div className="text-xs font-medium text-white truncate">Calça Jeans Skinny Dark</div>
-                      <div className="text-[11px] text-white/40">JNS-204 · 16 un</div>
-                      <div className="text-xs font-semibold text-white mt-1">R$ 219,00</div>
-                    </button>
+                  <div className="stagger-in grid grid-cols-2 gap-2">
+                    {quickItems.map((q) => (
+                      <button
+                        key={q.sku}
+                        type="button"
+                        onClick={() => addItem(q)}
+                        className="group p-3 rounded-xl bg-white/[0.02] border border-white/[0.06] hover:bg-white/[0.05] hover:border-[#087CFF]/40 text-left transition-[background-color,border-color,transform] duration-300 active:scale-[0.98]"
+                      >
+                        <div className="text-xs font-medium text-white truncate">{q.name}</div>
+                        <div className="text-[11px] text-white/40">{q.sku} · {q.stock} un</div>
+                        <div className="flex items-center justify-between mt-1">
+                          <span className="text-xs font-semibold text-white">R$ {brl(q.price)}</span>
+                          <span className="text-[10px] font-medium text-[#5AAEFF] opacity-0 group-hover:opacity-100 transition-opacity">+ Adicionar</span>
+                        </div>
+                      </button>
+                    ))}
                   </div>
                 </div>
 
@@ -163,12 +168,12 @@ export const POSSection: React.FC = () => {
                         <div>
                           <div className="text-white font-medium">{item.name}</div>
                           <div className="text-[10px] text-white/40">
-                            {item.sku} · {item.qty} un × R$ {item.price.toFixed(2)}
+                            {item.sku} · {item.qty} un × R$ {brl(item.price)}
                           </div>
                         </div>
                         <div className="flex items-center gap-3">
                           <span className="font-semibold text-white">
-                            R$ {(item.price * item.qty).toFixed(2)}
+                            R$ {brl(item.price * item.qty)}
                           </span>
                           <button
                             onClick={() => removeItem(item.id)}
@@ -197,9 +202,9 @@ export const POSSection: React.FC = () => {
                     </button>
 
                     <div className="text-right">
-                      <div className="text-[11px] text-white/50">Subtotal: R$ {subtotal.toFixed(2)}</div>
+                      <div className="text-[11px] text-white/50">Subtotal: R$ {brl(subtotal)}</div>
                       <div className="text-base font-bold text-emerald-400">
-                        Total: R$ {total.toFixed(2)}
+                        Total: R$ {brl(total)}
                       </div>
                     </div>
                   </div>
@@ -262,7 +267,7 @@ export const POSSection: React.FC = () => {
                       className="btn-primary w-full py-3 rounded-xl bg-[#087CFF] hover:bg-[#2B92FF] text-white text-xs sm:text-sm font-semibold transition-all shadow-[0_8px_20px_-4px_rgba(8,124,255,0.4)] flex items-center justify-center gap-2"
                     >
                       <Receipt className="w-4 h-4" />
-                      <span>Finalizar atendimento · R$ {total.toFixed(2)}</span>
+                      <span>Finalizar atendimento · R$ {brl(total)}</span>
                     </button>
                   )}
                 </div>

@@ -35,9 +35,16 @@ export const GlassPanel: React.FC<GlassPanelProps> = ({
       ref={ref}
       onPointerMove={handleMove}
       onClick={onClick}
-      className={`group/spot relative rounded-2xl liquid-glass overflow-hidden ${enableMouseGlow ? 'spotlight' : ''} ${className}`}
+      className={`group/spot relative isolate rounded-2xl liquid-glass overflow-hidden ${enableMouseGlow ? 'spotlight' : ''} ${className}`}
     >
-      <div className="relative z-10">{children}</div>
+      {/*
+        Os filhos ficam DIRETAMENTE dentro do painel. Antes havia uma <div> extra
+        envolvendo tudo, e por isso space-y-*, flex e gap passados em className
+        não chegavam aos itens: era a causa dos espaçamentos errados no site todo.
+        O brilho (.spotlight::before/::after) fica atrás do conteúdo via z-index -1
+        dentro do contexto criado por "isolate".
+      */}
+      {children}
     </div>
   );
 };

@@ -237,7 +237,7 @@ body {
   pointer-events: none;
   opacity: 0;
   transition: opacity 400ms var(--ease-out);
-  z-index: 1;
+  z-index: -1;
 }
 .spotlight::before {
   background: radial-gradient(520px circle at var(--mx, 50%) var(--my, 0%), rgba(26, 140, 255, 0.09), transparent 45%);
@@ -458,3 +458,66 @@ html { scroll-padding-top: 104px; }
 }
 .range:active::-webkit-slider-thumb { transform: scale(1.15); }
 .range:focus-visible { outline: 2px solid #5AAEFF; outline-offset: 2px; border-radius: 6px; }
+
+/* ------------------------------------------------------------------ */
+/* Entrada em sequência dos itens de listas, tabelas e grades          */
+/* O App marca data-in="true" quando o bloco entra na tela.            */
+/* ------------------------------------------------------------------ */
+@keyframes rise-sm {
+  from { opacity: 0; transform: translateY(12px); filter: blur(6px); }
+  to   { opacity: 1; transform: translateY(0);    filter: blur(0); }
+}
+.stagger-in > * { opacity: 0; }
+.stagger-in[data-in="true"] > * { animation: rise-sm 700ms var(--ease-out) both; }
+/* linhas de tabela: só opacidade e desfoque (transform em <tr> não é confiável no Safari) */
+.stagger-in[data-in="true"] > tr { animation-name: fade-blur; }
+.stagger-in[data-in="true"] > *:nth-child(2)  { animation-delay: 60ms; }
+.stagger-in[data-in="true"] > *:nth-child(3)  { animation-delay: 120ms; }
+.stagger-in[data-in="true"] > *:nth-child(4)  { animation-delay: 180ms; }
+.stagger-in[data-in="true"] > *:nth-child(5)  { animation-delay: 240ms; }
+.stagger-in[data-in="true"] > *:nth-child(6)  { animation-delay: 300ms; }
+.stagger-in[data-in="true"] > *:nth-child(7)  { animation-delay: 360ms; }
+.stagger-in[data-in="true"] > *:nth-child(8)  { animation-delay: 420ms; }
+.stagger-in[data-in="true"] > *:nth-child(n+9) { animation-delay: 480ms; }
+@media (prefers-reduced-motion: reduce) {
+  .stagger-in > * { opacity: 1; }
+}
+
+/* Tabelas largas no celular: indica que dá para rolar para o lado */
+@media (max-width: 640px) {
+  .scroll-fade-x {
+    -webkit-mask-image: linear-gradient(to right, black 88%, transparent);
+    mask-image: linear-gradient(to right, black 88%, transparent);
+  }
+}
+
+/* Borda de luz girando devagar em volta do card de preço */
+@property --ring-angle {
+  syntax: '<angle>';
+  initial-value: 0deg;
+  inherits: false;
+}
+@keyframes ring-spin { to { --ring-angle: 360deg; } }
+.ring-glow {
+  position: relative;
+  box-shadow: 0 30px 120px -40px rgba(8, 124, 255, 0.45);
+}
+.ring-glow::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  background: conic-gradient(from var(--ring-angle),
+    transparent 0deg, rgba(120, 190, 255, 0.95) 50deg, rgba(8, 124, 255, 0.4) 100deg,
+    transparent 160deg, transparent 360deg);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  animation: ring-spin 7s linear infinite;
+  pointer-events: none;
+  z-index: 2;
+}
+@media (prefers-reduced-motion: reduce) {
+  .ring-glow::before { animation: none; }
+}

@@ -50,7 +50,7 @@ export const FAQSection: React.FC = () => {
             <div className="text-xs font-semibold tracking-[0.2em] text-[#087CFF] uppercase">
               Dúvidas frequentes
             </div>
-            <h2 className="text-3xl sm:text-5xl font-semibold tracking-[-0.03em] text-[#F7F8FA] leading-[1.15]">
+            <h2 className="text-3xl sm:text-5xl font-semibold tracking-[-0.03em] text-[#F7F8FA] leading-[1.12] text-balance">
               Perguntas de quem está chegando.
             </h2>
             <p className="text-base sm:text-lg text-white/65 leading-relaxed font-normal max-w-xl mx-auto">
@@ -61,13 +61,13 @@ export const FAQSection: React.FC = () => {
 
         {/* Accordion List */}
         <ScrollReveal delay={150}>
-          <div className="space-y-3">
+          <div className="stagger-in space-y-3">
             {faqs.map((faq, idx) => {
               const isOpen = openIdx === idx;
               return (
                 <div
                   key={idx}
-                  className={`rounded-2xl border transition-all duration-200 overflow-hidden ${
+                  className={`rounded-2xl border transition-[background-color,border-color] duration-300 overflow-hidden ${
                     isOpen
                       ? 'bg-white/[0.04] border-white/15'
                       : 'bg-white/[0.015] border-white/[0.05] hover:bg-white/[0.025]'
@@ -76,23 +76,31 @@ export const FAQSection: React.FC = () => {
                   <button
                     type="button"
                     onClick={() => setOpenIdx(isOpen ? null : idx)}
+                    aria-expanded={isOpen}
                     className="w-full text-left p-5 sm:p-6 flex items-center justify-between gap-4"
                   >
                     <span className="text-sm sm:text-base font-medium text-white">
                       {faq.q}
                     </span>
                     <ChevronDown
-                      className={`w-4 h-4 text-white/50 transition-transform duration-200 shrink-0 ${
+                      className={`w-4 h-4 text-white/50 transition-transform duration-500 [transition-timing-function:var(--ease-out)] shrink-0 ${
                         isOpen ? 'rotate-180 text-[#087CFF]' : ''
                       }`}
                     />
                   </button>
 
-                  {isOpen && (
-                    <div className="px-5 sm:px-6 pb-6 pt-1 text-xs sm:text-sm text-white/70 leading-relaxed border-t border-white/[0.04] animate-fade-in">
-                      {faq.a}
+                  {/* Altura anima de 0 até o conteúdo (grid 0fr → 1fr), sem salto na página */}
+                  <div
+                    className={`grid transition-[grid-template-rows,opacity] duration-500 [transition-timing-function:var(--ease-out)] ${
+                      isOpen ? 'grid-rows-[1fr] opacity-100' : 'grid-rows-[0fr] opacity-0'
+                    }`}
+                  >
+                    <div className="overflow-hidden min-h-0">
+                      <div className="px-5 sm:px-6 pb-6 pt-4 text-xs sm:text-sm text-white/70 leading-relaxed border-t border-white/[0.06]">
+                        {faq.a}
+                      </div>
                     </div>
-                  )}
+                  </div>
                 </div>
               );
             })}

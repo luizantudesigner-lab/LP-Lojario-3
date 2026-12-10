@@ -236,7 +236,7 @@ export const SystemFeaturesSection: React.FC = () => {
         <ScrollReveal cascade>
           <div className="max-w-3xl space-y-4">
             <div className="text-xs font-semibold tracking-[0.2em] text-[#087CFF] uppercase">O sistema da sua loja</div>
-            <h2 className="text-3xl sm:text-5xl font-semibold tracking-[-0.03em] text-[#F7F8FA] leading-[1.15]">
+            <h2 className="text-3xl sm:text-5xl font-semibold tracking-[-0.03em] text-[#F7F8FA] leading-[1.12] text-balance">
               Tudo o que a loja precisa para funcionar.{' '}
               <span className="text-white/60 font-normal">Num sistema só.</span>
             </h2>

@@ -27,7 +27,7 @@ export const SimplicitySection: React.FC = () => {
             <div className="text-xs font-semibold tracking-[0.2em] text-[#087CFF] uppercase">
               Feita para quem vive o comércio
             </div>
-            <h2 className="text-3xl sm:text-5xl font-semibold tracking-[-0.03em] text-[#F7F8FA] leading-[1.15]">
+            <h2 className="text-3xl sm:text-5xl font-semibold tracking-[-0.03em] text-[#F7F8FA] leading-[1.12] text-balance">
               Você não precisa entender de tecnologia.{' '}
               <span className="text-white/60 font-normal">Só da sua loja.</span>
             </h2>
@@ -39,19 +39,19 @@ export const SimplicitySection: React.FC = () => {
 
         {/* 3 Pillars: Pure Typography, Lines, and Negative Space */}
         <ScrollReveal delay={150}>
-          <div className="divide-y divide-white/[0.08] border-y border-white/[0.08]">
+          <div className="stagger-in divide-y divide-white/[0.08] border-y border-white/[0.08]">
             {pillars.map((p, idx) => (
               <div
                 key={idx}
-                className="py-10 sm:py-12 grid grid-cols-1 md:grid-cols-12 gap-4 items-baseline"
+                className="group py-8 sm:py-10 grid grid-cols-1 md:grid-cols-[4rem_minmax(0,0.9fr)_minmax(0,1.3fr)] gap-x-8 gap-y-2 items-baseline"
               >
-                <div className="md:col-span-2 text-xs font-mono text-[#087CFF] uppercase tracking-wider">
+                <div className="text-xs font-mono text-[#087CFF] uppercase tracking-wider">
                   0{idx + 1}
                 </div>
-                <div className="md:col-span-5 text-xl sm:text-2xl font-semibold text-white tracking-tight">
+                <div className="text-xl sm:text-2xl font-semibold text-white tracking-tight transition-transform duration-500 [transition-timing-function:var(--ease-out)] md:group-hover:translate-x-1">
                   {p.title}
                 </div>
-                <div className="md:col-span-5 text-sm sm:text-base text-white/60 leading-relaxed font-normal">
+                <div className="text-sm sm:text-base text-white/60 leading-relaxed font-normal">
                   {p.desc}
                 </div>
               </div>

@@ -37,7 +37,7 @@ export const Pricing: React.FC<PricingProps> = ({ onOpenAuth }) => {
             <div className="text-xs font-semibold tracking-[0.2em] text-[#087CFF] uppercase">
               Plano único
             </div>
-            <h2 className="text-3xl sm:text-5xl font-semibold tracking-[-0.03em] text-[#F7F8FA] leading-[1.15]">
+            <h2 className="text-3xl sm:text-5xl font-semibold tracking-[-0.03em] text-[#F7F8FA] leading-[1.12] text-balance">
               Uma equipe inteira de IA{' '}
               <span className="text-white/60 font-normal">por R$ 79,90 por mês.</span>
             </h2>
@@ -49,7 +49,8 @@ export const Pricing: React.FC<PricingProps> = ({ onOpenAuth }) => {
 
         {/* Pricing Glass Card */}
         <ScrollReveal delay={150}>
-          <GlassPanel className="p-7 sm:p-12 border border-white/12 shadow-[0_30px_80px_-20px_rgba(0,0,0,0.9)] max-w-2xl mx-auto space-y-8">
+          <div className="ring-glow max-w-2xl mx-auto rounded-2xl">
+          <GlassPanel className="p-7 sm:p-12 border border-white/12 shadow-[0_30px_80px_-20px_rgba(0,0,0,0.9)] space-y-8">
             <div className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-4 pb-6 border-b border-white/[0.08]">
               <div>
                 <div className="text-xl font-semibold text-white">
@@ -80,7 +81,7 @@ export const Pricing: React.FC<PricingProps> = ({ onOpenAuth }) => {
                 <div className="text-xs uppercase font-semibold text-[#087CFF] tracking-wider">
                   O sistema da loja
                 </div>
-                <div className="grid grid-cols-1 gap-2.5">
+                <div className="stagger-in grid grid-cols-1 gap-2.5">
                   {gestaoFeatures.map((feat, idx) => (
                     <div key={idx} className="flex items-start gap-2.5 text-xs sm:text-sm text-white/85">
                       <Check className="w-4 h-4 text-[#087CFF] shrink-0 mt-0.5 stroke-[2.5]" />
@@ -95,7 +96,7 @@ export const Pricing: React.FC<PricingProps> = ({ onOpenAuth }) => {
                 <div className="text-xs uppercase font-semibold text-[#087CFF] tracking-wider">
                   Sua equipe de IA
                 </div>
-                <div className="grid grid-cols-1 gap-2.5">
+                <div className="stagger-in grid grid-cols-1 gap-2.5">
                   {inteligenciaFeatures.map((feat, idx) => (
                     <div key={idx} className="flex items-start gap-2.5 text-xs sm:text-sm text-white/85">
                       <Check className="w-4 h-4 text-[#087CFF] shrink-0 mt-0.5 stroke-[2.5]" />
@@ -123,11 +124,16 @@ export const Pricing: React.FC<PricingProps> = ({ onOpenAuth }) => {
               >
                 Começar meus 7 dias grátis
               </button>
-              <div className="text-xs text-white/40">
-                Sem cartão no cadastro <span className="text-white/20">·</span> Cancele a qualquer momento <span className="text-white/20">·</span> Suporte em português
+              <div className="text-xs text-white/45 flex flex-wrap justify-center gap-x-2 gap-y-1">
+                <span className="whitespace-nowrap">Sem cartão no cadastro</span>
+                <span className="text-white/20" aria-hidden="true">·</span>
+                <span className="whitespace-nowrap">Cancele a qualquer momento</span>
+                <span className="text-white/20" aria-hidden="true">·</span>
+                <span className="whitespace-nowrap">Suporte em português</span>
               </div>
             </div>
           </GlassPanel>
+          </div>
         </ScrollReveal>
       </div>
     </section>

@@ -41,8 +41,8 @@ export const OwnerGuardSection: React.FC = () => {
             <div className="text-xs font-semibold tracking-[0.2em] text-[#087CFF] uppercase">
               Seu supervisor
             </div>
-            <h2 className="text-3xl sm:text-5xl font-semibold tracking-[-0.03em] text-[#F7F8FA] leading-[1.15]">
-              Cada desconto, cancelamento e fechamento de caixa, conferido.{' '}
+            <h2 className="text-3xl sm:text-5xl font-semibold tracking-[-0.03em] text-[#F7F8FA] leading-[1.12] text-balance">
+              Cada desconto e cancelamento, conferido.{' '}
               <span className="text-white/60 font-normal">Se algo sair do padrão, você fica sabendo.</span>
             </h2>
             <p className="text-base sm:text-lg text-white/65 leading-relaxed font-normal max-w-2xl">
@@ -66,7 +66,7 @@ export const OwnerGuardSection: React.FC = () => {
               </span>
             </div>
 
-            <div className="space-y-3">
+            <div className="stagger-in space-y-3">
               {events.map((ev, i) => {
                 const Icon = ev.icon;
                 return (

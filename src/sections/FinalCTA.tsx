@@ -25,7 +25,7 @@ export const FinalCTA: React.FC<FinalCTAProps> = ({ onOpenAuth }) => {
           <div className="text-xs font-semibold tracking-[0.2em] text-[#087CFF] uppercase mb-4">
             Comece hoje
           </div>
-          <h2 className="text-3xl sm:text-5xl font-semibold tracking-[-0.03em] text-[#F7F8FA] leading-[1.15]">
+          <h2 className="text-3xl sm:text-5xl font-semibold tracking-[-0.03em] text-[#F7F8FA] leading-[1.12] text-balance">
             Coloque a IA para trabalhar na sua loja.
           </h2>
         </ScrollReveal>
@@ -54,42 +54,45 @@ export const FinalCTA: React.FC<FinalCTAProps> = ({ onOpenAuth }) => {
             </button>
           </div>
 
-          <div className="text-xs text-white/40 pt-4 flex items-center justify-center gap-2">
-            <span>7 dias grátis para testar</span>
-            <span className="text-white/20">·</span>
-            <span>R$ 79,90/mês</span>
-            <span className="text-white/20">·</span>
-            <span>Sem cartão no cadastro</span>
+          <div className="text-xs text-white/45 pt-5 flex flex-wrap items-center justify-center gap-x-2 gap-y-1">
+            <span className="whitespace-nowrap">7 dias grátis para testar</span>
+            <span className="text-white/20" aria-hidden="true">·</span>
+            <span className="whitespace-nowrap">R$ 79,90/mês</span>
+            <span className="text-white/20" aria-hidden="true">·</span>
+            <span className="whitespace-nowrap">Sem cartão no cadastro</span>
           </div>
         </ScrollReveal>
       </div>
 
-      {/* Clean integrated subtle mockup representation */}
-      <ScrollReveal delay={250}>
-        <div className="max-w-4xl mx-auto mt-16 opacity-30 pointer-events-none transform perspective-1000 rotate-x-12 scale-95 [mask-image:linear-gradient(to_bottom,black_30%,transparent_90%)]">
-          <div className="liquid-glass rounded-3xl p-8 border border-white/12 space-y-4 text-left">
-            <div className="flex items-center justify-between border-b border-white/10 pb-3">
-              <div className="flex items-center gap-2">
-                <span className="w-2.5 h-2.5 rounded-full bg-white/20" />
-                <span className="w-2.5 h-2.5 rounded-full bg-white/20" />
-                <span className="w-2.5 h-2.5 rounded-full bg-white/20" />
-                <span className="text-xs text-white/60 font-mono ml-2">Lojario · sua equipe de IA</span>
-              </div>
-              <div className="text-xs text-emerald-400 font-medium">Operação Ativa</div>
+      {/* O time de IA "em serviço": fecha a página reforçando a promessa */}
+      <ScrollReveal delay={200}>
+        <div className="max-w-4xl mx-auto mt-16 sm:mt-20">
+          <div className="relative rounded-2xl sm:rounded-3xl liquid-glass border border-white/[0.1] p-4 sm:p-6 overflow-hidden">
+            <div className="beam-top" aria-hidden="true" />
+            <div className="flex items-center justify-between gap-3 pb-4 mb-4 border-b border-white/[0.07]">
+              <span className="text-xs font-semibold text-white/80">Sua equipe de IA</span>
+              <span className="flex items-center gap-1.5 text-[11px] font-medium text-emerald-400">
+                <span className="relative flex w-1.5 h-1.5">
+                  <span className="absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-60 animate-ping" />
+                  <span className="relative w-1.5 h-1.5 rounded-full bg-emerald-400" />
+                </span>
+                Todos trabalhando
+              </span>
             </div>
-            <div className="grid grid-cols-3 gap-4">
-              <div className="h-20 bg-white/[0.03] rounded-xl border border-white/[0.06] p-3 flex flex-col justify-between">
-                <span className="text-[10px] text-white/40 uppercase">Frente de caixa</span>
-                <span className="text-sm font-bold text-white">42 vendas</span>
-              </div>
-              <div className="h-20 bg-white/[0.03] rounded-xl border border-white/[0.06] p-3 flex flex-col justify-between">
-                <span className="text-[10px] text-white/40 uppercase">Estoque</span>
-                <span className="text-sm font-bold text-emerald-400">1.429 un sincronizadas</span>
-              </div>
-              <div className="h-20 bg-[#087CFF]/10 rounded-xl border border-[#087CFF]/20 p-3 flex flex-col justify-between">
-                <span className="text-[10px] text-[#087CFF] uppercase font-semibold">Ask Lojario</span>
-                <span className="text-xs text-white/90">3 prioridades do dia</span>
-              </div>
+            <div className="stagger-in grid grid-cols-2 sm:grid-cols-3 gap-2.5">
+              {[
+                ['Gerente de estoque', '3 itens para repor'],
+                ['Comprador', 'Lista pronta: R$ 2.940'],
+                ['Analista financeiro', 'R$ 4.820 parados'],
+                ['Relacionamento', '12 clientes para chamar'],
+                ['Supervisor', '1 desconto fora do padrão'],
+                ['Braço direito', 'Resumo do dia pronto'],
+              ].map(([role, status]) => (
+                <div key={role} className="p-3 sm:p-3.5 rounded-xl bg-white/[0.03] border border-white/[0.07] text-left">
+                  <div className="text-xs sm:text-sm font-semibold text-white leading-tight">{role}</div>
+                  <div className="text-[11px] sm:text-xs text-white/55 mt-1">{status}</div>
+                </div>
+              ))}
             </div>
           </div>
         </div>

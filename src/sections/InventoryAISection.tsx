@@ -4,6 +4,8 @@ import { GlassPanel } from '../components/GlassPanel';
 import { ScrollReveal } from '../components/ScrollReveal';
 import { Sparkles, AlertTriangle, ArrowRight } from 'lucide-react';
 
+const brl = (n: number) => n.toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+
 export const InventoryAISection: React.FC = () => {
   const [selectedProduct, setSelectedProduct] = useState({
     name: 'Camiseta Essential',
@@ -66,7 +68,7 @@ export const InventoryAISection: React.FC = () => {
             <div className="text-xs font-semibold tracking-[0.2em] text-[#087CFF] uppercase">
               Seu gerente de estoque
             </div>
-            <h2 className="text-3xl sm:text-5xl font-semibold tracking-[-0.03em] text-[#F7F8FA] leading-[1.15]">
+            <h2 className="text-3xl sm:text-5xl font-semibold tracking-[-0.03em] text-[#F7F8FA] leading-[1.12] text-balance">
               Ele calcula quando cada produto vai acabar{' '}
               <span className="text-white/60 font-normal">e te avisa a tempo de repor.</span>
             </h2>
@@ -92,8 +94,8 @@ export const InventoryAISection: React.FC = () => {
             </div>
 
             {/* Product List Table */}
-            <div className="overflow-x-auto">
-              <table className="w-full text-left text-xs">
+            <div className="overflow-x-auto -mx-1 px-1 scroll-fade-x">
+              <table className="w-full min-w-[620px] text-left text-xs [&_th]:whitespace-nowrap [&_th]:pr-4">
                 <thead>
                   <tr className="border-b border-white/[0.07] text-white/40 uppercase tracking-wider">
                     <th className="pb-3 font-medium">Produto</th>
@@ -104,7 +106,7 @@ export const InventoryAISection: React.FC = () => {
                     <th className="pb-3 font-medium text-right">Ritmo</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-white/[0.04]">
+                <tbody className="stagger-in divide-y divide-white/[0.04]">
                   {products.map((p) => {
                     const isSelected = selectedProduct.sku === p.sku;
                     const margin = (((p.price - p.cost) / p.price) * 100).toFixed(1);
@@ -123,8 +125,8 @@ export const InventoryAISection: React.FC = () => {
                         <td className="py-3.5">
                           <span className="font-semibold text-white">{p.stock} un</span>
                         </td>
-                        <td className="py-3.5 text-white/60">R$ {p.cost.toFixed(2)}</td>
-                        <td className="py-3.5 font-medium text-white">R$ {p.price.toFixed(2)}</td>
+                        <td className="py-3.5 text-white/60">R$ {brl(p.cost)}</td>
+                        <td className="py-3.5 font-medium text-white">R$ {brl(p.price)}</td>
                         <td className="py-3.5 text-emerald-400 font-mono">{margin}%</td>
                         <td className="py-3.5 text-right text-white/50">{p.salesRate}</td>
                       </tr>
