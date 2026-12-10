@@ -108,9 +108,9 @@ export const Pricing: React.FC<PricingProps> = ({ onOpenAuth }) => {
 
             {/* Fair Use Policy Transparency */}
             <div className="p-3.5 rounded-xl bg-white/[0.02] border border-white/[0.06] text-xs text-white/55 space-y-1">
-              <strong className="text-white/80 block">Você escolhe a IA que trabalha na sua loja:</strong>
+              <strong className="text-white/80 block">A IA já vem inclusa:</strong>
               <p>
-                Conecte o Gemini, do Google, e use sem pagar nada a mais. Se você tem um plano do ChatGPT ou do Claude, pode usar o seu.
+                Ela começa a trabalhar assim que você cria a conta. Não precisa de chave, de conta extra nem de plano de outra empresa de IA.
               </p>
             </div>
 
