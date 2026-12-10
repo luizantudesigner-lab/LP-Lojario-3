@@ -78,7 +78,7 @@ export const Hero: React.FC<HeroProps> = ({ onOpenAuth }) => {
             <span className="text-white/20">·</span>
             <span>R$ 79,90/mês</span>
             <span className="text-white/20 hidden sm:inline">·</span>
-            <span className="hidden sm:inline">Funciona com Gemini, ChatGPT e Claude</span>
+            <span className="hidden sm:inline">IA inclusa, sem configurar nada</span>
           </div>
         </ScrollReveal>
       </div>

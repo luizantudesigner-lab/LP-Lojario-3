@@ -57,7 +57,7 @@ export default function App() {
         {/* Simulador: quanto custa hoje o trabalho que a IA assume */}
         <SavingsSection />
 
-        {/* Como começa: assinar → conectar a IA → ela estuda a loja → trabalha */}
+        {/* Como começa: assinar → trazer os dados → a IA estuda a loja → trabalha */}
         <HowItStartsSection />
 
         {/* O sistema: recursos que funcionam sem IA (caixa, estoque, clientes, metas...) */}

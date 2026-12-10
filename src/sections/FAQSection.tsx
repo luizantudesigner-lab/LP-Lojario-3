@@ -16,8 +16,12 @@ export const FAQSection: React.FC = () => {
       a: 'Não. Você usa o sistema normalmente e conversa com a IA do seu jeito, em português, como falaria com um funcionário de confiança.',
     },
     {
-      q: 'Qual IA eu uso? Preciso pagar por ela?',
-      a: 'Você escolhe. O Gemini, do Google, pode ser usado sem custo. Se você já tem um plano do ChatGPT ou do Claude, pode conectar o seu. A conexão é feita uma vez, logo depois da assinatura.',
+      q: 'Preciso configurar ou pagar alguma IA?',
+      a: 'Não. A IA já vem inclusa na assinatura e começa a funcionar assim que você cria a conta. Não precisa de chave, de conta extra nem de plano de outra empresa.',
+    },
+    {
+      q: 'Já uso outro sistema. Vou ter que cadastrar tudo de novo?',
+      a: 'Não. Você importa produtos e clientes por planilha, que pode ser a exportação do seu sistema atual ou uma planilha sua. As colunas são reconhecidas automaticamente e você confere tudo antes de importar. Os produtos também podem entrar pelo XML da nota fiscal de compra.',
     },
     {
       q: 'Como a IA aprende sobre a minha loja?',
