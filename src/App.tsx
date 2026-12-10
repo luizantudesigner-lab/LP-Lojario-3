@@ -5,6 +5,7 @@
 
 import React, { useState } from 'react';
 import { Navbar } from './components/Navbar';
+import { useStaggerIn } from './lib/useStaggerIn';
 import { Hero } from './sections/Hero';
 import { RoutineOfASale } from './sections/RoutineOfASale';
 import { TeamSection } from './sections/TeamSection';
@@ -28,6 +29,7 @@ import { Footer } from './components/Footer';
 import { AuthModal } from './components/AuthModal';
 
 export default function App() {
+  useStaggerIn();
   const [authModalOpen, setAuthModalOpen] = useState(false);
   const [authMode, setAuthMode] = useState<'signup' | 'login'>('signup');
 

@@ -28,7 +28,7 @@ export const CompleteManagementSection: React.FC = () => {
             <div className="text-xs font-semibold tracking-[0.2em] text-[#087CFF] uppercase">
               Por dentro do sistema
             </div>
-            <h2 className="text-3xl sm:text-5xl font-semibold tracking-[-0.03em] text-[#F7F8FA] leading-[1.15]">
+            <h2 className="text-3xl sm:text-5xl font-semibold tracking-[-0.03em] text-[#F7F8FA] leading-[1.12] text-balance">
               Cada área da loja, organizada.
             </h2>
             <p className="text-base sm:text-lg text-white/65 leading-relaxed font-normal max-w-2xl">
@@ -63,7 +63,7 @@ export const CompleteManagementSection: React.FC = () => {
             </div>
 
             {/* Display Canvas with Locked Height to Prevent Layout Shift */}
-            <GlassPanel className="p-6 sm:p-9 border border-white/[0.12] shadow-[0_30px_90px_-20px_rgba(0,0,0,0.95)] min-h-[460px] flex flex-col justify-between">
+            <GlassPanel className="p-6 sm:p-9 border border-white/[0.12] shadow-[0_30px_90px_-20px_rgba(0,0,0,0.95)] min-h-[360px] flex flex-col justify-between">
               {/* Tab: Vendas */}
               {activeTab === 'vendas' && (
                 <div className="space-y-5 animate-fade-in">

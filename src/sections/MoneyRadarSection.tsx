@@ -3,6 +3,15 @@ import { TryFreeCTA } from '../components/TryFreeCTA';
 import { GlassPanel } from '../components/GlassPanel';
 import { ScrollReveal } from '../components/ScrollReveal';
 import { CircleDollarSign, Clock, AlertOctagon, TrendingDown } from 'lucide-react';
+import { AnimatedNumber } from '../components/AnimatedNumber';
+
+/** "R$ 4.820" ou "8 produtos" → número que conta até o valor quando aparece na tela. */
+const CountUp: React.FC<{ text: string }> = ({ text }) => {
+  const m = text.match(/^(\D*?)([\d.]+)(.*)$/);
+  if (!m) return <>{text}</>;
+  const value = Number(m[2].replace(/\./g, ''));
+  return <AnimatedNumber value={value} prefix={m[1]} suffix={m[3]} duration={1400} className="tabular-nums" />;
+};
 
 export const MoneyRadarSection: React.FC = () => {
   const radarItems = [
@@ -49,7 +58,7 @@ export const MoneyRadarSection: React.FC = () => {
             <div className="text-xs font-semibold tracking-[0.2em] text-[#087CFF] uppercase">
               Seu analista financeiro
             </div>
-            <h2 className="text-3xl sm:text-5xl font-semibold tracking-[-0.03em] text-[#F7F8FA] leading-[1.15]">
+            <h2 className="text-3xl sm:text-5xl font-semibold tracking-[-0.03em] text-[#F7F8FA] leading-[1.12] text-balance">
               Ele mostra quanto dinheiro está preso{' '}
               <span className="text-white/60 font-normal">e onde dá para recuperar.</span>
             </h2>
@@ -62,7 +71,7 @@ export const MoneyRadarSection: React.FC = () => {
         {/* Spacious Radar Composition */}
         <ScrollReveal delay={150}>
           <GlassPanel className="p-7 sm:p-10 border border-white/[0.12] shadow-[0_30px_80px_-20px_rgba(0,0,0,0.9)] space-y-8">
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div className="stagger-in grid grid-cols-1 md:grid-cols-2 gap-6">
               {radarItems.map((item, idx) => {
                 const Icon = item.icon;
                 return (
@@ -78,7 +87,7 @@ export const MoneyRadarSection: React.FC = () => {
                     </div>
 
                     <div className="text-3xl sm:text-4xl font-semibold text-white tracking-tight">
-                      {item.value}
+                      <CountUp text={item.value} />
                     </div>
 
                     <div className="space-y-1 pt-2 border-t border-white/[0.05]">

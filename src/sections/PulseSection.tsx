@@ -37,7 +37,7 @@ export const PulseSection: React.FC = () => {
             <div className="text-xs font-semibold tracking-[0.2em] text-[#087CFF] uppercase">
               Seu braço direito
             </div>
-            <h2 className="text-3xl sm:text-5xl font-semibold tracking-[-0.03em] text-[#F7F8FA] leading-[1.15]">
+            <h2 className="text-3xl sm:text-5xl font-semibold tracking-[-0.03em] text-[#F7F8FA] leading-[1.12] text-balance">
               Antes de abrir a loja,{' '}
               <span className="text-white/60 font-normal">você já sabe onde agir.</span>
             </h2>
@@ -71,7 +71,7 @@ export const PulseSection: React.FC = () => {
             </div>
 
             {/* 3 Clear Priority Points */}
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
+            <div className="stagger-in grid grid-cols-1 md:grid-cols-3 gap-5">
               {priorities.map((item) => (
                 <div
                   key={item.num}

@@ -62,7 +62,7 @@ export const HowItStartsSection: React.FC = () => {
         <ScrollReveal cascade>
           <div className="max-w-3xl space-y-4">
             <div className="text-xs font-semibold tracking-[0.2em] text-[#087CFF] uppercase">Como começa</div>
-            <h2 className="text-3xl sm:text-5xl font-semibold tracking-[-0.03em] text-[#F7F8FA] leading-[1.15]">
+            <h2 className="text-3xl sm:text-5xl font-semibold tracking-[-0.03em] text-[#F7F8FA] leading-[1.12] text-balance">
               Assine, conecte sua IA{' '}
               <span className="text-white/60 font-normal">e ela começa a conhecer sua loja.</span>
             </h2>
@@ -137,7 +137,7 @@ export const HowItStartsSection: React.FC = () => {
             </div>
 
             {/* Painel visual de cada etapa */}
-            <GlassPanel className="lg:col-span-7 p-5 sm:p-7 border border-white/[0.12] shadow-[0_25px_60px_-15px_rgba(0,0,0,0.85)] min-h-[380px]">
+            <GlassPanel className="lg:col-span-7 p-5 sm:p-7 border border-white/[0.12] shadow-[0_25px_60px_-15px_rgba(0,0,0,0.85)] min-h-[380px] flex flex-col">
               <div className="flex items-center justify-between pb-4 border-b border-white/[0.07] mb-5">
                 <div className="flex items-center gap-2.5">
                   <span className="w-2 h-2 rounded-full bg-[#087CFF]" />
@@ -218,10 +218,10 @@ export const HowItStartsSection: React.FC = () => {
                   </motion.div>
                 )}
               </AnimatePresence>
+              <p className="mt-auto pt-6 text-[11px] text-white/35">Números ilustrativos de uma loja de exemplo.</p>
             </GlassPanel>
           </div>
         </ScrollReveal>
-        <p className="text-[11px] text-white/35">Números ilustrativos de uma loja de exemplo.</p>
         <TryFreeCTA />
       </div>
     </section>

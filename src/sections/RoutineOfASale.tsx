@@ -57,7 +57,7 @@ export const RoutineOfASale: React.FC = () => {
             <div className="text-xs font-semibold tracking-[0.2em] text-[#087CFF] uppercase">
               Como a IA aprende
             </div>
-            <h2 className="text-3xl sm:text-5xl font-semibold tracking-[-0.03em] text-[#F7F8FA] leading-[1.15]">
+            <h2 className="text-3xl sm:text-5xl font-semibold tracking-[-0.03em] text-[#F7F8FA] leading-[1.12] text-balance">
               Você vende.{' '}
               <span className="text-white/60 font-normal">A IA cuida do resto.</span>
             </h2>
@@ -135,7 +135,7 @@ export const RoutineOfASale: React.FC = () => {
             </div>
 
             {/* Continuous Unified Canvas Display (No layout shifts: uniform height) */}
-            <GlassPanel className="p-6 sm:p-8 border border-white/[0.12] shadow-[0_25px_60px_-15px_rgba(0,0,0,0.85)] min-h-[380px] flex flex-col justify-between">
+            <GlassPanel className="p-6 sm:p-8 border border-white/[0.12] shadow-[0_25px_60px_-15px_rgba(0,0,0,0.85)] min-h-[290px] flex flex-col justify-between">
               {/* Dynamic Step Content */}
               <div>
                 {/* Step indicator header inside mockup */}

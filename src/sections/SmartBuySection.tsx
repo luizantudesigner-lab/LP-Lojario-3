@@ -4,6 +4,8 @@ import { GlassPanel } from '../components/GlassPanel';
 import { ScrollReveal } from '../components/ScrollReveal';
 import { Sparkles, ArrowRight, Check } from 'lucide-react';
 
+const brl = (n: number) => n.toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+
 export const SmartBuySection: React.FC = () => {
   const [isReviewing, setIsReviewing] = useState<boolean>(false);
   const [isApproved, setIsApproved] = useState<boolean>(false);
@@ -26,7 +28,7 @@ export const SmartBuySection: React.FC = () => {
             <div className="text-xs font-semibold tracking-[0.2em] text-[#087CFF] uppercase">
               Seu comprador
             </div>
-            <h2 className="text-3xl sm:text-5xl font-semibold tracking-[-0.03em] text-[#F7F8FA] leading-[1.15]">
+            <h2 className="text-3xl sm:text-5xl font-semibold tracking-[-0.03em] text-[#F7F8FA] leading-[1.12] text-balance">
               Diga quanto pode gastar.{' '}
               <span className="text-white/60 font-normal">Ele monta a lista de compras.</span>
             </h2>
@@ -72,8 +74,8 @@ export const SmartBuySection: React.FC = () => {
 
             {/* Simplified Table */}
             <div className="rounded-xl border border-white/[0.07] bg-white/[0.02] p-5 space-y-4">
-              <div className="overflow-x-auto">
-                <table className="w-full text-left text-xs">
+              <div className="overflow-x-auto -mx-1 px-1 scroll-fade-x">
+                <table className="w-full min-w-[600px] text-left text-xs [&_th]:whitespace-nowrap [&_th]:pr-4">
                   <thead>
                     <tr className="border-b border-white/[0.06] text-white/40 uppercase tracking-wider text-[10px]">
                       <th className="pb-3 font-medium">Produto</th>
@@ -82,7 +84,7 @@ export const SmartBuySection: React.FC = () => {
                       <th className="pb-3 font-medium text-right">Subtotal estimado</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-white/[0.04]">
+                  <tbody className="stagger-in divide-y divide-white/[0.04]">
                     {suggestionItems.map((item, idx) => (
                       <tr key={idx} className="hover:bg-white/[0.02] transition-colors">
                         <td className="py-3 font-medium text-white">{item.name}</td>
@@ -91,7 +93,7 @@ export const SmartBuySection: React.FC = () => {
                         </td>
                         <td className="py-3 text-white/50 text-[11px]">{item.reason}</td>
                         <td className="py-3 text-right font-mono text-white">
-                          R$ {item.total.toFixed(2)}
+                          R$ {brl(item.total)}
                         </td>
                       </tr>
                     ))}
@@ -104,7 +106,7 @@ export const SmartBuySection: React.FC = () => {
                 <div>
                   <div className="text-xs text-white/50">Investimento estimado:</div>
                   <div className="text-xl sm:text-2xl font-bold text-emerald-400">
-                    R$ {estimatedTotal.toFixed(2)}
+                    R$ {brl(estimatedTotal)}
                   </div>
                   <div className="text-[11px] text-white/40 mt-0.5">
                     Sobram R$ 60,00 de reserva do seu orçamento de R$ 3.000.

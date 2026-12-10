@@ -56,7 +56,7 @@ export const CustomersAISection: React.FC = () => {
             <div className="text-xs font-semibold tracking-[0.2em] text-[#087CFF] uppercase">
               Seu relacionamento com clientes
             </div>
-            <h2 className="text-3xl sm:text-5xl font-semibold tracking-[-0.03em] text-[#F7F8FA] leading-[1.15]">
+            <h2 className="text-3xl sm:text-5xl font-semibold tracking-[-0.03em] text-[#F7F8FA] leading-[1.12] text-balance">
               Ele descobre quem parou de comprar{' '}
               <span className="text-white/60 font-normal">e escreve a mensagem para trazer de volta.</span>
             </h2>
@@ -80,8 +80,8 @@ export const CustomersAISection: React.FC = () => {
                     <span className="text-xs text-white/40">482 clientes na base</span>
                   </div>
 
-                  <div className="overflow-x-auto mt-3">
-                    <table className="w-full text-left text-xs">
+                  <div className="overflow-x-auto mt-3 -mx-1 px-1 scroll-fade-x">
+                    <table className="w-full min-w-[520px] text-left text-xs [&_th]:whitespace-nowrap [&_th]:pr-4">
                       <thead>
                         <tr className="border-b border-white/[0.06] text-white/40 uppercase tracking-wider text-[10px]">
                           <th className="pb-2.5 font-medium">Nome / Telefone</th>
@@ -91,7 +91,7 @@ export const CustomersAISection: React.FC = () => {
                           <th className="pb-2.5 font-medium text-right">Pontos</th>
                         </tr>
                       </thead>
-                      <tbody className="divide-y divide-white/[0.04]">
+                      <tbody className="stagger-in divide-y divide-white/[0.04]">
                         {customers.map((c, i) => (
                           <tr key={i} className="hover:bg-white/[0.02] transition-colors">
                             <td className="py-3 pr-3">
