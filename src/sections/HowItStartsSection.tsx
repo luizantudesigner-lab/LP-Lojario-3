@@ -10,7 +10,7 @@ const steps = [
   {
     icon: CreditCard,
     title: 'Assine a Lojario',
-    desc: 'Crie sua conta e teste por 7 dias grátis. O sistema e a IA já vêm prontos e ligados, sem configurar nada.',
+    desc: 'Escolha seu plano e comece com desconto no primeiro mês. O sistema e a IA já vêm prontos e ligados, sem configurar nada.',
   },
   {
     icon: FileSpreadsheet,
@@ -146,12 +146,12 @@ export const HowItStartsSection: React.FC = () => {
                     <div className="p-5 rounded-2xl bg-white/[0.03] border border-white/[0.08] space-y-4">
                       <div className="flex items-baseline justify-between">
                         <div>
-                          <div className="text-sm font-semibold text-white">Plano Lojario</div>
+                          <div className="text-sm font-semibold text-white">Plano Essencial</div>
                           <div className="text-xs text-white/50">Sistema completo + equipe de IA</div>
                         </div>
                         <div className="text-right">
-                          <div className="text-xl font-bold text-white tabular-nums">R$ 79,90<span className="text-xs text-white/50 font-normal">/mês</span></div>
-                          <div className="text-[11px] text-emerald-400">7 dias grátis</div>
+                          <div className="text-xl font-bold text-white tabular-nums">R$ 49,90<span className="text-xs text-white/50 font-normal"> no 1º mês</span></div>
+                          <div className="text-[11px] text-emerald-400">Depois R$ 129,90/mês</div>
                         </div>
                       </div>
                       {['Caixa e estoque prontos', 'Equipe de IA já ligada', 'Acesso pelo celular e computador'].map((t, i) => (

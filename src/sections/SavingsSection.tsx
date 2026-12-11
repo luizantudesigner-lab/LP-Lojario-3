@@ -5,7 +5,7 @@ import { Boxes, ShoppingBag, Landmark, HeartHandshake, ShieldCheck, BarChart3, C
 import { ScrollReveal } from '../components/ScrollReveal';
 import { GlassPanel } from '../components/GlassPanel';
 
-const PRICE = 79.9;
+const PRICE = 129.9; // preço normal do plano Essencial (sem o desconto do 1º mês)
 const WEEKS_PER_MONTH = 4.3;
 
 const tasks = [

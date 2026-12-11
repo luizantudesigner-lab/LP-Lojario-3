@@ -12,6 +12,22 @@ export const FAQSection: React.FC = () => {
       a: 'É o sistema da sua loja (caixa, estoque, clientes e gestão) com uma equipe de inteligência artificial trabalhando dentro dele. A IA acompanha a operação, faz as análises que tomariam horas e te diz o que precisa de atenção.',
     },
     {
+      q: 'Quais são os planos?',
+      a: 'São dois, com o mesmo sistema completo e a mesma equipe de IA. O Essencial custa R$ 49,90 no primeiro mês e depois R$ 129,90 por mês, com um limite mensal de uso da IA pensado para a rotina de uma loja. O Ilimitado custa R$ 79,90 no primeiro mês e depois R$ 199,90 por mês, com uso de IA sem limite, para quem quer conversar com ela o dia todo.',
+    },
+    {
+      q: 'Por que não tem teste grátis?',
+      a: 'Porque a IA já trabalha de verdade desde o primeiro dia, estudando sua loja e analisando seus números, e isso tem custo. Em vez de um teste, o primeiro mês sai com desconto: R$ 49,90 no Essencial e R$ 79,90 no Ilimitado. Se não fizer sentido para a sua loja, você cancela quando quiser.',
+    },
+    {
+      q: 'O que conta como uso de IA no plano Essencial?',
+      a: 'As perguntas que você faz para a IA e as análises que ela prepara para você ao longo do mês. O sistema da loja — caixa, estoque, clientes, metas e relatórios — não tem limite em nenhum plano. Se a sua loja usa a IA o tempo todo, o plano Ilimitado sai mais em conta.',
+    },
+    {
+      q: 'Posso cancelar quando quiser?',
+      a: 'Pode. Não há fidelidade nem multa: você cancela a assinatura e mantém o acesso até o fim do período já pago.',
+    },
+    {
       q: 'Preciso entender de inteligência artificial para usar?',
       a: 'Não. Você usa o sistema normalmente e conversa com a IA do seu jeito, em português, como falaria com um funcionário de confiança.',
     },
