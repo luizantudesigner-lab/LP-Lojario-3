@@ -52,7 +52,7 @@ export const Hero: React.FC<HeroProps> = ({ onOpenAuth }) => {
 
         <ScrollReveal onMount delay={750}>
           <p className="text-base sm:text-lg text-white/60 max-w-2xl mx-auto font-normal leading-relaxed text-balance">
-            O sistema completo da sua loja, com uma IA que faz o trabalho de vários funcionários: avisa o que vai acabar, monta a lista de compras, mostra onde o dinheiro está parado e confere cada desconto no caixa. Tudo por R$ 79,90 por mês.
+            O sistema completo da sua loja, com uma IA que faz o trabalho de vários funcionários: avisa o que vai acabar, monta a lista de compras, mostra onde o dinheiro está parado e confere cada desconto no caixa. Comece por R$ 49,90 no primeiro mês.
           </p>
         </ScrollReveal>
 
@@ -62,7 +62,7 @@ export const Hero: React.FC<HeroProps> = ({ onOpenAuth }) => {
               onClick={() => onOpenAuth('signup')}
               className="btn-primary w-full sm:w-auto px-7 py-3.5 rounded-xl bg-[#087CFF] hover:bg-[#2B92FF] text-white font-medium text-sm sm:text-base shadow-[0_12px_28px_-6px_rgba(8,124,255,0.45)] hover:shadow-[0_18px_40px_-6px_rgba(8,124,255,0.65)] whitespace-nowrap"
             >
-              Começar grátis
+              Começar por R$ 49,90
             </button>
             <a
               href="#seu-time"
@@ -74,9 +74,9 @@ export const Hero: React.FC<HeroProps> = ({ onOpenAuth }) => {
           </div>
 
           <div className="text-xs text-white/45 tracking-wide pt-4 flex items-center justify-center gap-2">
-            <span>7 dias grátis para testar</span>
+            <span>Primeiro mês com desconto</span>
             <span className="text-white/20">·</span>
-            <span>R$ 79,90/mês</span>
+            <span>Depois a partir de R$ 129,90/mês</span>
             <span className="text-white/20 hidden sm:inline">·</span>
             <span className="hidden sm:inline">IA inclusa, sem configurar nada</span>
           </div>

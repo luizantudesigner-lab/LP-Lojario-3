@@ -60,7 +60,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({
             </h3>
             <p className="text-sm text-white/60">
               {mode === 'signup'
-                ? 'Seus 7 dias grátis começaram. Redirecionando para o painel da sua loja...'
+                ? 'Conta criada. Redirecionando para o painel da sua loja...'
                 : 'Conectando à sua conta Lojario...'}
             </p>
           </div>
@@ -71,11 +71,11 @@ export const AuthModal: React.FC<AuthModalProps> = ({
                 Lojario
               </div>
               <h2 className="text-2xl font-medium tracking-tight text-white">
-                {mode === 'signup' ? 'Comece seus 7 dias grátis' : 'Entrar na Lojario'}
+                {mode === 'signup' ? 'Comece por R$ 49,90 no primeiro mês' : 'Entrar na Lojario'}
               </h2>
               <p className="text-xs text-white/60 mt-1.5">
                 {mode === 'signup'
-                  ? 'Depois, R$ 79,90/mês. Cancele quando quiser sem burocracia.'
+                  ? 'Plano Essencial: depois do primeiro mês, R$ 129,90/mês. Cancele quando quiser, sem burocracia.'
                   : 'Acesse o painel de inteligência da sua loja.'}
               </p>
             </div>
@@ -147,7 +147,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({
                 type="submit"
                 className="btn-primary w-full mt-2 py-3 px-4 rounded-lg bg-[#1A8CFF] hover:bg-[#3B9DFF] text-white text-sm font-medium transition-colors shadow-[0_10px_25px_-5px_rgba(26,140,255,0.4)] whitespace-nowrap"
               >
-                {mode === 'signup' ? 'Iniciar teste de 7 dias' : 'Entrar no sistema'}
+                {mode === 'signup' ? 'Criar minha conta' : 'Entrar no sistema'}
               </button>
             </form>
 
@@ -171,7 +171,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({
                     onClick={() => setMode('signup')}
                     className="text-[#1A8CFF] hover:underline font-medium"
                   >
-                    Testar grátis por 7 dias
+                    Começar por R$ 49,90
                   </button>
                 </span>
               )}

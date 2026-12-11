@@ -67,7 +67,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenAuth }) => {
             onClick={() => onOpenAuth('signup')}
             className="btn-primary text-xs sm:text-sm font-medium text-white bg-[#1A8CFF] hover:bg-[#3B9DFF] px-4 py-2 rounded-xl transition-all duration-150 shadow-[0_8px_20px_-6px_rgba(26,140,255,0.4)] whitespace-nowrap"
           >
-            Começar grátis
+            Começar por R$ 49,90
           </button>
         </div>
 
@@ -125,7 +125,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenAuth }) => {
               }}
               className="btn-primary w-full py-2.5 rounded-lg text-sm font-medium text-white bg-[#1A8CFF] hover:bg-[#3B9DFF] transition-colors"
             >
-              Começar grátis
+              Começar por R$ 49,90
             </button>
           </div>
         </div>

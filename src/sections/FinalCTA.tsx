@@ -43,7 +43,7 @@ export const FinalCTA: React.FC<FinalCTAProps> = ({ onOpenAuth }) => {
               onClick={() => onOpenAuth('signup')}
               className="btn-primary w-full sm:w-auto px-8 py-4 rounded-xl bg-[#087CFF] hover:bg-[#2B92FF] text-white font-semibold text-base transition-all duration-200 shadow-[0_12px_28px_-6px_rgba(8,124,255,0.45)] hover:shadow-[0_16px_36px_-6px_rgba(8,124,255,0.6)] active:scale-[0.99] whitespace-nowrap"
             >
-              Começar grátis
+              Começar por R$ 49,90
             </button>
             <button
               type="button"
@@ -55,11 +55,11 @@ export const FinalCTA: React.FC<FinalCTAProps> = ({ onOpenAuth }) => {
           </div>
 
           <div className="text-xs text-white/45 pt-5 flex flex-wrap items-center justify-center gap-x-2 gap-y-1">
-            <span className="whitespace-nowrap">7 dias grátis para testar</span>
+            <span className="whitespace-nowrap">Primeiro mês com desconto</span>
             <span className="text-white/20" aria-hidden="true">·</span>
-            <span className="whitespace-nowrap">R$ 79,90/mês</span>
+            <span className="whitespace-nowrap">Depois a partir de R$ 129,90/mês</span>
             <span className="text-white/20" aria-hidden="true">·</span>
-            <span className="whitespace-nowrap">Sem cartão no cadastro</span>
+            <span className="whitespace-nowrap">Cancele quando quiser</span>
           </div>
         </ScrollReveal>
       </div>

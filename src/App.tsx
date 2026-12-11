@@ -96,13 +96,13 @@ export default function App() {
         {/* 12. Simplicidade: Você não precisa entender de tecnologia para entender sua loja */}
         <SimplicitySection />
 
-        {/* 13. Preço: R$ 79,90/mês, 7 dias grátis, Gestão + Inteligência unificadas */}
+        {/* 13. Preço: Essencial R$ 49,90 no 1º mês (depois R$ 129,90) e Ilimitado R$ 79,90 no 1º mês (depois R$ 199,90) */}
         <Pricing onOpenAuth={handleOpenAuth} />
 
         {/* 14. Perguntas Frequentes: FAQ com 8 respostas claras */}
         <FAQSection />
 
-        {/* 15. CTA Final: Começar grátis */}
+        {/* 15. CTA Final: Começar por R$ 49,90 */}
         <FinalCTA onOpenAuth={handleOpenAuth} />
       </main>
 
