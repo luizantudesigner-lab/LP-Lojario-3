@@ -58,12 +58,12 @@ export const Hero: React.FC<HeroProps> = ({ onOpenAuth }) => {
 
         <ScrollReveal onMount delay={900}>
           <div className="pt-2 flex flex-col sm:flex-row items-center justify-center gap-3.5">
-            <button
-              onClick={() => onOpenAuth('signup')}
-              className="btn-primary w-full sm:w-auto px-7 py-3.5 rounded-xl bg-[#087CFF] hover:bg-[#2B92FF] text-white font-medium text-sm sm:text-base shadow-[0_12px_28px_-6px_rgba(8,124,255,0.45)] hover:shadow-[0_18px_40px_-6px_rgba(8,124,255,0.65)] whitespace-nowrap"
+            <a
+              href="#preco"
+              className="btn-primary w-full sm:w-auto px-7 py-3.5 text-center rounded-xl bg-[#087CFF] hover:bg-[#2B92FF] text-white font-medium text-sm sm:text-base shadow-[0_12px_28px_-6px_rgba(8,124,255,0.45)] hover:shadow-[0_18px_40px_-6px_rgba(8,124,255,0.65)] whitespace-nowrap"
             >
               Começar por R$ 49,90
-            </button>
+            </a>
             <a
               href="#seu-time"
               className="group w-full sm:w-auto px-6 py-3.5 rounded-xl liquid-glass-interactive text-white/80 hover:text-white font-medium text-sm sm:text-base text-center whitespace-nowrap flex items-center justify-center gap-2"
