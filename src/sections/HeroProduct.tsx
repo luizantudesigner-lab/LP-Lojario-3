@@ -15,7 +15,7 @@ const brl = (n: number) => n.toLocaleString('pt-BR', { minimumFractionDigits: 2,
 /** Valor em reais que "rola" até o novo número em vez de trocar de uma vez. */
 const RollingMoney: React.FC<{ value: number; className?: string }> = ({ value, className }) => {
   const mv = useMotionValue(value);
-  const spring = useSpring(mv, { stiffness: 140, damping: 24 });
+  const spring = useSpring(mv, { stiffness: 320, damping: 36, restDelta: 0.01 });
   const text = useTransform(spring, (v) => `R$ ${brl(v)}`);
   useEffect(() => mv.set(value), [value, mv]);
   return <motion.span className={`tabular-nums ${className ?? ''}`}>{text}</motion.span>;
