@@ -38,20 +38,18 @@ export const FinalCTA: React.FC<FinalCTAProps> = ({ onOpenAuth }) => {
 
         <ScrollReveal delay={180}>
           <div className="pt-2 flex flex-col sm:flex-row items-center justify-center gap-3.5">
-            <button
-              type="button"
-              onClick={() => onOpenAuth('signup')}
-              className="btn-primary w-full sm:w-auto px-8 py-4 rounded-xl bg-[#087CFF] hover:bg-[#2B92FF] text-white font-semibold text-base transition-all duration-200 shadow-[0_12px_28px_-6px_rgba(8,124,255,0.45)] hover:shadow-[0_16px_36px_-6px_rgba(8,124,255,0.6)] active:scale-[0.99] whitespace-nowrap"
+            <a
+              href="#preco"
+              className="btn-primary w-full sm:w-auto px-8 py-4 text-center rounded-xl bg-[#087CFF] hover:bg-[#2B92FF] text-white font-semibold text-base transition-all duration-200 shadow-[0_12px_28px_-6px_rgba(8,124,255,0.45)] hover:shadow-[0_16px_36px_-6px_rgba(8,124,255,0.6)] active:scale-[0.99] whitespace-nowrap"
             >
               Começar por R$ 49,90
-            </button>
-            <button
-              type="button"
-              onClick={() => onOpenAuth('login')}
-              className="w-full sm:w-auto px-6 py-4 rounded-xl liquid-glass-interactive text-white/80 hover:text-white font-medium text-base text-center transition-all duration-200 whitespace-nowrap"
+            </a>
+            <a
+              href="https://painel.lojario.com/"
+              className="w-full sm:w-auto px-6 py-4 text-center rounded-xl liquid-glass-interactive text-white/80 hover:text-white font-medium text-base text-center transition-all duration-200 whitespace-nowrap"
             >
               Entrar
-            </button>
+            </a>
           </div>
 
           <div className="text-xs text-white/45 pt-5 flex flex-wrap items-center justify-center gap-x-2 gap-y-1">
