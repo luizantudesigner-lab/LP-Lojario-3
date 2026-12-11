@@ -57,12 +57,12 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenAuth }) => {
 
         {/* Desktop Actions */}
         <div className="hidden md:flex items-center gap-4 shrink-0">
-          <button
-            onClick={() => onOpenAuth('login')}
+          <a
+            href="https://painel.lojario.com/"
             className="text-sm font-medium text-white/70 hover:text-white transition-colors px-2 py-1 whitespace-nowrap"
           >
             Entrar
-          </button>
+          </a>
           <a
             href="#preco"
             className="btn-primary text-xs sm:text-sm font-medium text-white bg-[#1A8CFF] hover:bg-[#3B9DFF] px-4 py-2 rounded-xl transition-all duration-150 shadow-[0_8px_20px_-6px_rgba(26,140,255,0.4)] whitespace-nowrap"
@@ -109,15 +109,13 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenAuth }) => {
             ))}
           </nav>
           <div className="pt-4 border-t border-white/10 flex flex-col gap-3">
-            <button
-              onClick={() => {
-                setMobileMenuOpen(false);
-                onOpenAuth('login');
-              }}
+            <a
+              href="https://painel.lojario.com/"
+              onClick={() => setMobileMenuOpen(false)}
               className="w-full py-2.5 rounded-lg text-sm font-medium text-white/80 hover:text-white bg-white/[0.04] transition-colors"
             >
               Entrar
-            </button>
+            </a>
             <a
               href="#preco"
               onClick={() => setMobileMenuOpen(false)}

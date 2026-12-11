@@ -44,13 +44,12 @@ export const FinalCTA: React.FC<FinalCTAProps> = ({ onOpenAuth }) => {
             >
               Começar por R$ 49,90
             </a>
-            <button
-              type="button"
-              onClick={() => onOpenAuth('login')}
-              className="w-full sm:w-auto px-6 py-4 rounded-xl liquid-glass-interactive text-white/80 hover:text-white font-medium text-base text-center transition-all duration-200 whitespace-nowrap"
+            <a
+              href="https://painel.lojario.com/"
+              className="w-full sm:w-auto px-6 py-4 text-center rounded-xl liquid-glass-interactive text-white/80 hover:text-white font-medium text-base text-center transition-all duration-200 whitespace-nowrap"
             >
               Entrar
-            </button>
+            </a>
           </div>
 
           <div className="text-xs text-white/45 pt-5 flex flex-wrap items-center justify-center gap-x-2 gap-y-1">
