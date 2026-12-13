@@ -1,11 +1,12 @@
 import React from 'react';
 import { ScrollReveal } from '../components/ScrollReveal';
+import { VimeoPlayer } from '../components/VimeoPlayer';
 import { Check } from 'lucide-react';
 
 /**
  * Plano Intelligence: chat com o Lio que executa campanhas completas.
- * Vídeo vertical e poster vivem em public/ (intelligence-lojario.mp4 e
- * intelligence-poster.jpg), servidos pelo próprio domínio da LP.
+ * Vídeo vertical hospedado no Vimeo (1254938981), autoplay mudo ao entrar
+ * na tela com botão "Ativar o som" que reinicia com áudio e controles.
  */
 export const IntelligenceSection: React.FC = () => {
   const vantagens = [
@@ -23,16 +24,11 @@ export const IntelligenceSection: React.FC = () => {
         {/* Vídeo vertical */}
         <ScrollReveal>
           <div className="relative mx-auto w-full max-w-[340px] lg:max-w-none rounded-[2rem] border border-white/10 bg-[#0F1115] shadow-[0_24px_80px_-24px_rgba(8,124,255,0.4)] overflow-hidden">
-            <video
-              className="block w-full aspect-[9/16] bg-black"
-              controls
-              preload="metadata"
-              playsInline
-              poster="/intelligence-poster.jpg"
-            >
-              <source src="/intelligence-lojario.mp4" type="video/mp4" />
-              Seu navegador não suporta vídeo. Acesse lojario.com para conhecer a Lojário.
-            </video>
+            <VimeoPlayer
+              videoId="1254938981"
+              title="Lojario Intelligence: o Lio montando uma campanha"
+              className="aspect-[9/16] w-full"
+            />
           </div>
         </ScrollReveal>
 

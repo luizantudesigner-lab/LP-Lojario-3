@@ -1,11 +1,12 @@
 import React from 'react';
 import { ScrollReveal } from '../components/ScrollReveal';
 import { RevealText } from '../components/RevealText';
+import { VimeoPlayer } from '../components/VimeoPlayer';
 
 /**
  * VSL de 1 minuto: frente de caixa, estoque, clientes, IA e oferta.
- * O arquivo de vídeo e o poster vivem em public/ (vsl-lojario.mp4 e
- * vsl-poster.jpg) e são servidos pelo próprio domínio da LP.
+ * Vídeo hospedado no Vimeo (1254938818), autoplay mudo ao entrar na tela
+ * com botão "Ativar o som" que reinicia com áudio.
  */
 export const VSLSection: React.FC = () => {
   return (
@@ -32,16 +33,11 @@ export const VSLSection: React.FC = () => {
 
         <ScrollReveal delay={200}>
           <div className="relative rounded-2xl border border-white/10 bg-[#0F1115] shadow-[0_24px_80px_-24px_rgba(8,124,255,0.35)] overflow-hidden">
-            <video
-              className="block w-full aspect-video bg-black"
-              controls
-              preload="metadata"
-              playsInline
-              poster="/vsl-poster.jpg"
-            >
-              <source src="/vsl-lojario.mp4" type="video/mp4" />
-              Seu navegador não suporta vídeo. Acesse lojario.com para conhecer a Lojário.
-            </video>
+            <VimeoPlayer
+              videoId="1254938818"
+              title="Lojário funcionando em 1 minuto"
+              className="aspect-video w-full"
+            />
           </div>
         </ScrollReveal>
 
