@@ -23,6 +23,7 @@ import { SmartBuySection } from './sections/SmartBuySection';
 import { OwnerGuardSection } from './sections/OwnerGuardSection';
 import { CompleteManagementSection } from './sections/CompleteManagementSection';
 import { SimplicitySection } from './sections/SimplicitySection';
+import { IntelligenceSection } from './sections/IntelligenceSection';
 import { Pricing } from './sections/Pricing';
 import { FAQSection } from './sections/FAQSection';
 import { FinalCTA } from './sections/FinalCTA';
@@ -100,7 +101,10 @@ export default function App() {
         {/* 12. Simplicidade: Você não precisa entender de tecnologia para entender sua loja */}
         <SimplicitySection />
 
-        {/* 13. Preço: Essencial R$ 49,90 no 1º mês (depois R$ 129,90) e Ilimitado R$ 79,90 no 1º mês (depois R$ 199,90) */}
+        {/* 13. Intelligence: departamento de estratégia e marketing com o Lio */}
+        <IntelligenceSection />
+
+        {/* 14. Preço: Essencial R$ 49,90→R$ 89,90, Pro R$ 79,90→R$ 149,90 (destaque), Intelligence R$ 189,90→R$ 299,90 */}
         <Pricing onOpenAuth={handleOpenAuth} />
 
         {/* 14. Perguntas Frequentes: FAQ com 8 respostas claras */}

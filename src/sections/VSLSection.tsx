@@ -54,7 +54,7 @@ export const VSLSection: React.FC = () => {
               Começar por R$ 49,90
             </a>
             <div className="text-xs text-white/45 tracking-wide">
-              Primeiro mês com desconto · Depois a partir de R$ 129,90/mês · Sem fidelidade
+              Primeiro mês com desconto · Depois a partir de R$ 89,90/mês · Sem fidelidade
             </div>
           </div>
         </ScrollReveal>

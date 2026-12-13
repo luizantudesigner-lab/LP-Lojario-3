@@ -75,7 +75,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({
               </h2>
               <p className="text-xs text-white/60 mt-1.5">
                 {mode === 'signup'
-                  ? 'Plano Essencial: depois do primeiro mês, R$ 129,90/mês. Cancele quando quiser, sem burocracia.'
+                  ? 'Plano Essencial: depois do primeiro mês, R$ 89,90/mês. Cancele quando quiser, sem burocracia.'
                   : 'Acesse o painel de inteligência da sua loja.'}
               </p>
             </div>

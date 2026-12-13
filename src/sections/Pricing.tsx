@@ -10,21 +10,42 @@ interface PricingProps {
 const plans = [
   {
     name: 'Essencial',
-    tagline: 'O sistema completo + equipe de IA para a rotina da sua loja',
+    tagline: 'Sua loja organizada.',
     firstMonth: 'R$ 49,90',
-    regular: 'R$ 129,90',
-    ai: 'Uso de IA com limite mensal, pensado para o dia a dia de uma loja',
+    regular: 'R$ 89,90',
+    features: [
+      'Sistema completo: caixa, estoque, clientes, metas e fechamento',
+      'Lio com avisos inteligentes: estoque abaixo do mínimo, clientes que sumiram e o que precisa de atenção',
+      'A porta de entrada para organizar a loja sem contratar ninguém',
+    ],
     cta: 'Começar por R$ 49,90',
     featured: false,
   },
   {
-    name: 'Ilimitado',
-    tagline: 'Tudo do Essencial, com a IA trabalhando sem limite',
+    name: 'Pro',
+    tagline: 'Sua loja com uma equipe de inteligência artificial.',
     firstMonth: 'R$ 79,90',
-    regular: 'R$ 199,90',
-    ai: 'Uso de IA sem limite: pergunte e peça análises o dia todo',
+    regular: 'R$ 149,90',
+    features: [
+      'Tudo do Essencial',
+      'Lio interpreta seus dados, cruza informações e sugere decisões: financeiro, estoque, comercial, retenção, equipe e compras',
+      'Inteligência trabalhando proativamente, sem limite de uso',
+    ],
     cta: 'Começar por R$ 79,90',
     featured: true,
+  },
+  {
+    name: 'Intelligence',
+    tagline: 'Seu próprio departamento de estratégia e marketing.',
+    firstMonth: 'R$ 189,90',
+    regular: 'R$ 299,90',
+    features: [
+      'Tudo do Pro',
+      'Chat com o Lio com acesso aos dados da sua loja: peça e ele executa',
+      'Campanhas completas: arte, legenda, roteiro, texto de WhatsApp, público, investimento e projeção de resultados',
+    ],
+    cta: 'Começar por R$ 189,90',
+    featured: false,
   },
 ];
 
@@ -51,7 +72,7 @@ export const Pricing: React.FC<PricingProps> = ({ onOpenAuth }) => {
 
   return (
     <section id="preco" className="py-24 sm:py-32 px-4 sm:px-6 relative border-t border-white/[0.05]">
-      <div className="max-w-5xl mx-auto space-y-12">
+      <div className="max-w-6xl mx-auto space-y-12">
         {/* Section Header */}
         <ScrollReveal cascade>
           <div className="text-center max-w-2xl mx-auto space-y-4">
@@ -63,13 +84,13 @@ export const Pricing: React.FC<PricingProps> = ({ onOpenAuth }) => {
               <span className="text-white/60 font-normal">a partir de R$ 49,90 no primeiro mês.</span>
             </h2>
             <p className="text-base sm:text-lg text-white/65 leading-relaxed font-normal">
-              Caixa, estoque, clientes, gestão e todos os funcionários de IA. O primeiro mês sai com desconto; depois, o valor normal do plano. Sem fidelidade.
+              Três níveis de inteligência para o momento da sua loja. O primeiro mês sai com desconto em todos; depois, o valor normal do plano. Sem fidelidade.
             </p>
           </div>
         </ScrollReveal>
 
         {/* Plan Cards */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-5 items-stretch">
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-5 items-stretch">
           {plans.map((plan, idx) => (
             <ScrollReveal key={plan.name} delay={120 + idx * 120}>
               <div className={plan.featured ? 'ring-glow h-full rounded-2xl' : 'h-full rounded-2xl'}>
@@ -85,7 +106,7 @@ export const Pricing: React.FC<PricingProps> = ({ onOpenAuth }) => {
                       <span className="text-xl font-semibold text-white">{plan.name}</span>
                       {plan.featured && (
                         <span className="text-[11px] font-semibold uppercase tracking-wider text-[#5AAEFF] border border-[#087CFF]/35 bg-[#087CFF]/[0.08] rounded-full px-2.5 py-1">
-                          IA sem limite
+                          Recomendado
                         </span>
                       )}
                     </div>
@@ -104,13 +125,13 @@ export const Pricing: React.FC<PricingProps> = ({ onOpenAuth }) => {
                     </div>
                   </div>
 
-                  <div className="flex items-start gap-2.5 text-sm text-white/85">
-                    <Check className="w-4 h-4 text-[#087CFF] shrink-0 mt-0.5 stroke-[2.5]" />
-                    <span>{plan.ai}</span>
-                  </div>
-                  <div className="flex items-start gap-2.5 text-sm text-white/85">
-                    <Check className="w-4 h-4 text-[#087CFF] shrink-0 mt-0.5 stroke-[2.5]" />
-                    <span>Sistema completo da loja, sem limite de produtos, clientes ou vendas</span>
+                  <div className="space-y-2.5">
+                    {plan.features.map((feat) => (
+                      <div key={feat} className="flex items-start gap-2.5 text-sm text-white/85">
+                        <Check className="w-4 h-4 text-[#087CFF] shrink-0 mt-0.5 stroke-[2.5]" />
+                        <span>{feat}</span>
+                      </div>
+                    ))}
                   </div>
 
                   <div className="mt-auto pt-4 space-y-3">
@@ -135,9 +156,9 @@ export const Pricing: React.FC<PricingProps> = ({ onOpenAuth }) => {
         <ScrollReveal delay={200}>
           <GlassPanel className="p-7 sm:p-10 border border-white/12 space-y-8">
             <div className="text-center space-y-2">
-              <div className="text-lg font-semibold text-white">Incluso nos dois planos</div>
+              <div className="text-lg font-semibold text-white">Incluso em todos os planos</div>
               <div className="text-xs text-white/50">
-                A diferença entre eles é só o limite de uso da IA.
+                O sistema da loja é o mesmo nos três. O que muda é o nível de inteligência do Lio.
               </div>
             </div>
 
@@ -158,7 +179,7 @@ export const Pricing: React.FC<PricingProps> = ({ onOpenAuth }) => {
 
               <div className="space-y-3">
                 <div className="text-xs uppercase font-semibold text-[#087CFF] tracking-wider">
-                  Sua equipe de IA
+                  Inteligência do Lio (Pro e Intelligence)
                 </div>
                 <div className="stagger-in grid grid-cols-1 gap-2.5">
                   {inteligenciaFeatures.map((feat, idx) => (
@@ -174,7 +195,7 @@ export const Pricing: React.FC<PricingProps> = ({ onOpenAuth }) => {
             <div className="p-3.5 rounded-xl bg-white/[0.02] border border-white/[0.06] text-xs text-white/55 space-y-1">
               <strong className="text-white/80 block">A IA já vem inclusa:</strong>
               <p>
-                Ela começa a trabalhar assim que você cria a conta. Não precisa de chave, de conta extra nem de plano de outra empresa de IA. O desconto do primeiro mês é justamente para você colocar a equipe para trabalhar sem pagar o valor cheio logo de cara.
+                O Lio começa a trabalhar assim que você cria a conta. Não precisa de chave, de conta extra nem de plano de outra empresa de IA. O desconto do primeiro mês é justamente para você colocar a inteligência para trabalhar sem pagar o valor cheio logo de cara.
               </p>
             </div>
           </GlassPanel>

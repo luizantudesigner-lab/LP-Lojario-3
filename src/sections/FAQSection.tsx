@@ -13,15 +13,15 @@ export const FAQSection: React.FC = () => {
     },
     {
       q: 'Quais são os planos?',
-      a: 'São dois, com o mesmo sistema completo e a mesma equipe de IA. O Essencial custa R$ 49,90 no primeiro mês e depois R$ 129,90 por mês, com um limite mensal de uso da IA pensado para a rotina de uma loja. O Ilimitado custa R$ 79,90 no primeiro mês e depois R$ 199,90 por mês, com uso de IA sem limite, para quem quer conversar com ela o dia todo.',
+      a: 'São três, com o mesmo sistema completo da loja. O Essencial (R$ 49,90 no primeiro mês, depois R$ 89,90/mês) organiza sua loja, com o Lio avisando o que precisa de atenção. O Pro (R$ 79,90, depois R$ 149,90/mês) coloca uma equipe de inteligência artificial para interpretar seus dados e sugerir decisões, sem limite de uso. O Intelligence (R$ 189,90, depois R$ 299,90/mês) é seu departamento de estratégia e marketing: você conversa com o Lio e ele monta campanhas completas a partir dos dados da sua loja.',
     },
     {
       q: 'Por que não tem teste grátis?',
-      a: 'Porque a IA já trabalha de verdade desde o primeiro dia, estudando sua loja e analisando seus números, e isso tem custo. Em vez de um teste, o primeiro mês sai com desconto: R$ 49,90 no Essencial e R$ 79,90 no Ilimitado. Se não fizer sentido para a sua loja, você cancela quando quiser.',
+      a: 'Porque a IA já trabalha de verdade desde o primeiro dia, estudando sua loja e analisando seus números, e isso tem custo. Em vez de um teste, o primeiro mês sai com desconto nos três planos: R$ 49,90 no Essencial, R$ 79,90 no Pro e R$ 189,90 no Intelligence. Se não fizer sentido para a sua loja, você cancela quando quiser.',
     },
     {
-      q: 'O que conta como uso de IA no plano Essencial?',
-      a: 'As perguntas que você faz para a IA e as análises que ela prepara para você ao longo do mês. O sistema da loja — caixa, estoque, clientes, metas e relatórios — não tem limite em nenhum plano. Se a sua loja usa a IA o tempo todo, o plano Ilimitado sai mais em conta.',
+      q: 'Qual plano é o certo para a minha loja?',
+      a: 'Se você quer organizar a loja e receber os avisos do Lio, comece pelo Essencial. Se quer a inteligência interpretando os números e sugerindo decisões no financeiro, estoque, clientes e equipe, o Pro é o plano completo para a rotina. E se você quer pedir campanhas e estratégias prontas conversando com o Lio, o Intelligence é o seu departamento de marketing. Dá para trocar de plano quando a loja crescer.',
     },
     {
       q: 'Posso cancelar quando quiser?',

@@ -76,7 +76,7 @@ export const Hero: React.FC<HeroProps> = ({ onOpenAuth }) => {
           <div className="text-xs text-white/45 tracking-wide pt-4 flex items-center justify-center gap-2">
             <span>Primeiro mês com desconto</span>
             <span className="text-white/20">·</span>
-            <span>Depois a partir de R$ 129,90/mês</span>
+            <span>Depois a partir de R$ 89,90/mês</span>
             <span className="text-white/20 hidden sm:inline">·</span>
             <span className="hidden sm:inline">IA inclusa, sem configurar nada</span>
           </div>
