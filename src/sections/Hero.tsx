@@ -7,11 +7,7 @@ import { ScrollReveal } from '../components/ScrollReveal';
 import { RevealText } from '../components/RevealText';
 import { EASE_OUT } from '../lib/motion';
 
-interface HeroProps {
-  onOpenAuth: (mode: 'signup' | 'login') => void;
-}
-
-export const Hero: React.FC<HeroProps> = ({ onOpenAuth }) => {
+export const Hero: React.FC = () => {
   const reduce = useReducedMotion();
   const productRef = useRef<HTMLDivElement>(null);
 

@@ -8,7 +8,11 @@ import { Check } from 'lucide-react';
  * Vídeo vertical hospedado no Vimeo (1254938981), autoplay mudo ao entrar
  * na tela com botão "Ativar o som" que reinicia com áudio e controles.
  */
-export const IntelligenceSection: React.FC = () => {
+interface IntelligenceSectionProps {
+  onJoinWaitlist: (plan: 'Intelligence') => void;
+}
+
+export const IntelligenceSection: React.FC<IntelligenceSectionProps> = ({ onJoinWaitlist }) => {
   const vantagens = [
     'Chat com o Lio com acesso autorizado aos dados da sua loja: estoque, custos, margem e histórico de clientes',
     'Você pede o objetivo — "preciso faturar mais R$ 8 mil até sábado" — e ele encontra o caminho nos seus números',
@@ -63,12 +67,13 @@ export const IntelligenceSection: React.FC = () => {
 
           <ScrollReveal delay={250}>
             <div className="pt-2 flex flex-col sm:flex-row items-start sm:items-center gap-3.5">
-              <a
-                href="#preco"
+              <button
+                type="button"
+                onClick={() => onJoinWaitlist('Intelligence')}
                 className="btn-primary w-full sm:w-auto px-7 py-3.5 text-center rounded-xl bg-[#087CFF] hover:bg-[#2B92FF] text-white font-medium text-sm sm:text-base shadow-[0_12px_28px_-6px_rgba(8,124,255,0.45)] hover:shadow-[0_18px_40px_-6px_rgba(8,124,255,0.65)] whitespace-nowrap"
               >
                 Começar por R$ 189,90
-              </a>
+              </button>
               <div className="text-xs text-white/45 tracking-wide">
                 Primeiro mês com desconto · Depois R$ 299,90/mês · Sem fidelidade
               </div>
