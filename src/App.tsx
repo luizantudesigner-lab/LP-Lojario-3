@@ -7,6 +7,7 @@ import React, { useState } from 'react';
 import { Navbar } from './components/Navbar';
 import { useStaggerIn } from './lib/useStaggerIn';
 import { Hero } from './sections/Hero';
+import { VSLSection } from './sections/VSLSection';
 import { RoutineOfASale } from './sections/RoutineOfASale';
 import { TeamSection } from './sections/TeamSection';
 import { HowItStartsSection } from './sections/HowItStartsSection';
@@ -50,6 +51,9 @@ export default function App() {
       <main>
         {/* 1. Hero: O que é a Lojario e como a IA ajuda (Frente de caixa + Ask Lojario) */}
         <Hero onOpenAuth={handleOpenAuth} />
+
+        {/* VSL: vídeo de 1 minuto com o sistema funcionando */}
+        <VSLSection />
 
         {/* Seu novo time: as funções que a IA assume */}
         <TeamSection />
