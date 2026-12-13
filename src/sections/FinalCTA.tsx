@@ -2,11 +2,7 @@ import React from 'react';
 import { ScrollReveal } from '../components/ScrollReveal';
 import { Sparkles, ArrowRight } from 'lucide-react';
 
-interface FinalCTAProps {
-  onOpenAuth: (mode: 'signup' | 'login') => void;
-}
-
-export const FinalCTA: React.FC<FinalCTAProps> = ({ onOpenAuth }) => {
+export const FinalCTA: React.FC = () => {
   return (
     <section className="relative pt-28 pb-36 px-4 sm:px-6 overflow-hidden text-center border-t border-white/[0.05]">
       {/* Background Soft Blue Atmosphere */}

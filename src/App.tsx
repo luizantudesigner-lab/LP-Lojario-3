@@ -22,16 +22,18 @@ import { Pricing } from './sections/Pricing';
 import { FAQSection } from './sections/FAQSection';
 import { FinalCTA } from './sections/FinalCTA';
 import { Footer } from './components/Footer';
-import { AuthModal } from './components/AuthModal';
+import { WaitlistModal, type WaitlistPlan } from './components/WaitlistModal';
 
 export default function App() {
   useStaggerIn();
-  const [authModalOpen, setAuthModalOpen] = useState(false);
-  const [authMode, setAuthMode] = useState<'signup' | 'login'>('signup');
+  const [waitlistOpen, setWaitlistOpen] = useState(false);
+  const [waitlistPlan, setWaitlistPlan] = useState<WaitlistPlan>('Ainda não sei');
 
-  const handleOpenAuth = (mode: 'signup' | 'login') => {
-    setAuthMode(mode);
-    setAuthModalOpen(true);
+  // Lançamento em janeiro de 2027: os CTAs de assinatura abrem a lista de
+  // espera (com o plano pré-selecionado), sem cadastro nem cobrança agora.
+  const handleJoinWaitlist = (plan: WaitlistPlan = 'Ainda não sei') => {
+    setWaitlistPlan(plan);
+    setWaitlistOpen(true);
   };
 
   return (
@@ -40,12 +42,12 @@ export default function App() {
       <div className="fixed inset-0 bg-atmosphere pointer-events-none -z-10" />
 
       {/* Navigation */}
-      <Navbar onOpenAuth={handleOpenAuth} />
+      <Navbar />
 
       {/* Main Unified Experience Narrative */}
       <main>
         {/* 1. Hero: O que é a Lojario e como a IA ajuda (Frente de caixa + Ask Lojario) */}
-        <Hero onOpenAuth={handleOpenAuth} />
+        <Hero />
 
         {/* VSL: vídeo de 1 minuto com o sistema funcionando */}
         <VSLSection />
@@ -78,26 +80,26 @@ export default function App() {
         <SimplicitySection />
 
         {/* Intelligence: departamento de estratégia e marketing com o Lio */}
-        <IntelligenceSection />
+        <IntelligenceSection onJoinWaitlist={handleJoinWaitlist} />
 
         {/* Preço: Essencial R$ 49,90→R$ 89,90, Pro R$ 79,90→R$ 149,90 (destaque), Intelligence R$ 189,90→R$ 299,90 */}
-        <Pricing onOpenAuth={handleOpenAuth} />
+        <Pricing onJoinWaitlist={handleJoinWaitlist} />
 
         {/* Perguntas Frequentes: FAQ com respostas claras */}
         <FAQSection />
 
         {/* CTA Final: Começar por R$ 49,90 */}
-        <FinalCTA onOpenAuth={handleOpenAuth} />
+        <FinalCTA />
       </main>
 
       {/* Footer */}
       <Footer />
 
-      {/* Interactive Signup / Login Modal */}
-      <AuthModal
-        isOpen={authModalOpen}
-        onClose={() => setAuthModalOpen(false)}
-        initialMode={authMode}
+      {/* Lista de espera do lançamento (janeiro de 2027) */}
+      <WaitlistModal
+        isOpen={waitlistOpen}
+        onClose={() => setWaitlistOpen(false)}
+        initialPlan={waitlistPlan}
       />
     </div>
   );

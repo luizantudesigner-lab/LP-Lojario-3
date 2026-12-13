@@ -15,6 +15,25 @@
   </head>
   <body class="bg-[#05070B] text-[#F7F8FA] antialiased selection:bg-[#1A8CFF]/20 selection:text-white">
     <div id="root"></div>
+    <!-- Lista de espera (Netlify Forms): cópia estática oculta para o Netlify
+         detectar o formulário da SPA. Os campos precisam ter os mesmos nomes
+         do modal em src/components/WaitlistModal.tsx. -->
+    <form name="lista-espera" method="POST" data-netlify="true" data-netlify-honeypot="bot-field" hidden>
+      <input type="hidden" name="form-name" value="lista-espera" />
+      <input type="text" name="bot-field" />
+      <input type="text" name="nome" />
+      <input type="text" name="loja" />
+      <input type="email" name="email" />
+      <input type="tel" name="whatsapp" />
+      <input type="text" name="cidade-uf" />
+      <select name="plano">
+        <option value="Essencial">Essencial</option>
+        <option value="Pro">Pro</option>
+        <option value="Intelligence">Intelligence</option>
+        <option value="Ainda não sei">Ainda não sei</option>
+      </select>
+      <input type="checkbox" name="consentimento" value="sim" />
+    </form>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

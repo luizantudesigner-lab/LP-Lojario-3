@@ -4,7 +4,7 @@ import { Check } from 'lucide-react';
 import { ScrollReveal } from '../components/ScrollReveal';
 
 interface PricingProps {
-  onOpenAuth: (mode: 'signup' | 'login') => void;
+  onJoinWaitlist: (plan: 'Essencial' | 'Pro' | 'Intelligence') => void;
 }
 
 const plans = [
@@ -49,7 +49,7 @@ const plans = [
   },
 ];
 
-export const Pricing: React.FC<PricingProps> = ({ onOpenAuth }) => {
+export const Pricing: React.FC<PricingProps> = ({ onJoinWaitlist }) => {
   const gestaoFeatures = [
     'Frente de caixa / PDV rápido para registrar vendas',
     'Controle de estoque com alertas de reposição e cobertura',
@@ -137,7 +137,7 @@ export const Pricing: React.FC<PricingProps> = ({ onOpenAuth }) => {
                   <div className="mt-auto pt-4 space-y-3">
                     <button
                       type="button"
-                      onClick={() => onOpenAuth('signup')}
+                      onClick={() => onJoinWaitlist(plan.name as 'Essencial' | 'Pro' | 'Intelligence')}
                       className="btn-primary w-full py-4 px-6 rounded-xl bg-[#087CFF] hover:bg-[#2B92FF] text-white font-semibold text-base transition-all duration-200 shadow-[0_12px_28px_-6px_rgba(8,124,255,0.45)] hover:shadow-[0_16px_36px_-6px_rgba(8,124,255,0.6)] active:scale-[0.99] whitespace-nowrap"
                     >
                       {plan.cta}
