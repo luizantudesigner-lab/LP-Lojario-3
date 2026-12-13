@@ -20,7 +20,7 @@ export const TryFreeCTA: React.FC<{ align?: 'left' | 'center' }> = ({ align = 'l
         Começar por R$ 49,90
         <ArrowRight className="w-4 h-4 transition-transform duration-300 [transition-timing-function:var(--ease-out)] group-hover:translate-x-0.5" />
       </a>
-      <span className="text-xs text-white/45 text-center sm:text-left">Primeiro mês com desconto · Depois a partir de R$ 129,90/mês</span>
+      <span className="text-xs text-white/45 text-center sm:text-left">Primeiro mês com desconto · Depois a partir de R$ 89,90/mês</span>
     </div>
   </ScrollReveal>
 );

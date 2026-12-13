@@ -55,7 +55,7 @@ export const FinalCTA: React.FC<FinalCTAProps> = ({ onOpenAuth }) => {
           <div className="text-xs text-white/45 pt-5 flex flex-wrap items-center justify-center gap-x-2 gap-y-1">
             <span className="whitespace-nowrap">Primeiro mês com desconto</span>
             <span className="text-white/20" aria-hidden="true">·</span>
-            <span className="whitespace-nowrap">Depois a partir de R$ 129,90/mês</span>
+            <span className="whitespace-nowrap">Depois a partir de R$ 89,90/mês</span>
             <span className="text-white/20" aria-hidden="true">·</span>
             <span className="whitespace-nowrap">Cancele quando quiser</span>
           </div>

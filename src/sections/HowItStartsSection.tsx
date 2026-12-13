@@ -151,7 +151,7 @@ export const HowItStartsSection: React.FC = () => {
                         </div>
                         <div className="text-right">
                           <div className="text-xl font-bold text-white tabular-nums">R$ 49,90<span className="text-xs text-white/50 font-normal"> no 1º mês</span></div>
-                          <div className="text-[11px] text-emerald-400">Depois R$ 129,90/mês</div>
+                          <div className="text-[11px] text-emerald-400">Depois R$ 89,90/mês</div>
                         </div>
                       </div>
                       {['Caixa e estoque prontos', 'Equipe de IA já ligada', 'Acesso pelo celular e computador'].map((t, i) => (

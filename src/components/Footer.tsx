@@ -22,17 +22,17 @@ export const Footer: React.FC = () => {
             </div>
             <ul className="space-y-2">
               <li>
-                <a href="#como-funciona" className="hover:text-white transition-colors">
+                <a href="#vsl" className="hover:text-white transition-colors">
                   Como funciona
                 </a>
               </li>
               <li>
-                <a href="#frente-de-caixa" className="hover:text-white transition-colors">
-                  Frente de caixa
+                <a href="#sistema" className="hover:text-white transition-colors">
+                  O sistema
                 </a>
               </li>
               <li>
-                <a href="#inteligencia" className="hover:text-white transition-colors">
+                <a href="#intelligence" className="hover:text-white transition-colors">
                   Inteligência artificial
                 </a>
               </li>

@@ -46,13 +46,13 @@ export const Hero: React.FC<HeroProps> = ({ onOpenAuth }) => {
           onMount
           delay={0.25}
           stagger={0.055}
-          text="Uma equipe de IA trabalhando na sua loja. Junto com você."
+          text="Sua loja inteira sob controle. E uma equipe de IA trabalhando por você."
           className="text-4xl sm:text-5xl lg:text-[64px] font-semibold tracking-[-0.035em] leading-[1.06] text-[#F7F8FA] text-balance max-w-3xl mx-auto"
         />
 
         <ScrollReveal onMount delay={750}>
           <p className="text-base sm:text-lg text-white/60 max-w-2xl mx-auto font-normal leading-relaxed text-balance">
-            O sistema completo da sua loja, com uma IA que faz o trabalho de vários funcionários: avisa o que vai acabar, monta a lista de compras, mostra onde o dinheiro está parado e confere cada desconto no caixa. Comece por R$ 49,90 no primeiro mês.
+            Frente de caixa rápida, estoque e clientes organizados e uma IA que ajuda a montar ofertas que botam dinheiro no bolso. Sem contratar ninguém. Comece por R$ 49,90 no primeiro mês.
           </p>
         </ScrollReveal>
 
@@ -65,10 +65,10 @@ export const Hero: React.FC<HeroProps> = ({ onOpenAuth }) => {
               Começar por R$ 49,90
             </a>
             <a
-              href="#seu-time"
+              href="#vsl"
               className="group w-full sm:w-auto px-6 py-3.5 rounded-xl liquid-glass-interactive text-white/80 hover:text-white font-medium text-sm sm:text-base text-center whitespace-nowrap flex items-center justify-center gap-2"
             >
-              <span>Conhecer o time</span>
+              <span>Ver a Lojário funcionando</span>
               <ArrowDown className="w-4 h-4 stroke-[1.5] transition-transform duration-300 [transition-timing-function:var(--ease-out)] group-hover:translate-y-0.5" />
             </a>
           </div>
@@ -76,7 +76,7 @@ export const Hero: React.FC<HeroProps> = ({ onOpenAuth }) => {
           <div className="text-xs text-white/45 tracking-wide pt-4 flex items-center justify-center gap-2">
             <span>Primeiro mês com desconto</span>
             <span className="text-white/20">·</span>
-            <span>Depois a partir de R$ 129,90/mês</span>
+            <span>Depois a partir de R$ 89,90/mês</span>
             <span className="text-white/20 hidden sm:inline">·</span>
             <span className="hidden sm:inline">IA inclusa, sem configurar nada</span>
           </div>
