@@ -12,13 +12,12 @@ async function render(){
  const {story,seconds}=films[film]
  for(const n of [500,600,700,800]) GlobalFonts.registerFromPath(folder+'P'+n+'.ttf','P'+n)
  const canvas=createCanvas(width,height),cx=canvas.getContext('2d')
- const images={make:createCanvas,skin:await loadImage('assets/lio.webp'),balcao:await loadImage('assets/balcao-1672.webp'),
+ const images={make:createCanvas,people:await loadImage("assets/equipe-loja.webp"),skin:await loadImage('assets/lio.webp'),
   logo:await loadImage(Buffer.from(fs.readFileSync('assets/sacola.svg','utf8').replace('<svg ','<svg width="512" height="512" ')))}
- for(const key of new Set(story.flatMap(s=>s[5]?.split('>')||[])))images[key]=await loadImage('motion/shots/'+key+'.webp')
  const draw=(await import('./filmes.mjs')).studio(cx,images,film,portrait,width)
  if(sample){
   for(const [start] of story){
-    for(const wait of [1.8,5.6]){
+    for(const wait of [1.7,4.3]){
      draw(start+wait)
      fs.writeFileSync(folder+id+'-'+String(start).padStart(3,'0')+'-'+Math.floor(wait)+'.jpg',canvas.toBuffer('image/jpeg',92))
     }

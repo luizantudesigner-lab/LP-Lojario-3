@@ -25,7 +25,7 @@ test('O preço inicial, a renovação e o destino de cada assinatura ficam junto
   const expected=[
     ['essencial','49,90','89,90'],['pro','79,90','149,90'],['intelligence','189,90','299,90']
   ]
-  const cards=one(/<article class="plan ([\s\S]*?)<\/article>/g)
+  const cards=one(/<article id="plano-[a-z]+" class="plan ([\s\S]*?)<\/article>/g)
   assert.equal(cards.length,3)
   const urls=expected.map(([id])=>'https://painel.lojario.com/checkout?plano='+id)
   for(const [i,[id,promo,regular]] of expected.entries()){
@@ -35,33 +35,32 @@ test('O preço inicial, a renovação e o destino de cada assinatura ficam junto
     assert.ok(card.includes('R$ '+regular+'/mês'))
     assert.deepEqual(one(/href="([^"]+)"/g,card),[urls[i]])
   }
-  assert.deepEqual(one(/href="([^"]*\/checkout[^"]*)"/g),[urls[2],...urls])
-  assert.match(html,/renovação automática/)
-  assert.match(html,/exclusiva da conta do dono/)
+  assert.deepEqual(one(/href="([^"]*\/checkout[^"]*)"/g),urls)
+  assert.match(html,/renovação mensal automática/)
+  assert.match(html,/exclusiva do dono/)
   assert.doesNotMatch(script,/\bfetch\s*\(|XMLHttpRequest|localStorage|sendBeacon/)
 })
 
-test('A galeria e a troca de turno têm capturas próprias para celular e computador',async()=>{
-  const tabs=one(/data-screen="([^"]+)"/g)
-  assert.equal(new Set(tabs).size,15)
-  assert.deepEqual(tabs,screens.map(e=>e[0]))
-  const links=one(/data-open="([^"]+)"/g)
-  assert.equal(links.length,5)
-  for(const v of links)assert.ok(tabs.includes(v))
-  assert.equal(one(/class="(shift-step)"/g).length,6)
-  for(const photo of one(/data-photo="([^"]+)"/g)){
-    for (const folder of ['celular','telas'])assert.ok(await fileSize('assets/'+folder+'/'+photo+'.webp')>1000)
+test('As telas ficam em uma única seção opcional, com versão para celular e computador',async()=>{
+  assert.equal(one(/(id="tour")/g).length,1)
+  assert.match(html,/<div id="tour" class="showcase" hidden>/)
+  assert.doesNotMatch(html,/<img[^>]+src="\/assets\/(celular|telas)\//)
+  const choices=one(/<option value="([^"]+)"/g)
+  assert.equal(new Set(choices).size,24)
+  assert.deepEqual(choices,screens.map(e=>e[0]))
+  for(const photo of choices){
+    for(const folder of ['celular','telas'])assert.ok(await fileSize('assets/'+folder+'/'+photo+'.webp')>1000)
   }
-  assert.doesNotMatch(html,/boné|#qty|Ask Lojario|#film\b/i)
+  assert.equal(one(/(<details\b)/g,html.split('id="como-comeca"')[1]).length,9)
 })
-test('Os dois players são inline, silenciosos, com capítulos, transcrições e dois cortes',async()=>{
+test('Vídeos integrados à página, sem som no início, com leitura e corte para celular',async()=>{
   assert.deepEqual(one(/data-film="([^"]+)"/g),['loja','lio'])
   assert.equal(one(/(<video autoplay muted playsinline loop controls preload="none")/g).length,2)
   assert.doesNotMatch(html,/<dialog[^>]+id="film"|<video[^>]+ src=/)
   assert.equal(one(/class="(transcript)"/g).length,2)
-  assert.equal(one(/data-seek="(\d+)"/g).length,53)
   const videos=one(/data-(?:wide|phone)="\/([^"]+)"/g)
   assert.equal(new Set(videos).size,4)
+  assert.deepEqual(videos,Object.values(films).flatMap(v=>['','-m'].map(s=>'videos/'+v.file+s+'.mp4')))
   for(const video of videos){
     assert.ok(await fileSize(video.replace('videos/','assets/').replace('.mp4','-poster.webp'))>1000)
     const bytes=await readFile('dist/'+video)
@@ -71,30 +70,37 @@ test('Os dois players são inline, silenciosos, com capítulos, transcrições e
     assert.ok(header>0&&header<bytes.indexOf('mdat'))
     const offset=bytes.indexOf('mvhd')+4
     assert.equal(bytes[offset],0)
-    assert.equal(bytes.readUInt32BE(offset+16)/bytes.readUInt32BE(offset+12),video.includes('compra')?96:208)
+    // AAC padding can extend the container by a fraction of a video frame.
+    const duration=bytes.readUInt32BE(offset+16)/bytes.readUInt32BE(offset+12)
+    const expected=video.includes('motivo')?56:86
+    assert.ok(Math.abs(duration-expected)<1/24,video+' '+duration)
     assert.ok(bytes.includes('avc1')&&bytes.includes('mp4a'))
   }
-  for(const v of Object.values(films)) {
-    assert.ok(v.chapters.every(([s])=>v.story.some(([start])=>start===s)))
-    for (const [i,[t,,,,,photos]] of v.story.entries()) {
-      assert.ok((v.story[i+1]?.[0]??v.seconds)-t>=7)
-      for(const name of photos?.split('>')??[])assert.ok((await stat('motion/shots/'+name+'.webp')).size>0)
+  assert.deepEqual((await readdir('dist/videos')).sort(),videos.map(p=>p.slice(7)).sort())
+})
+
+test('Os filmes usam frases que também podem ser lidas na página',()=>{
+  for(const v of Object.values(films)){
+    assert.equal(v.story[0][0],0)
+    for (const [i,[start,,,phrase]] of v.story.entries()){
+      assert.ok((v.story[i+1]?.[0]??v.seconds)-start>=5)
+      assert.ok(html.includes(phrase.replaceAll('|',' ')))
+      assert.doesNotMatch(phrase,/\d|R\$|%/)
     }
   }
 })
 
-test('A simulação é local e separa o dinheiro da compra do lucro',()=>{
-  assert.deepEqual(one(/data-growth="(\d+)"/g),['0','20'])
-  assert.match(html,/R\$ 480/)
-  assert.match(html,/livres no orçamento/)
-  assert.match(html,/antes do frete/)
-  assert.match(html,/conversa simulada/i)
-  assert.match(html,/15 M por R\$ 600/)
-  assert.match(html,/R\$ 840/)
-  assert.match(html,/R\$ 240/)
+test('O visitante conhece os benefícios antes de ver preços ou exemplos de dados',()=>{
+  assert.doesNotMatch(html,/<table|data-growth|pergunta\.webp|1\.080|32\.450|8\.620|conversa simulada|Ask Lojario/i)
+  assert.doesNotMatch(script,/scenario\(|data-growth|\.q-buttons|\.chapters|\.shift-step/)
+  const main=html.split('<main')[1].split('<section class="plans')[0]
+  assert.doesNotMatch(main,/R\$|[0-9]+% mais vendas/)
+  assert.match(main,/estoque/)
+  assert.match(main,/inteligência artificial/)
+  assert.match(main,/quem vai abrir a loja/)
+  assert.match(html,/contratação abre em breve/i)
+  assert.match(html,/limite de 60 pedidos por dia/)
 })
-
-
 test('A publicação inclui apenas a página, seus scripts e os arquivos públicos',async()=>{
   assert.deepEqual((await readdir('dist')).sort(),['assets','index.html','lio.js','page.js','style.css','videos'])
   const paths=one(/(?:href|src)="\/([^"]+)"/g)
