@@ -2,6 +2,7 @@ node_modules/
 build/
 dist/
 coverage/
+motion/tmp/
 .DS_Store
 *.log
 .env*
