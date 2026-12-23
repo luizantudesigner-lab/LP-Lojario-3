@@ -47,9 +47,9 @@
         <img srcset="/assets/balcao-960.webp 960w, /assets/balcao-1672.webp 1672w" sizes="(max-width:740px) 161vw, 100vw" src="/assets/balcao-1672.webp" alt="Lio no balcão ao lado de um lojista registrando uma venda." width="1672" height="941" fetchpriority="high">
         <div class="signal" data-slide="0">
           <div class="notices" aria-label="Exemplos de avisos do sistema">
-            <div class="notice"><b>{{ic:Check}}</b><div><strong>Venda realizada</strong><small>R$ 249,90 <span>·</span> Estoque atualizado</small></div></div>
-            <div class="notice" hidden><b>{{ic:Package}}</b><div><strong>Hora de repor</strong><small>Restam 2 camisetas M</small></div></div>
-            <div class="notice" hidden><b>{{ic:Target}}</b><div><strong>Mais perto da meta</strong><small>85% da meta de vendas</small></div></div>
+            <div class="notice"><b>{{ic:Check}}</b><div><strong>Venda realizada</strong><small>R$ 100,00 <span>·</span> Estoque atualizado</small></div></div>
+            <div class="notice" hidden><b>{{ic:Package}}</b><div><strong>Hora de repor</strong><small>Restam 3 camisetas M</small></div></div>
+            <div class="notice" hidden><b>{{ic:Target}}</b><div><strong>Mais perto da meta</strong><small>94% da meta de vendas</small></div></div>
           </div>
           <button class="pause" aria-label="Pausar animações" hidden>{{ic:Pause}}{{ic:Play}}</button>
         </div>
@@ -58,9 +58,9 @@
         <p class="launch"><i></i>Poucas vagas no lançamento</p>
         <h1 id="title">Sua loja física,<br><em>agora com IA.</em></h1>
         <p class="lead">A Lojario conecta caixa, estoque e clientes. O Lio, seu assistente virtual, mostra o que repor, quem chamar de volta e como vender mais com o que você já tem.</p>
-        <div class="cta-line" id="vsl">
+        <div class="cta-line">
           <a class="button" href="#preco">Escolher meu plano {{ic:ArrowRight}}</a>
-          <a class="play" href="/videos/loja.mp4" data-film="loja"><i>{{ic:Play}}</i> Ver em ação <span>0:33</span></a>
+          <a class="play" href="#vsl"><i>{{ic:Play}}</i> Ver em ação <span>3:28</span></a>
         </div>
         <p class="subprice">Plano Pro com IA por <b>R$ 79,90</b> no 1º mês.</p>
       </div>
@@ -72,9 +72,24 @@
         <a href="#sistema" data-open="clientes">{{ic:Users}}Clientes</a>
         <a href="#sistema" data-open="fechamento">{{ic:Wallet}}Financeiro</a>
         <a href="#sistema" data-open="metas">{{ic:Target}}Metas</a>
-        <a href="#sistema" data-open="equipe">{{ic:MessagesSquare}}Equipe</a>
+        <a href="#equipe">{{ic:MessagesSquare}}Equipe</a>
       </div>
     </nav>
+
+    <section id="demonstracao" class="presentation pad" aria-labelledby="vsl-title">
+      <div class="wrap">
+        <div class="over">
+          <div class="kicker">{{ic:Play}} Da venda ao lucro</div>
+          <h2 id="vsl-title">Vendeu R$ 32.450 no mês.<br><em>Quanto ficou na loja?</em></h2>
+          <p>Acompanhe uma venda de R$ 100. Veja o que ela muda no estoque, no trabalho da equipe e na conta que o dono faz no fim do mês.</p>
+        </div>
+        <div id="vsl">{{movie:loja}}</div>
+        <div class="after-vsl">
+          <div><strong>Das 92 vendas, sobraram R$ 8.620.</strong><p>Com os gastos lançados, você vê o que ainda pode investir na próxima compra.</p></div>
+          <a class="button" href="#preco">Ver os planos {{ic:ArrowRight}}</a>
+        </div>
+      </div>
+    </section>
 
     <section class="focus pad" id="lio" aria-labelledby="lio-title">
       <div class="wrap">
@@ -99,14 +114,14 @@
             <div class="report-body">
               <div>
                 <p id="metric-name">Camiseta básica M</p>
-                <strong id="metric">2 dias</strong>
+                <strong id="metric">3 dias</strong>
                 <div id="bars" aria-hidden="true"></div>
               </div>
               <canvas class="actor" width="520" height="520" data-actor="low" aria-hidden="true"></canvas>
             </div>
             <div class="answer">
               <h3 id="decision">Reponha a camiseta M primeiro.</h3>
-              <p id="reason">Saíram 7 em uma semana e restam 2. Se o ritmo continuar, elas acabam em dois dias. Confira o prazo do fornecedor hoje.</p>
+              <p id="reason">Saíram 36 em 30 dias e restam 3. Nesse ritmo, elas acabam em cerca de 3 dias. Confira o prazo de entrega hoje.</p>
             </div>
           </div>
         </div>
@@ -114,33 +129,55 @@
     </section>
 
     <section class="intel pad" id="intelligence" aria-labelledby="intel-title">
-      <div class="wrap intel-layout">
-        <div class="story reveal">
+      <div class="wrap">
+        <div class="over">
           <div class="intel-name"><img src="/assets/sacola.svg" alt="" width="35" height="35"><strong>Lojario</strong> Intelligence</div>
-          <h2 id="intel-title">Mercadoria parada.<br><em>Dar desconto é a única saída?</em></h2>
-          <p>Converse com o Lio sobre os produtos da sua loja. Ele cruza o que vende com o que ficou na prateleira e sugere até como puxar o assunto no balcão.</p>
-          <div class="cta-line">
-            <a class="button watch" data-film="lio" href="/videos/lio.mp4">{{ic:Play}} Ver o Intelligence <span>0:25</span></a>
-            <a class="text-link" href="https://painel.lojario.com/checkout?plano=intelligence">Ver plano no checkout {{ic:ArrowUpRight}}</a>
+          <h2 id="intel-title">O fornecedor deu 10% de desconto.<br><em>Por que pagar mais por peça?</em></h2>
+          <p>No chat, o dono traz a cotação. O Lio compara as vendas de cada tamanho com o estoque e mostra onde o pedido barato deixaria dinheiro parado e clientes sem a peça certa.</p>
+        </div>
+        {{movie:lio}}
+        <div class="order">
+          <div class="scenario">
+            <div class="kicker">{{ic:SlidersHorizontal}} Teste o pedido da loja</div>
+            <h3>O que muda se a procura subir?</h3>
+            <p>O fornecedor quer vender um pacote com 10 P, 10 M e 10 G a R$ 36 por peça. Avulsa, cada camiseta custa R$ 40. Você tem R$ 1.080 para cobrir 15 dias.</p>
+            <div class="toggle" role="group" aria-label="Cenário de vendas para os próximos 15 dias">
+              <button data-growth="0" aria-controls="forecast" aria-pressed="true">Ritmo atual</button>
+              <button data-growth="20" aria-controls="forecast" aria-pressed="false">20% mais vendas</button>
+            </div>
+            <div id="forecast">
+              <table>
+                <caption>Quantidade de camisetas por tamanho</caption>
+                <thead><tr><th scope="col">Tamanho</th><th scope="col">P</th><th scope="col">M</th><th scope="col">G</th></tr></thead>
+                <tbody>
+                  <tr><th scope="row">Vendas em 30 dias</th><td>6</td><td>36</td><td>18</td></tr>
+                  <tr><th scope="row">Hoje na loja</th><td>18</td><td>3</td><td>9</td></tr>
+                  <tr id="demand"><th scope="row">Previsão em 15 dias</th><td>3</td><td>18</td><td>9</td></tr>
+                  <tr id="buy"><th scope="row">Pedido sugerido</th><td>0</td><td>15</td><td>0</td></tr>
+                </tbody>
+              </table>
+              <p class="fine">Estimativa pela média dos últimos 30 dias, arredondada para cima por tamanho. Valores antes do frete.</p>
+            </div>
+          </div>
+          <div class="quote">
+            <div class="by-lio"><canvas width="270" height="270" data-actor="box" aria-hidden="true"></canvas><div><strong>O pedido do Lio</strong><small>Conversa simulada</small></div></div>
+            <div aria-live="polite" aria-atomic="true">
+              <h3 id="suggest">Peça só 15 M por R$ 600.</h3>
+              <p id="because">Com o pacote ainda faltariam 5 M e sobrariam 25 P. As peças P e G que você tem já cobrem a procura.</p>
+              <div class="saved"><b id="saving">R$ 480</b><span>livres no orçamento</span></div>
+              <p class="when">As 3 M em estoque duram cerca de <b id="days">2 dias e meio</b>. Confirme a entrega antes de fechar.</p>
+              <blockquote id="draft">Oi! Consegue me entregar 15 M amanhã? São 15 peças a R$ 40. Confirma os R$ 600 e o valor do frete?</blockquote>
+            </div>
+            <button type="button" id="copy-draft">{{ic:MessageSquare}}<span>Copiar para negociar</span></button>
+            <span id="copied" role="status"></span>
           </div>
         </div>
-        <div class="example reveal">
-          <div class="chat-top"><span>{{ic:MessagesSquare}} Conversa com o Lio</span><small>Exemplo</small></div>
-          <div class="bubble">Lio, tenho 24 bonés parados. Baixo o preço?</div>
-          <div class="bot">
-            <canvas width="182" height="182" data-actor="point" aria-hidden="true"></canvas>
-            <p>Eu testaria a dupla no provador primeiro. Em 30 dias saíram <b>30 camisetas e só 2 bonés.</b> Ofereça o boné a quem já gostou da camiseta.</p>
-          </div>
-          <div class="product-pair">
-            <img src="/assets/pecas.webp" loading="lazy" width="1280" height="640" alt="Camiseta clara e boné azul">
-            <q>Quer ver como fica com o boné azul?</q>
-          </div>
-          <div class="sim">
-            <div class="range-line"><label for="qty">E se levarem o boné também?</label><output id="units" for="qty">5 bonés</output></div>
-            <input type="range" min="1" max="24" value="5" id="qty" aria-describedby="scenario">
-            <div class="math"><p><span id="formula">5 × R$ 59,90</span><b>em vendas adicionais</b></p><output id="amount" for="qty">+ R$ 299,50</output></div>
-            <p class="fine" id="scenario">Simulação de faturamento, antes dos custos. O resultado depende das vendas.</p>
-          </div>
+        <div class="opportunities">
+          <h3>Que outra decisão você levaria para o Lio?</h3>
+          <details><summary>“Posso dar 15% de desconto e ainda pagar a comissão?” {{ic:Plus}}</summary><p>Informe os custos e as condições da venda. Se a peça de R$ 100 custa R$ 40, com 15% de desconto ela sai a R$ 85. A 3% de taxa e 5% de comissão sobre a venda, restam R$ 38,20 por peça antes dos gastos fixos. Peça ao Lio que compare com o preço cheio antes de anunciar.</p></details>
+          <details><summary>“Como trazer de volta quem comprava sempre?” {{ic:Plus}}</summary><p>Confira na ficha o intervalo entre as compras e o produto preferido. Conte a situação ao Lio sem passar dados pessoais. Ele pode sugerir uma abordagem para a chegada do próximo lote e escrever uma mensagem para você revisar.</p></details>
+          <details><summary>“A loja vendeu mais. Por que o resultado caiu?” {{ic:Plus}}</summary><p>Leve à conversa as mudanças nas taxas, nos custos e nas despesas do período. Peça uma comparação em reais, confira a conta em Relatórios e veja quanto do crescimento ficou pelo caminho antes de definir o próximo desconto.</p></details>
+          <div class="deal"><p>O chat é exclusivo do dono no plano Intelligence. Você decide o que comprar e o que enviar.</p><a href="https://painel.lojario.com/checkout?plano=intelligence" class="button">Ver plano Intelligence {{ic:ArrowUpRight}}</a></div>
         </div>
       </div>
     </section>
@@ -157,16 +194,16 @@
           <div class="glass">
             <button class="screen" aria-label="Ampliar tela do sistema" aria-haspopup="dialog">
               <picture>
-                <source media="(max-width: 680px)" srcset="/assets/telas/resumo-m.webp">
-                <img id="screen-shot" width="1800" height="1110" src="/assets/telas/resumo.webp" loading="lazy" alt="Visão geral das vendas do mês na Lojario">
+                <source media="(max-width: 680px)" srcset="/assets/celular/dashboard.webp">
+                <img id="screen-shot" width="1800" height="1225" src="/assets/telas/dashboard.webp" loading="lazy" alt="Visão geral das vendas do mês na Lojario">
               </picture>
               <span class="expand">{{ic:Maximize2}}</span>
             </button>
           </div>
           <div class="caption" id="caption">
-            <div aria-live="polite" aria-atomic="true"><h3>Veja o dia e o mês lado a lado.</h3><p>Compare períodos, confira o ticket médio e veja os alertas do Lio logo ao entrar.</p></div>
+            <div aria-live="polite" aria-atomic="true"><h3>{{initialTitle}}</h3><p>{{initialCopy}}</p></div>
             <div class="pager">
-              <button class="round prev" aria-label="Tela anterior">{{ic:ChevronLeft}}</button><span>1 / 8</span>
+              <button class="round prev" aria-label="Tela anterior">{{ic:ChevronLeft}}</button><span>1 / {{screenCount}}</span>
               <button class="round next" aria-label="Próxima tela">{{ic:ChevronRight}}</button>
             </div>
           </div>
@@ -175,30 +212,48 @@
       </div>
     </section>
 
-    <section id="equipe" class="team" aria-labelledby="team-title">
-      <div class="wrap team-grid">
-        <div class="reveal">
-          <div class="kicker">{{ic:UsersRound}} Lojario Equipe</div>
-          <h2 id="team-title">Você sai da loja.<br>O combinado fica.</h2>
-          <p>Quem abre amanhã já sabe o que ficou para fazer. Deixe um recado na troca de turno, atribua uma missão e acompanhe a entrega.</p>
-          <p>Chat, escala, metas e acessos individuais em <b>todos os planos.</b></p>
-          <a href="#sistema" data-open="equipe" class="text-link">Ver a tela da Equipe {{ic:ArrowUpRight}}</a>
+    <section id="equipe" class="team pad" aria-labelledby="team-title">
+      <div class="wrap">
+        <div class="over">
+          <div class="kicker">{{ic:UsersRound}} Lojario Equipe · Em todos os planos</div>
+          <h2 id="team-title">A cliente volta às 11h.<br>Quem vai separar a peça?</h2>
+          <p>O turno mudou, a caixa chegou lacrada e a dona está fora da loja. Veja como a equipe resolve o atendimento sem depender de uma ligação a cada passo.</p>
         </div>
-        <div class="handover reveal" data-stage="0">
-          <div class="person"><i>CR</i><div><b>Camila Rocha</b><small>Passagem de turno · 18h42</small></div>{{ic:MessagesSquare}}</div>
-          <p>Restam só duas camisetas M na arara. O fornecedor chega amanhã cedo.</p>
-          <div class="assignment">
-            <strong>{{ic:ListChecks}} Conferir a entrega e repor a grade M</strong>
-            <span>Lucas Mendes <i></i> Amanhã, até as 10h</span>
+        <div class="shift">
+          <div class="shift-steps" aria-label="Acompanhe o dia da equipe" role="group">{{steps}}</div>
+          <div class="shift-grid">
+            <div class="work-info">
+              <div id="work-text" aria-live="polite" aria-atomic="true">{{firstStep}}</div>
+              <div class="shift-controls">
+                <button class="round" id="back-step" aria-label="Etapa anterior">{{ic:ChevronLeft}}</button>
+                <span id="work-index">1 / 6</span>
+                <button id="next-step">Ver a escala {{ic:ArrowRight}}</button>
+              </div>
+            </div>
+            <div class="work-screen">
+              <button class="screen" id="work-zoom" aria-label="Ampliar tela da Equipe" aria-haspopup="dialog">
+                <picture>
+                  <source media="(max-width: 680px)" srcset="/assets/celular/turnos.webp">
+                  <img id="work-photo" width="1800" height="1225" src="/assets/telas/turnos.webp" loading="lazy" alt="Passagem de turno da Joana na Lojario">
+                </picture>
+                <span class="expand">{{ic:Maximize2}}</span>
+              </button>
+            </div>
           </div>
-          <div class="to-do" aria-live="polite">
-            <div class="delivered" hidden><i>{{ic:CheckCheck}}</i><span></span></div>
+        </div>
+        <div class="team-more">
+          <div><h3>O que fica com o dono?<br> O que o time resolve?</h3><p>Você define os acessos e acompanha a loja. Cada pessoa sabe por onde começar e onde registrar o que entregou.</p></div>
+          <div>
+            <details open><summary>Quem pode ver as vendas e mexer no caixa? {{ic:Plus}}</summary><p>Convide cada pessoa pelo e-mail. Com o login individual, você libera caixa, estoque, clientes e histórico conforme a função. O time pode registrar vendas sem usar sua senha. A IA fica na conta do dono.</p><button class="see-team" data-photo="perfis" aria-haspopup="dialog">{{ic:ZoomIn}} Ver permissões da equipe</button></details>
+            <details><summary>Como cobrar uma tarefa sem perguntar no grupo? {{ic:Plus}}</summary><p>Defina o responsável, a prioridade e o dia de entrega. Se houver um horário combinado, escreva na missão. Acompanhe as pendentes e confira as concluídas, inclusive a foto quando houver. A missão também pode ser coletiva.</p><button class="see-team" data-photo="missoes" aria-haspopup="dialog">{{ic:ZoomIn}} Ver missões em aberto</button></details>
+            <details><summary>E quando surge uma dúvida no meio do turno? {{ic:Plus}}</summary><p>O vendedor pode mencionar o colega no chat de Estoque, anexar uma foto ou mandar um áudio curto. Comunicados da loja e conquistas ganham espaço no Mural. Para aprender a usar uma tela, basta abrir a ajuda do Lio.</p><button class="see-team" data-photo="pessoas" aria-haspopup="dialog">{{ic:ZoomIn}} Ver perfis da equipe</button></details>
+            <details><summary>Como entender por que a meta ficou para trás? {{ic:Plus}}</summary><p>O dono compara vendas por pessoa com o que o time relatou nos últimos 40 turnos. Recados, dificuldades e avaliações são opcionais, identificados e visíveis para a equipe. A passagem de turno organiza o trabalho e é separada do fechamento do caixa e do controle de ponto.</p><button class="see-team" data-photo="desempenho" aria-haspopup="dialog">{{ic:ZoomIn}} Ver desempenho</button> <button class="see-team" data-photo="dia" aria-haspopup="dialog">{{ic:ZoomIn}} Ver como o turno é encerrado</button></details>
+            <a href="#preco" class="text-link">Escolher um plano para minha equipe {{ic:ArrowRight}}</a>
           </div>
-          <button class="button" id="mission"><span>Simular envio da missão</span>{{ic:Send}}{{ic:Check}}{{ic:RotateCcw}}</button>
-          <small class="mini">Demonstração · Nenhuma mensagem real será enviada.</small>
         </div>
       </div>
     </section>
+
     <section class="plans pad" id="preco" aria-labelledby="price-title">
       <div class="wrap">
         <div class="over reveal">
@@ -239,12 +294,6 @@
     <a href="https://painel.lojario.com/">Entrar no painel {{ic:ArrowUpRight}}</a>
     <a href="mailto:contato@lojario.com.br">contato@lojario.com.br</a>
   </footer>
-  <dialog id="film" aria-labelledby="film-title">
-    <div class="bar"><strong id="film-title">Lojario</strong><button class="round dismiss" aria-label="Fechar vídeo">{{ic:X}}</button></div>
-    <video controls playsinline preload="none" aria-label="Demonstração da Lojario"></video>
-    <details><summary>Descrição do vídeo {{ic:ChevronDown}}</summary><p></p></details>
-    <a class="text-link fallback" href="/videos/loja.mp4">Abrir o vídeo diretamente {{ic:ArrowUpRight}}</a>
-  </dialog>
   <dialog id="zoom" aria-labelledby="zoom-title">
     <div class="bar"><strong id="zoom-title"></strong><button class="round dismiss" aria-label="Fechar imagem">{{ic:X}}</button></div>
     <div class="zoom-pane"><img alt=""></div>

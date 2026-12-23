@@ -1,3 +1,4 @@
+import {films} from '../motion/story.mjs'
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { readFile, readdir, stat } from 'node:fs/promises'
@@ -40,35 +41,64 @@ test('O preço inicial, a renovação e o destino de cada assinatura ficam junto
   assert.doesNotMatch(script,/\bfetch\s*\(|XMLHttpRequest|localStorage|sendBeacon/)
 })
 
-test('As oito telas e os seis atalhos têm imagens para celular e computador',async()=>{
+test('A galeria e a troca de turno têm capturas próprias para celular e computador',async()=>{
   const tabs=one(/data-screen="([^"]+)"/g)
-  assert.equal(new Set(tabs).size,8)
+  assert.equal(new Set(tabs).size,15)
   assert.deepEqual(tabs,screens.map(e=>e[0]))
   const links=one(/data-open="([^"]+)"/g)
-  assert.equal(links.length,7) // Seis atalhos e um link na seção Equipe
+  assert.equal(links.length,5)
   for(const v of links)assert.ok(tabs.includes(v))
-  for(const tab of tabs)for(const suffix of ['','-m'])assert.ok(await fileSize('assets/telas/'+tab+suffix+'.webp')>1000)
+  assert.equal(one(/class="(shift-step)"/g).length,6)
+  for(const photo of one(/data-photo="([^"]+)"/g)){
+    for (const folder of ['celular','telas'])assert.ok(await fileSize('assets/'+folder+'/'+photo+'.webp')>1000)
+  }
+  assert.doesNotMatch(html,/boné|#qty|Ask Lojario|#film\b/i)
 })
-
-test('Os filmes só entram no player após o clique e podem começar sem baixar o arquivo inteiro',async()=>{
+test('Os dois players são inline, silenciosos, com capítulos, transcrições e dois cortes',async()=>{
   assert.deepEqual(one(/data-film="([^"]+)"/g),['loja','lio'])
-  assert.match(html,/<video controls playsinline preload="none" [^>]*><\/video>/)
-  assert.doesNotMatch(html,/<(?:link|video|source)[^>]+\.mp4/)
-  for(const key of ['lio','loja']){
-    assert.ok(html.includes('href="/videos/'+key+'.mp4"'))
-    assert.ok(await fileSize('assets/'+key+'-poster.webp')>1000)
-    const bytes=await readFile('dist/videos/'+key+'.mp4')
-    assert.ok(bytes.length>100_000 && bytes.length<4_000_000)
+  assert.equal(one(/(<video autoplay muted playsinline loop controls preload="none")/g).length,2)
+  assert.doesNotMatch(html,/<dialog[^>]+id="film"|<video[^>]+ src=/)
+  assert.equal(one(/class="(transcript)"/g).length,2)
+  assert.equal(one(/data-seek="(\d+)"/g).length,53)
+  const videos=one(/data-(?:wide|phone)="\/([^"]+)"/g)
+  assert.equal(new Set(videos).size,4)
+  for(const video of videos){
+    assert.ok(await fileSize(video.replace('videos/','assets/').replace('.mp4','-poster.webp'))>1000)
+    const bytes=await readFile('dist/'+video)
+    assert.ok(bytes.length>100_000&&bytes.length<16_000_000)
     assert.equal(bytes.toString('ascii',4,8),'ftyp')
     const header=bytes.indexOf('moov')
-    assert.ok(header>0 && header<bytes.indexOf('mdat'))
+    assert.ok(header>0&&header<bytes.indexOf('mdat'))
+    const offset=bytes.indexOf('mvhd')+4
+    assert.equal(bytes[offset],0)
+    assert.equal(bytes.readUInt32BE(offset+16)/bytes.readUInt32BE(offset+12),video.includes('compra')?96:208)
+    assert.ok(bytes.includes('avc1')&&bytes.includes('mp4a'))
+  }
+  for(const v of Object.values(films)) {
+    assert.ok(v.chapters.every(([s])=>v.story.some(([start])=>start===s)))
+    for (const [i,[t,,,,,photos]] of v.story.entries()) {
+      assert.ok((v.story[i+1]?.[0]??v.seconds)-t>=7)
+      for(const name of photos?.split('>')??[])assert.ok((await stat('motion/shots/'+name+'.webp')).size>0)
+    }
   }
 })
+
+test('A simulação é local e separa o dinheiro da compra do lucro',()=>{
+  assert.deepEqual(one(/data-growth="(\d+)"/g),['0','20'])
+  assert.match(html,/R\$ 480/)
+  assert.match(html,/livres no orçamento/)
+  assert.match(html,/antes do frete/)
+  assert.match(html,/conversa simulada/i)
+  assert.match(html,/15 M por R\$ 600/)
+  assert.match(html,/R\$ 840/)
+  assert.match(html,/R\$ 240/)
+})
+
 
 test('A publicação inclui apenas a página, seus scripts e os arquivos públicos',async()=>{
   assert.deepEqual((await readdir('dist')).sort(),['assets','index.html','lio.js','page.js','style.css','videos'])
   const paths=one(/(?:href|src)="\/([^"]+)"/g)
   for(const p of [...new Set([...paths,'assets/lojario-capa.jpg','assets/lio.webp','assets/balcao-960.webp'])])assert.ok(await fileSize(p)>0)
   assert.match(await readFile('dist/style.css','utf8'),/prefers-reduced-motion:reduce/)
-  assert.match(script,/video\.removeAttribute\('src'\)/)
+  assert.match(script,/IntersectionObserver/)
 })

@@ -8,7 +8,7 @@
     "dev": "node tools/serve.mjs",
     "build": "node tools/build.mjs",
     "preview": "node tools/serve.mjs dist",
-    "lint": "node --check page.js && node --check lio.js && node --check tools/build.mjs",
+    "lint": "node --check page.js && node --check lio.js && node --check tools/build.mjs && node --check motion/filmes.mjs && node --check motion/render.cjs && node --check tools/ui.cjs",
     "test": "node --test tools/test.mjs"
   }
 }

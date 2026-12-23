@@ -17,7 +17,13 @@ O servidor local abre em http://127.0.0.1:3000. Para ver alterações nos arquiv
 
 ## Da primeira visita à assinatura
 
-A abertura leva aos planos ou ao filme de 33 segundos. A Central do Lio mostra como priorizar reposição, recuperar clientes, conferir o lucro e acompanhar a meta. O exemplo de Intelligence permite variar a quantidade de bonés vendidos junto com uma camiseta. A conta mostra faturamento adicional antes dos custos. A seção Equipe simula uma passagem de turno com uma missão até a conclusão.
+**Da venda ao lucro (3min28s)** acompanha uma camiseta de R$ 100 no PDV até o fechamento. A loja de demonstração tem 92 vendas concluídas. Dos R$ 32.450 faturados, saem R$ 17.300 em custos, R$ 680 em taxas e R$ 5.850 em despesas. O resultado estimado é R$ 8.620. A meta de R$ 15 mil usa o lucro operacional de R$ 14.470 antes das despesas. Os R$ 350 vencidos ficam separados.
+
+**Intelligence (1min36s)** compara um pacote fixo de R$ 1.080 com a compra avulsa. A loja registrou P, M e G separadamente. O dono informa o preço e o prazo ao chat. A demonstração usa 6, 36 e 18 vendas nos últimos 30 dias e saldos de 18, 3 e 9. O exemplo calcula cada necessidade para 15 dias, arredonda a demanda para cima por tamanho e desconta o estoque. No ritmo atual, o pedido de 15 M custa R$ 600. Com alta de 20%, o pedido de 19 M e 2 G custa R$ 840. A diferença é orçamento preservado antes do frete. O texto para negociar só vai para a área de transferência quando o visitante pede.
+
+**Edição e reprodução.** Os dois vídeos começam sem som ao chegar à tela. O arquivo é solicitado na primeira interseção visível. Ao sair da tela ou da aba o player pausa, guarda a posição e respeita a pausa manual. Os controles nativos permitem ouvir a trilha. Há capítulos, transcrição e um botão de reprodução se o navegador impedir o início automático. A largura ao chegar ao vídeo determina qual corte será baixado. Os nomes novos evitam reaproveitar filmes antigos no cache.
+
+**Equipe** mostra a prova das 11h em seis etapas. Joana deixa o recado, Camila verifica a escala e distribui as missões, Lucas as recebe no próprio perfil e confirma o recebimento no chat. No fim a dona compara o clima com o desempenho. As telas usam a interface do sistema rodando localmente com uma loja fictícia. As respostas do chat foram roteirizadas.
 
 As demonstrações usam dados fictícios locais. Nenhuma ação da página chama a IA, dispara uma mensagem, cadastra uma loja ou inicia uma cobrança. A área de planos envia apenas o identificador do plano ao domínio do painel.
 
@@ -36,8 +42,10 @@ O checkout controla a disponibilidade, o valor efetivo, o pagamento e a ativaç�
 - `index.html` contém a estrutura, as chamadas, as seções e os metadados. O build substitui os marcadores de ícones e conteúdo.
 - `tools/copy.mjs` concentra planos, telas e perguntas. `tools/build.mjs` inclui esse conteúdo no HTML e copia os arquivos públicos.
 - `page.js` controla os exemplos, o menu, os vídeos com descrição textual e as ampliações. `lio.js` desenha as expressões, os movimentos e os acessórios do Lio. O site respeita a preferência por movimento reduzido e pausa os desenhos fora da tela.
-- `style.css` define a identidade e o layout responsivo. A marca, as imagens de demonstração em duas larguras, a fonte e o desenho do Lio aproveitam materiais da Lojario disponíveis no [PR #10](https://github.com/luizantudesigner-lab/LP-Lojario-3/pull/10). As licenças da Plus Jakarta Sans e dos ícones Lucide estão em `assets/`.
-- O Netlify serve os vídeos sob demanda a partir de `videos/`. Os filmes têm trilhas instrumentais e todo o conteúdo explicativo está em tela. As versões para a web usam AVC/AAC, 1280 × 720, 30 quadros por segundo e início rápido.
+- `style.css` define a identidade e o layout responsivo. A marca, a fonte e o desenho do Lio aproveitam materiais da Lojario disponíveis no [PR #10](https://github.com/luizantudesigner-lab/LP-Lojario-3/pull/10). As licenças da Plus Jakarta Sans e dos ícones Lucide estão em `assets/`.
+- O Netlify serve os vídeos sob demanda a partir de `videos/`. Os filmes têm trilhas instrumentais e todo o conteúdo explicativo está em tela. Os cortes para web usam AVC/AAC a 24 quadros por segundo com início rápido em 1280 × 720 e 720 × 900.
+- As 15 áreas da galeria e os exemplos do Equipe usam capturas de computador em `motion/shots/` e de celular em `assets/celular/`. Só as imagens usadas na página vão para a publicação.
+- `motion/story.mjs` orienta a montagem, as transcrições e os capítulos. Os arquivos de criação ficam fora da pasta pública.
 
 ## Testes
 
@@ -60,13 +68,23 @@ O renderizador é opcional e fica fora da publicação. Use FFmpeg com libx264, 
 ```sh
 npm install --no-save --package-lock=false @napi-rs/canvas@0.1.100
 python3 motion/fonts.py
+ffmpeg -y -i videos/da-venda-ao-lucro.mp4 -vn -ar 48000 motion/tmp/loja.wav
+ffmpeg -y -i videos/a-compra-certa.mp4 -vn -ar 48000 motion/tmp/lio.wav
 for filme in loja lio
 do
-  ffmpeg -n -i "videos/$filme.mp4" -vn "motion/tmp/$filme.wav"
   node motion/render.cjs "$filme" sample
-  node motion/render.cjs "$filme"
-  ffmpeg -n -i "motion/tmp/$filme.mp4" -vf scale=1280:720:flags=lanczos -pix_fmt yuv420p -c:v libx264 -crf 21 -movflags +faststart -c:a aac -b:a 112k "motion/tmp/$filme-web.mp4"
+  node motion/render.cjs "$filme" phone sample
 done
 ```
 
-Revise a versão Full HD e a cópia compacta em `motion/tmp/` antes de substituir os dois MP4 em `videos/`. Se mudar a história ou a duração, atualize as capas, os textos de `page.js` e as durações em `index.html` e `tools/ui.cjs`.
+Confira os quadros em `motion/tmp/`. Os comandos abaixo geram o master em `motion/tmp/` e substituem os MP4 e as capas da página.
+
+```sh
+for filme in loja lio
+do
+  bash motion/encode.sh "$filme" wide
+  bash motion/encode.sh "$filme" phone
+done
+```
+
+Ao alterar a duração ou as cenas, revise a trilha, os destaques em `motion/filmes.mjs`, as durações em `motion/story.mjs` e na chamada da página, os capítulos e os testes. Depois rode o build e verifique os quatro cortes.

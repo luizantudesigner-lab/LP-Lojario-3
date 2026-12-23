@@ -96,18 +96,18 @@ manageMotion()
 
 // No remote request is made. Sample quantities stay in the visitor's browser.
 const insights=[
-  ['Estoque baixo','Camiseta básica M','2 dias',2,'low',
+  ['Estoque baixo','Camiseta básica M','3 dias',3,'low',
     'Reponha a camiseta M primeiro.',
-    'Saíram 7 em uma semana e restam 2. Se o ritmo continuar, elas acabam em dois dias. Confira o prazo do fornecedor hoje.'],
+    'Saíram 36 em 30 dias e restam 3. Nesse ritmo, elas acabam em cerca de 3 dias. Confira o prazo de entrega hoje.'],
   ['Clientes','Desde a última compra','68 dias',7,'people',
     'Vale retomar a conversa com Marina.',
-    'Ela já comprou 4 vezes e costumava levar camisetas. Confira as peças que ela escolheu antes de sugerir uma novidade.'],
+    'Nas quatro visitas, ela levou oito camisetas M. Quando a reposição chegar, pergunte se ela quer provar uma peça.'],
   ['Fechamento','Resultado estimado','R$ 8.620',3,'money',
     'Confira a margem antes de dar desconto.',
     'Dos R$ 32.450 vendidos, saíram R$ 17.300 em produtos, R$ 680 em taxas e R$ 5.850 em despesas. Sobraram 26,6% das vendas.'],
-  ['Meta de lucro','Faltam para a meta','R$ 1.380',9,'trophy',
-    'Faltam R$ 276 de lucro por dia.',
-    'Você chegou a R$ 8.620 da meta de R$ 10 mil. Com 5 dias pela frente, priorize os itens com boa margem que já têm saída.']
+  ['Meta de lucro','Faltam para a meta','R$ 530',9,'trophy',
+    'A loja já alcançou 96,5% da meta.',
+    'A meta é de R$ 15 mil de lucro operacional. Você chegou a R$ 14.470 depois de descontar o custo das peças e as taxas, antes das despesas.']
 ]
 const problems=all('.q-buttons button')
 function readInsight(i) {
@@ -134,18 +134,131 @@ function readInsight(i) {
 problems.forEach((btn,i)=>{btn.onclick=()=>readInsight(i)})
 readInsight(0)
 
-const slider=$('#qty')
-const reais=new Intl.NumberFormat('pt-BR',{style:'currency',currency:'BRL'})
-const simulate=()=>{
-  const n=Number(slider.value)
-  const value= n===1?'1 boné':n+' bonés'
-  setText('#units',value)
-  setText('#formula',n+' × R$ 59,90')
-  setText('#amount','+ '+reais.format(n*5990/100))
-  slider.setAttribute('aria-valuetext',value+' a mais')
+// Only attach a movie once it reaches the viewport. A short scroll away
+// pauses it in place. A pause made on the controls belongs to the viewer.
+const phone=matchMedia('(max-width:680px)')
+function setupFilm(container) {
+  const video=$('video',container)
+  const retry=$('.retry',container), direct=$('.direct',container)
+  const chapters=all('.chapters button',container)
+  let inside=false, manualPause=false, pausedByPage=false, active=0, pending=null
+  const visible=()=>inside&&!document.hidden&&!document.querySelector('dialog[open]')
+  const sizePoster=()=>{
+    if(video.hasAttribute('src'))return
+    if(phone.matches)video.poster=video.dataset.cover
+    else video.poster=video.dataset.cover.replace('-m-poster','-poster')
+  }
+  sizePoster()
+  phone.addEventListener('change',sizePoster)
+  function start(){
+    if(!video.hasAttribute('src')){
+      // WebKit can otherwise restart native autoplay after a manual pause.
+      video.autoplay=false
+      video.muted=true
+      video.playsInline=true
+      container.dataset.layout=phone.matches?'phone':'wide'
+      video.src=phone.matches?video.dataset.phone:video.dataset.wide
+      direct.href=video.src
+    }
+    if(!video.paused)return
+    video.play().catch(error=>{
+      if(error.name!=='AbortError'&&visible()&&!video.error)retry.hidden=false
+    })
+  }
+  function update(){
+    if(visible()){
+      if(!manualPause)start()
+    }else if(!video.paused&&!document.fullscreenElement&&!video.webkitDisplayingFullscreen){
+      pausedByPage=true
+      video.pause()
+    }
+  }
+  video.addEventListener('play',()=>{
+    retry.hidden=true
+    manualPause=false
+  })
+  video.addEventListener('pause',()=>{
+    // The native player can resume before the intersection callback in WebKit.
+    // Look at the actual frame when the viewer uses the pause control.
+    const rect=video.getBoundingClientRect()
+    if(!pausedByPage&&!document.hidden&&!video.ended&&rect.top<innerHeight&&rect.bottom>60)manualPause=true
+    pausedByPage=false
+  })
+  video.addEventListener('error',()=>{
+    direct.hidden=false
+    retry.hidden=true
+  })
+  retry.onclick=()=>{manualPause=false;start()}
+  const sync=()=>{
+    let i=0
+    chapters.forEach((b,n)=>{if(+b.dataset.seek<=video.currentTime)i=n})
+    if(active===i)return
+    active=i
+    chapters.forEach((b,n)=>b.setAttribute('aria-pressed',String(n===i)))
+  }
+  video.addEventListener('timeupdate',sync)
+  video.addEventListener('loadedmetadata',()=>{
+    if(pending!==null){video.currentTime=pending; pending=null}
+    if(!visible())update()
+  })
+  for(const b of all('[data-seek]',container)){
+    b.onclick=()=>{
+      const at=Number(b.dataset.seek)
+      manualPause=false
+      video.scrollIntoView({block:'center',behavior:'instant'})
+      start()
+      if(video.readyState>0) video.currentTime=at
+      else pending=at
+      if(b.closest('details'))video.focus({preventScroll:true})
+      sync()
+    }
+  }
+  document.addEventListener('visibilitychange',update)
+  document.addEventListener('fullscreenchange',update)
+  document.addEventListener('zoom-toggle',update)
+  new IntersectionObserver(([entry])=>{
+    inside=entry.isIntersecting && entry.intersectionRatio>=.18
+    update()
+  },{threshold:[0,.18],rootMargin:'-60px 0px 0px 0px'}).observe(video)
 }
-slider.addEventListener('input',simulate)
-simulate()
+all('.cinema').forEach(setupFilm)
+
+// A deterministic example of a size-by-size purchase, with no customer data.
+const choices=all('[data-growth]')
+function scenario(button) {
+  const factor=1+Number(button.dataset.growth)/100
+  choices.forEach(b=>b.setAttribute('aria-pressed',String(b===button)))
+  const stock=[18,3,9]
+  const demand=[6,36,18].map(q=>Math.ceil(q/2*factor))
+  const order=demand.map((q,i)=>Math.max(0,q-stock[i]))
+  const quantity=order.reduce((a,b)=>a+b)
+  const cost=quantity*40
+  const sizes=order.map((n,i)=>n?n+' '+'PMG'[i]:'').filter(Boolean).join(' e ')
+  all('#demand td').forEach((td,i)=>td.textContent=demand[i])
+  all('#buy td').forEach((td,i)=>td.textContent=order[i])
+  setText('#suggest','Peça '+(factor===1?'só ':'')+sizes+' por R$ '+cost+'.')
+  setText('#because','Com o pacote ainda faltariam '+(demand[1]-stock[1]-10)+' M e sobrariam '+(stock[0]+10-demand[0])+' P. '+
+    (factor===1?'As peças P e G que você tem já cobrem a procura.':'A procura agora passa de 9 para 11 G. As duas extras cobrem essa diferença.'))
+  setText('#days',factor===1?'2 dias e meio':'2 dias')
+  setText('#saving','R$ '+(1080-cost))
+  setText('#draft','Oi! Consegue me entregar '+sizes+' amanhã? São '+quantity+' peças a R$ 40. Confirma os R$ '+cost+' e o valor do frete?')
+  setText('#copied','')
+}
+choices.forEach(b=>b.onclick=()=>scenario(b))
+$('#copy-draft').onclick=async()=>{
+  try{
+    await navigator.clipboard.writeText($('#draft').textContent)
+    setText('#copied','Texto copiado.')
+  }catch{
+    const range=document.createRange()
+    range.selectNodeContents($('#draft'))
+    const selection=getSelection()
+    selection.removeAllRanges()
+    selection.addRange(range)
+    setText('#copied','Copie o texto selecionado.')
+  }
+}
+
 
 const shot=$('#screen-shot')
 const screens=all('[data-screen]')
@@ -154,10 +267,10 @@ let page=0
 function selectScreen(index){
   page=(index+screens.length)%screens.length
   const chosen=screens[page]
-  const {screen,title,copy}=chosen.dataset
+  const {photo,title,copy}=chosen.dataset
   screens.forEach((b,i)=>b.setAttribute('aria-pressed',String(i===page)))
-  $('.screen source').srcset='/assets/telas/'+screen+'-m.webp'
-  shot.src='/assets/telas/'+screen+'.webp'
+  $('.showcase source').srcset='/assets/celular/'+photo+'.webp'
+  shot.src='/assets/telas/'+photo+'.webp'
   shot.alt='Lojario · '+chosen.textContent.trim()+'. '+title
   setText('.caption h3',title)
   setText('.caption p',copy)
@@ -187,68 +300,58 @@ for(const a of all('[data-open]')) a.addEventListener('click',e=>{
   $('.showcase').scrollIntoView({block:'start'})
 })
 
-// Real links still open playable films when dialog support is unavailable.
-const zoom=$('#zoom'), film=$('#film'), video=$('video')
-const filmText={
-  loja:['A Lojario em 33 segundos','Uma venda no caixa reduz o estoque de três camisetas M para duas. No ritmo de uma venda por dia, o Lio avisa que restam dois dias. A loja consulta uma cliente que não volta há 68 dias e passa uma tarefa de reposição para a equipe. No fechamento, R$ 32.450 em vendas menos R$ 17.300 em produtos, R$ 680 em taxas e R$ 5.850 em despesas deixam R$ 8.620. O Lio sugere combinar o boné com a camiseta. Dados de exemplo.'],
-  lio:['Lojario Intelligence em 25 segundos','O dono pergunta se deve baixar o preço de 24 bonés. Na loja de exemplo, saíram 30 camisetas e dois bonés em 30 dias. O Lio sugere experimentar os dois produtos juntos no provador. A camiseta de R$ 89,90 com o boné de R$ 59,90 sai a R$ 149,80, sem desconto. Se cinco clientes levarem também o boné, são R$ 299,50 em vendas adicionais, antes dos custos.']
-}
-for(const btn of all('a[data-film]')) btn.addEventListener('click',e=>{
-  if(!film.showModal || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey)return
-  e.preventDefault()
-  const key=btn.dataset.film
-  setText('#film-title',filmText[key][0])
-  setText('#film details p',filmText[key][1])
-  $('#film details').open=false
-  $('#film .fallback').href=btn.href
-  video.setAttribute('aria-label',filmText[key][0])
-  video.poster='/assets/'+key+'-poster.webp'
-  video.src=btn.href
-  film.showModal()
-  video.play().catch(()=>{/* Native controls stay available if autoplay is blocked. */})
-})
-film.addEventListener('close',()=>{
-  video.pause()
-  video.removeAttribute('src')
-  video.removeAttribute('poster')
-  video.load()
-})
-$('.screen').onclick=()=>{
+const zoom=$('#zoom')
+function preview(source,title) {
   const img=$('img',zoom)
-  img.src=shot.currentSrc||shot.src
-  img.alt=shot.alt
-  setText('#zoom-title',screens[page].textContent.trim())
-  if(zoom.showModal)zoom.showModal()
-  else location.href=img.src
+  img.src=source.currentSrc||source.src
+  img.alt=source.alt
+  setText('#zoom-title',title)
+  if(!zoom.showModal){location.href=img.src;return}
+  zoom.showModal()
+  $('.zoom-pane').scrollTo(0,0)
+  document.dispatchEvent(new Event('zoom-toggle'))
 }
-for(const dlg of [film,zoom]){
-  $('.dismiss',dlg).onclick=()=>dlg.close()
-  dlg.addEventListener('click',e=>{
-    if (e.target!==dlg) return
-    const box=dlg.getBoundingClientRect()
-    if (e.clientX<box.left || e.clientY<box.top || e.clientX>box.right || e.clientY>box.bottom) dlg.close()
-  })
+zoom.onclose=()=>document.dispatchEvent(new Event('zoom-toggle'))
+$('.showcase .screen').onclick=()=>preview(shot,screens[page].textContent.trim())
+$('.dismiss',zoom).onclick=()=>zoom.close()
+zoom.addEventListener('click',e=>{
+  if(e.target!==zoom)return
+  const box=zoom.getBoundingClientRect()
+  if(e.clientX<box.left||e.clientY<box.top||e.clientX>box.right||e.clientY>box.bottom)zoom.close()
+})
+
+for(const button of all('.see-team'))button.onclick=()=>{
+  const src='/assets/'+(phone.matches?'celular':'telas')+'/'+button.dataset.photo+'.webp'
+  const alt=button.textContent.trim()
+  preview({src,alt},alt)
 }
 
-const turn=$('.handover')
-const statusLine=$('.delivered',turn)
-const mission=$('#mission')
-const states=[
-  ['Simular envio da missão',''],
-  ['Concluir como Lucas','Lucas recebeu a missão no início do turno.'],
-  ['Simular de novo','Lucas marcou a missão como concluída às 9h28.']
-]
-mission.onclick=()=>{
-  const i=(Number(turn.dataset.stage)+1)%states.length
-  turn.dataset.stage=String(i)
-  statusLine.hidden=!i
-  setText('#mission span',states[i][0])
-  setText('.delivered span',states[i][1])
-  if(!still()){
-    $('.assignment').animate([{transform:'translateX(0)'},{transform:'translateX(8px) scale(1.022)'},{transform:'translateX(0)'}],{duration:430})
-    all('#mission svg')[i].animate([{transform:'translateY(8px) scale(.7)',opacity:0},{transform:'translateY(-3px) scale(1.12)',opacity:1},{transform:'none',opacity:1}],{duration:430})
-  }
+const steps=all('.shift-step')
+let workIndex=0
+const workPhoto=$('#work-photo')
+const callToAction=['Ver a escala','Criar missões','Entrar como Lucas','Ver a conversa','Conferir o clima','Rever o dia']
+function showShift(n) {
+  workIndex=(n+steps.length)%steps.length
+  steps.forEach((b,i)=>b.setAttribute('aria-pressed',String(i===workIndex)))
+  const step=steps[workIndex]
+  const {photo,head,body,tip}=step.dataset
+  setText('#work-text h3',head)
+  setText('#work-text p',body)
+  setText('#work-text p:last-child',tip)
+  setText('#work-index',(workIndex+1)+' / '+steps.length)
+  $('#next-step').firstChild.nodeValue=callToAction[workIndex]+' '
+  $('#work-zoom source').srcset='/assets/celular/'+photo+'.webp'
+  workPhoto.src='/assets/telas/'+photo+'.webp'
+  workPhoto.alt='Lojario Equipe · '+$('span',step).textContent
+  if(!still())for(const item of [workPhoto,$('#work-text')])item.animate(
+    [{opacity:.3,transform:'translateY(9px)'},{opacity:1,transform:'none'}],{duration:320,easing:'ease-out'})
 }
+steps.forEach((b,i)=>b.onclick=()=>showShift(i))
+$('#next-step').onclick=()=>showShift(workIndex+1)
+$('#back-step').onclick=()=>showShift(workIndex-1)
+$('#work-zoom').onclick=()=>preview(workPhoto,workPhoto.alt)
+
+
 const reveal=new IntersectionObserver(entries=>{
   for(const item of entries) if(item.isIntersecting){
     item.target.classList.remove('before')
@@ -263,5 +366,5 @@ if(!still()) {
     reveal.observe(part)
   }
 }
-const aliases={'#seu-time':'lio','#ia':'lio','#planos':'preco','#telas':'sistema','#como-funciona':'sistema','#gestao':'sistema','#equipe-ia':'lio','#precos':'preco'}
+const aliases={'#seu-time':'equipe','#ia':'lio','#planos':'preco','#telas':'sistema','#como-funciona':'sistema','#gestao':'sistema','#equipe-ia':'lio','#precos':'preco'}
 if(Object.hasOwn(aliases,location.hash))document.getElementById(aliases[location.hash]).scrollIntoView()

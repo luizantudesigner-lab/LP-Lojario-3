@@ -1,373 +1,422 @@
-// Two original, time-addressable films. All amounts and characters are illustrative.
 import { lioDraw } from '../lio.js'
+import { films } from './story.mjs'
 
-const ice='#f5f8ff',sky='#76bbff',night='#060910',blue='#1467ff',mint='#60e6b1',lime='#b9f24a'
-const mid='#aab7cb',ink='#081831'
-const clamp=n=>Math.min(1,Math.max(0,n))
-const ease=n=>1-Math.pow(1-clamp(n),4)
-const back=n=>1+2.55*(clamp(n)-1)**3+1.55*(clamp(n)-1)**2
-const smooth=n=>clamp(n)**2*(3-2*clamp(n))
-const br=n=>Math.round(n).toLocaleString('pt-BR')
+const white='#f8fbff', ink='#061225', blue='#165dff', sky='#78beff', mint='#56ebbe', lime='#bcfa56'
+const grey='#c3d1e7', soft='#354d6d', coral='#ff9e83'
+const clamp=v=>Math.min(1,Math.max(0,v))
+const mix=(a,b,p)=>a+(b-a)*p
+const S=v=>clamp(v)**2*(3-2*clamp(v))
+const E=v=>1-(1-clamp(v))**4
+const B=v=>1+2.52*(clamp(v)-1)**3+1.52*(clamp(v)-1)**2
+const money=n=>'R$ '+Math.round(n).toLocaleString('pt-BR')
 
-export function studio(c, images, avatar, size) {
-  let t=0, T=0
-  const {skin, products, logo}=images
-  const A=avatar.getContext('2d')
-  function at(x,y,scale,angle,draw,alpha=1) {
-    if (scale<=0 || alpha<=0) return
-    c.save()
-    c.globalAlpha*=clamp(alpha)
-    c.translate(x,y)
-    c.scale(scale,scale)
-    c.rotate(angle)
-    draw()
-    c.restore()
+export function studio(c,img,film,portrait,width) {
+ const {story,seconds}=films[film], isAI=film==='lio'
+ const W=portrait?900:1600,H=portrait?1125:900,F=width/W,edge=portrait?48:68
+ const actor=img.make(580,580),pen=actor.getContext('2d')
+ const backgrounds=new Map(),measures=new Map()
+ let T,t,idx,scene,mode,light,fg,acc,muted,theme,duration,phone=portrait
+ function at(x,y,z,r,fn,a=1){
+  if(z<=0||a<=0)return
+  c.save();c.globalAlpha*=clamp(a);c.translate(x,y);c.rotate(r);c.scale(z,z);fn();c.restore()
+ }
+ function rect(x,y,w,h,r,fill,stroke,lw=2){
+  c.beginPath();c.roundRect(x,y,w,h,r)
+  if(fill){c.fillStyle=fill;c.fill()}
+  if(stroke){c.strokeStyle=stroke;c.lineWidth=lw;c.stroke()}
+ }
+ function line(x,y,a,b,col='#5173a5',size=2){
+  c.beginPath();c.moveTo(x,y);c.lineTo(a,b);c.strokeStyle=col;c.lineWidth=size;c.lineCap='round';c.stroke()
+ }
+ function circ(x,y,r,col,stroke,lw=2){
+  c.beginPath();c.arc(x,y,r,0,Math.PI*2)
+  if(col){c.fillStyle=col;c.fill()}
+  if(stroke){c.strokeStyle=stroke;c.lineWidth=lw;c.stroke()}
+ }
+ function font(px,w,track){
+  c.font=px+'px P'+w;c.letterSpacing=px*track+'px'
+ }
+ function measure(s){
+   const key=c.font+c.letterSpacing+s
+   if(!measures.has(key))measures.set(key,c.measureText(s).width)
+   return measures.get(key)
+ }
+ function text(s,x,y,px,col=white,w=800,align='left',limit=1550,tracking=px>=55?-.051:-.026){
+  font(px,w,tracking);c.fillStyle=col;c.textBaseline='middle';c.textAlign=align
+  const size=measure(s)
+  if(size>limit+1) font(Math.floor(px*limit/size),w,tracking)
+  c.fillText(s,x,y,limit)
+ }
+ function para(s,x,y,px,limit,col,weight=500,spacing=1.34,max=5,align='left'){
+  const words=s.replace(/R\$ /g,'R$~').split(' ');let lines
+  do{
+   font(px,weight,-.021);lines=[];let row=''
+   for(let word of words){
+     word=word.replace('~',' ')
+     if(row&&measure(row+' '+word)>limit){lines.push(row);row=''}
+     row+=(row?' ':'')+word
+   }
+   lines.push(row)
+   if(lines.length<=max)break
+  }while(--px>=24)
+  if(lines.length>1&&lines.at(-1).length<6&&lines.at(-2).includes(' ')){
+    const a=lines.at(-2).split(' ');lines[lines.length-1]=a.pop()+' '+lines.at(-1);lines[lines.length-2]=a.join(' ')
   }
-  function rect(x,y,w,h,r,fill,stroke) {
-    c.beginPath()
-    c.roundRect(x,y,w,h,r)
-    if (fill) { c.fillStyle=fill; c.fill() }
-    if (stroke) { c.lineWidth=2;c.strokeStyle=stroke;c.stroke() }
+  lines.forEach((s,i)=>text(s,x,y+px*spacing*i,px,col,weight,align,limit,-.021))
+  return lines.length*px*spacing
+ }
+ function rise(x,y,dt,fn,time=.53){
+  const f=E((t-dt)/time)
+  at(x,y+(1-f)*38,1,0,fn,f)
+ }
+ function mark(x,y,size,full=false){
+  at(x,y,size,0,()=>{c.drawImage(img.logo,0,-32,64,64);text('Lojario',76,-2,55,fg,800,'left',187,-.066)
+    if(full)text('Intelligence',273,-1,43,fg,600)})
+ }
+ function lio(pose,x,y,d,dt=t){
+  pen.setTransform(actor.width/320,0,0,actor.height/320,0,0)
+  lioDraw(pen,img.skin,pose,Math.max(0,dt),{x:-.6+.27*Math.sin(dt*2),y:.28*Math.cos(dt*2)},false)
+  c.drawImage(actor,x-d/2,y-d/2,d,d)
+ }
+ function background(kind){
+  if(!backgrounds.has(kind)){
+   const surf=img.make(W,H),a=surf.getContext('2d')
+   const b=a.createLinearGradient(0,0,W,H)
+   const colors={dark:['#040710','#081327'],ice:['#f8fbff','#e5efff'],blue:['#1146d9','#047afe']}[kind]
+   b.addColorStop(0,colors[0]);b.addColorStop(1,colors[1]);a.fillStyle=b;a.fillRect(0,0,W,H)
+   const glow=(x,y,d,col)=>{const g=a.createRadialGradient(x,y,0,x,y,d);g.addColorStop(0,col);g.addColorStop(1,col.slice(0,7)+'00');a.fillStyle=g;a.fillRect(0,0,W,H)}
+   glow(.88*W,H*.8,W*.55,{dark:'#005aff6d',ice:'#95b9ff9b',blue:'#031051cf'}[kind])
+   glow(W*.64,-80,630,{dark:'#212e6038',ice:'#ffffffaf',blue:'#4ecbffbf'}[kind])
+   backgrounds.set(kind,surf)
   }
-  function line(x,y,to,end,color,width=2) {
-    c.beginPath();c.moveTo(x,y);c.lineTo(to,end);c.strokeStyle=color;c.lineWidth=width;c.stroke()
+  c.drawImage(backgrounds.get(kind),0,0)
+ }
+ function header(){
+  const label=scene[1]
+  mark(edge,64,phone?.7:.78,isAI&&!phone)
+  if(mode!=='outro'&&mode!=='end')text(label,W-edge,64,phone?27:30,fg,700,'right',phone?545:715)
+  const y=H-27
+  line(edge,y,W-edge,y,light?'#a1bce2':'#ffffff2d',4)
+  line(edge,y,edge+(W-edge*2)*T/seconds,y,light?blue:theme==='blue'?white:sky,5)
+ }
+ function editorial(){
+   const title=scene[2].split('|'),body=scene[3],w=phone?W-2*edge:497
+   const y=phone?165:268
+   const big=phone?68:73
+   title.forEach((row,i)=>rise(edge,y+i*(big*1.08),.045+i*.09,()=>text(row,0,0,big,i?acc:fg,800,'left',w)))
+   rise(edge,y+(phone?165:182),.24,()=>para(body,0,0,phone?37:36,w,muted,500,1.345,phone?4:7))
+ }
+ function arrow(x,y,click){
+   if(click>0&&click<.9)circ(x,y,18+E(click/.9)*41,null,'rgba(110,194,255,'+(1-clamp(click/.9))+')',6)
+   at(x,y,1-.2*Math.exp(-120*click**2),-.16,()=>{
+    c.beginPath();c.moveTo(0,0);c.lineTo(13,45);c.lineTo(22,28);c.lineTo(41,27);c.closePath()
+    c.lineWidth=4;c.lineJoin='round';c.strokeStyle='#0c1e40';c.stroke();c.fillStyle='#fff';c.fill()
+   })
+ }
+ function badge(x,y,s,time,col=mint){
+  const f=E((t-time)/.53)
+  at(x,y+23*(1-f),1,0,()=>{
+    font(30,800,-.029);const w=measure(s)+69
+    rect(-w/2,-32,w,64,32,col)
+    text(s,0,-1,30,ink,800,'center',w-34)
+  },f)
+ }
+ // The virtual camera stays on a single action, then follows the result.
+ function camera(x,y,w,h,keys,focus,wide=false){
+  const [from,to]=keys.split('>'),z=to?S((t-2.05)/1.25):S((t-.83)/1.55)
+  const flag=to&&t>=2.15, frame=img[flag?to:from]
+  const [tx,ty,tw,th]=focus
+  const initial=Math.max(w/1440,h/980)
+  const target=Math.max(initial,Math.min(w/(tw*1.135),h/(th*1.28),initial*2.9))
+  const size=mix(initial,target,z)
+  const cx=mix(720,tx+tw/2,z),cy=mix(490,ty+th/2,z)
+  let ox=Math.min(0,Math.max(w-1440*size,w*.5-cx*size))
+  let oy=Math.min(0,Math.max(h-980*size,h*.5-cy*size))
+  const ix=ox+tx*size,iy=oy+ty*size,iw=tw*size,ih=th*size
+  c.save();c.translate(x,y)
+  rect(-8,-8,w+16,h+16,35,light?'#d0e0fd':'#142951',light?'#96b7e9':'#416cab',2)
+  rect(0,0,w,h,27,'#070b15');c.clip()
+  c.drawImage(frame,ox,oy,1440*size,980*size)
+  const hlt=E((t-(to?3.05:2.15))/.67)
+  if(hlt){
+   c.save();c.globalAlpha*=hlt
+   c.beginPath();c.rect(0,0,w,h);c.roundRect(ix,iy,iw,ih,20);c.fillStyle='#01040ba6';c.fill('evenodd')
+   rect(ix,iy,iw,ih,20,null,'#65bbff',4)
+   c.restore()
   }
-  function circle(x,y,r,color) {
-    c.beginPath();c.arc(x,y,r,0,Math.PI*2);c.fillStyle=color;c.fill()
+  if(to&&t>=2.15&&t<2.5){c.save();c.globalAlpha=.5*(1-E((t-2.15)/.35));rect(0,0,w,h,0,'#569aff');c.restore()}
+  const aim={pos:[432,362],customers:[1120,247],tutorials:[690,555],escala:[384,181],turnos:[1260,126],intelligence:[766,586],settings:[324,221],desempenho:[575,180]}[from]
+  const pinpoint=t<2.15&&to&&aim?aim:[tx+tw*.82,ty+th*.76]
+  const click=to?2.15:2.48,mov=S((t-.41)/1.54)
+  if(t>.38&&t<click+.87)at(0,0,1,0,()=>arrow(mix(w*.61,ox+pinpoint[0]*size,mov),mix(h*1.025,oy+pinpoint[1]*size,mov),t-click),clamp((click+.87-t)/.4))
+  c.restore()
+  proof(x,y,w,h)
+  if(scene[7]&&![7,23,39,47,86,102,110,127,135,168,184].includes(scene[0]))badge(x+w*.5,y+h-9,scene[7],Math.min(4,duration*.58),isAI?lime:mint)
+ }
+ // Action close-ups. Keep the explanation in the frame while a piece of the UI opens.
+ function proof(x,y,w,h){
+   if(isAI||!['window','wide'].includes(mode))return
+   const time=scene[0]
+   const notes={
+    31:['receipt','R$ 2,99 de taxa','O cliente paga os mesmos R$ 100.'],
+    55:['chart','R$ 600 por 15 camisetas M','R$ 480 a menos antes do frete'],
+    119:['trophy','R$ 11.350 em vendas','Faltam R$ 650 para a meta.'],
+    152:['chart','Mais vendas no período','Ticket médio quase igual'],
+    7:['chart','92 vendas no período','Ticket médio de R$ 352,72'],
+    23:['receipt','Venda de R$ 100','Pix recebido. Recibo pronto.'],
+    39:['low','36 em 30 dias','1,2 camiseta por dia'],
+    47:['search','3 em estoque + 10 novas','São 13 M para 18 vendas.'],
+    86:['clock','1 recibo em atraso','R$ 350 a receber'],
+    102:['shield','Lucas · Acesso individual','Estoque liberado pelo dono'],
+    110:['box','Missão de Lucas','Conferir 15 peças até as 10h'],
+    127:['win','Conferência concluída','Joana pode atender a cliente.'],
+    135:['people','3 relatos em 5 turnos','Falta de estoque'],
+    168:['money','Aluguel, equipe e contas','R$ 5.850 no mês'],
+    184:['write','Antes de confirmar','Revise as colunas da planilha.']
+   }
+   const note=notes[time]
+   if(!note||t<4.3)return
+   const y0=y+h-86, z=Math.min(1,(w-30)/758)
+   at(x+w/2,y0+130*(1-E((t-4.3)/.69)),z*(.98+.02*B((t-4.3)/.62)),0,()=>{
+     rect(-372,-75,744,154,30,'#0b1e40','#599cff',3)
+     lio(note[0],-268,-19,196,t-4.3)
+     text(note[1],-155,-25,40,white,800,'left',490)
+     text(note[2],-155,29,32,mint,600,'left',494)
+   },E((t-4.3)/.44))
+ }
+
+ function windowScene(){
+  if(phone||mode==='window'){
+    editorial()
+    const x=phone?44:636,y=phone?520:146,w=phone?812:890,h=phone?504:604
+    rise(x,y,.05,()=>camera(0,0,w,h,scene[5],scene[6]))
+  }else{
+    const title=scene[2].split('|').join(' ')
+    rise(edge,186,.015,()=>text(title,0,0,75,fg,800,'left',W-135))
+    rise(edge,270,.17,()=>para(scene[3],0,0,35,1430,muted,500,1.31,2))
+    rise(170,378,.075,()=>camera(0,0,1260,400,scene[5],scene[6],true))
   }
-  function type(s,x,y,px,color=ice,w=800,align='left',space=-.047,limit=1470) {
-    c.font=px+'px P'+w
-    c.letterSpacing=space*px+'px'
-    c.fillStyle=color;c.textAlign=align;c.textBaseline='middle'
-    const width=c.measureText(s).width
-    if (width>limit*1.12) throw Error(s+' largo '+width+' > '+limit)
-    c.fillText(s,x,y,limit)
-  }
-  const center=(s,y,px,color,w)=>type(s,800,y,px,color,w,'center')
-  const small=(s,x,y,col=sky)=>type(s,x,y,24,col,700,'left',.085)
-  function glow(x,y,r,a) {
-    const g=c.createRadialGradient(x,y,0,x,y,r)
-    g.addColorStop(0,a);g.addColorStop(1,a.slice(0,7)+'00')
-    c.fillStyle=g;c.fillRect(x-r,y-r,2*r,2*r)
-  }
-  function bg(style='dark') {
-    c.fillStyle=style==='dark'?night:style==='white'?'#f4f8ff':'#114bfb'
-    c.fillRect(-600,-500,2800,1900)
-    if (style==='dark') {
-      glow(1130+65*Math.sin(T),420,690,'#075aff58')
-      glow(110,975,740,'#0059ff20')
-    } else if (style==='white') {
-      glow(1440,680,970,'#82b9ff7a')
-    } else {
-      glow(1250,65,1100,'#68dcffbb')
-      glow(1400,940,970,'#011056b7')
-    }
-  }
-  function brand(x,y,scale,color=ice,full=false) {
-    at(x,y,scale,0,()=>{
-      c.drawImage(logo,0,-32,64,64)
-      type('Lojario',75,-1,55,color,800,'left',-.066)
-      if(full) type('Intelligence',266,1,45,color,600)
-    })
-  }
-  function id(label,light=false,full=false){
-    brand(86,79,.83,light?ink:ice,full)
-    type(label,1514,79,22,light?'#274a81':ice,600,'right',.067)
-  }
-  function lio(scene,x,y,d,dt=t) {
-    A.setTransform(avatar.width/320,0,0,avatar.height/320,0,0)
-    lioDraw(A,skin,scene,Math.max(dt,0),{x:-.5+.34*Math.sin(dt*2.8),y:.2*Math.cos(dt*2)},false)
-    c.drawImage(avatar,x-d/2,y-d/2,d,d)
-  }
-  function piece(cap,x,y,d,ang=0) {
-    at(x,y,d/640,ang,()=>{
-      c.shadowBlur=32;c.shadowOffsetY=22;c.shadowColor='#0015464f'
-      c.drawImage(products,cap?624:0,0,cap?656:613,640,-320,-320,cap?656:613,640)
-    })
-  }
-  function pop(dt,fn,end=.57) {
-    const p=back(dt/end)
-    at(800,450+(1-p)*100,.78+.22*p,(1-p)*.05,()=>{c.translate(-800,-450);fn()},ease(dt/.24))
-  }
-  function rise(s,x,y,px,delay,col=ice,width=1460,weight=800,align='left') {
-    const v=ease((t-delay)/.62)
-    c.save()
-    c.beginPath();c.rect(x-(align==='center'?width/2+20:16),y-.78*px,width+40,px*1.47);c.clip()
-    c.globalAlpha*=ease((t-delay)/.25)
-    type(s,x,y+(1-v)*px*1.44,px,col,weight,align,-.05,width)
-    c.restore()
-  }
-  function detail(s,x,y,dt=0,color=mid,px=37,limit=760){
-    at(x,y+25*(1-ease((t-dt)/.52)),1,0,()=>type(s,0,0,px,color,500,'left',-.024,limit),ease((t-dt)/.5))
-  }
-  function panel(x,y,w,h,light=false){
-    c.save()
-    c.shadowColor='#00092232';c.shadowOffsetY=22;c.shadowBlur=50
-    rect(x,y,w,h,36,light?'white':'#0c172c')
-    c.restore()
-    rect(x,y,w,h,36,null,light?'#c3d8fb':'#30497a')
-  }
-  function tick(x,y,dt,color=ink){
-    let p=ease(dt/.34)
-    if(!p)return
-    c.lineCap='round'
-    line(x-14,y,x-14+11*Math.min(1,p*2),y+10*Math.min(1,p*2),color,5)
-    if(p>.5)line(x-3,y+10,x-3+18*(p*2-1),y+10-21*(p*2-1),color,5)
-  }
-  function tag(s,x,y,w,col=lime,txt=ink,px=34) {
-    rect(x,y,w,80,40,col)
-    type(s,x+w/2,y+38,px,txt,700,'center',-.03,w-46)
-  }
-  function tape(x,y,angle,dt) {
-    const q=ease(dt/.65)
-    at(x+550*(1-q),y-820*(1-q),.92,angle+.3*(1-q),()=>{
-      panel(-208,-435,416,860,true)
-      brand(-138,-332,.94,ink)
-      for(let i=0;i<3;i++) {
-        type(['Camiseta','Boné','Calça'][i],-146,-217+i*69,29,ink,600)
-        type(['89,90','59,90','149,90'][i],146,-217+i*69,29,ink,700,'right')
-      }
-      line(-147,-23,146,-23,'#b6c6e0')
-      type('R$ 299,70',-150,52,64,blue)
-      small('VENDA CONCLUÍDA',-147,148,ink)
-      for(let k=0;k<63;k++)rect(-145+4.7*k,223,k%3===0?3.6:k%5===1?1:2,86,0,ink)
-    },q)
-  }
-  function ring(x,y,r,p,color,width=6){
-    c.beginPath(); c.arc(x,y,r,-Math.PI/2,(clamp(p)*2-.5)*Math.PI)
-    c.lineWidth=width;c.strokeStyle=color;c.lineCap='round';c.stroke()
-  }
-  function finish(intel) {
-    bg()
-    const v=ease(t/.95)
-    glow(800,460,750,'#0654ff54')
-    for(let j=0;j<5;j++)ring(800,440,410+j*92+t*13,ease(t/1.7),'#3b8cff30',2)
-    at(800,345+260*(1-v),.65+.35*back(t/.8),0,()=>lio(intel?'point':'trophy',0,0,395),v)
-    at(intel?411:538,614+36*(1-v),intel?1.5:2.03,0,()=>brand(0,0,1,ice,intel),v)
-    const s=intel?'O que você perguntaria ao Lio?':'Leve a IA para sua loja física.'
-    rise(s,800,762,50,.48,sky,1300,700,'center')
-  }
-  const shopScenes=[
-    ()=>{
-      bg('blue');brand(86,79,.83);small('LOJA DE EXEMPLO',350,83,ice)
-      const v=ease(t/.58)
-      at(0,0,1,0,()=>tape(1190,449+8*Math.sin(t*2),.19-.08*v,t))
-      rise('A loja',90,266,127,0)
-      rise('vendeu bem.',88,395,117,.12,ice,766)
-      rise('Mas quanto',90,588,90,1.16,ice)
-      rise('sobrou?',90,682,90,1.29,lime)
-    },
-    ()=>{
-      bg('white');id('FRENTE DE CAIXA',true)
-      rise('Uma venda.',82,274,94,.07,ink,710)
-      rise('Estoque em',82,397,92,.19,blue,710)
-      rise('dia.',82,494,92,.28,blue,710)
-      detail('A baixa é automática.',85,650,.45,ink,38)
-      const p=back((t-1.49)/.46)
-      at(1140,456,.83+.17*back(t/.6),-.055+.045*p,()=>{
-        panel(-333,-281,666,578)
-        type('Pedido #0148',-279,-208,44)
-        line(-280,-146,280,-146,'#30497a')
-        piece(0,-199,-25,155)
-        type('Camiseta M',-60,-55,39)
-        type('R$ 89,90',-60,4,37,sky)
-        rect(-282,124,564,102,25,p>.6?mint:blue)
-        type(p>.6?'Venda concluída':'Finalizar venda',0,174,40,p>.6?ink:ice,800,'center')
-        const f=ease((t-1.32)/.6)
-        if(t>1.32)ring(155,178,11+92*f,1,'rgba(255,255,255,'+(1-f)+')',7)
-      })
-      pop(t-1.91,()=>{
-        panel(744,380,744,136,true)
-        type('Estoque',805,447,41,ink)
-        type('3',1170,445,63,'#7385a1')
-        line(1245,447,1293,447,blue,5);line(1278,430,1293,447,blue,5);line(1278,464,1293,447,blue,5)
-        type('2',1356,443,75,blue)
-      })
-    },
-    ()=>{
-      bg();id('CENTRAL DO LIO  /  ESTOQUE')
-      small('NO RITMO ATUAL',92,226)
-      rise('Só mais',85,355,108,.04,ice)
-      rise('2 dias.',80,521,176,.2,sky)
-      detail('Sai uma por dia. Reponha',92,680,.65,ice)
-      detail('antes que alguém peça e falte.',92,735,.78,ice)
-      at(1168,473,.76+.24*back(t/.62),0,()=>lio('empty',0,0,600))
-      pop(t-.87,()=>tag('2 camisetas M',927,707,480,ice,ink,38))
-    },
-    ()=>{
-      bg('white');id('CLIENTES',true)
-      rise('Quem comprava',85,290,79,.01,ink,710)
-      rise('sempre e',85,385,87,.14,ink)
-      rise('sumiu?',82,510,128,.29,blue)
-      detail('Consulte o histórico antes',90,677,.8,ink)
-      detail('de retomar a conversa.',90,728,.9,ink)
-      ;['Clara Lima','Iara Silva','Marina Luz'].forEach((name,i)=>{
-        const q=ease((t-i*.12)/.64)
-        const front=i===2
-        const s=ease((t-1)/.55)
-        at(1165+(1-q)*530,291+116*i+(front? -12*s:0),front?1+s*.115:.875+i*.04,(i-2)*.048*(1-s),()=>{
-          panel(-284,-128,568,256,!front)
-          circle(-190,-36,49,front?blue:'#d2e2ff')
-          type(name[0]+name.split(' ')[1][0],-190,-36,33,front?ice:ink,700,'center')
-          type(name,-111,-58,41,front?ice:ink)
-          if(front)type((i+2)+' compras',-111,-4,31,front?sky:blue,600)
-          if(front)type('Há 68 dias sem voltar',-226,72,38,ice,700)
-        },q)
-      })
-      pop(t-1.5,()=>tag('Ver perfil da cliente',903,715,516,blue,ice,36))
-    },
-    ()=>{
-      bg('blue');id('LOJARIO EQUIPE')
-      rise('O próximo',87,302,94,.05)
-      rise('turno já sabe',87,405,91,.16,ice,700)
-      rise('o que fazer.',87,508,93,.27,lime,704)
-      detail('Defina a tarefa, o prazo',90,663,.7,ice)
-      detail('e quem vai cuidar dela.',90,715,.8,ice)
-      const p=ease((t-1.63)/.46)
-      pop(t,()=>{
-        panel(826,200,672,520)
-        small('MISSÃO  /  HOJE, 14H',885,278)
-        type('Conferir a grade M',883,387,54,ice)
-        type('Responsável pela reposição',885,465,33,mid,500)
-        type('Camila Rocha',885,524,42)
-        rect(879,591,568,86,23,p>.5?mint:'#203358')
-        if(p>.5)tick(976,633,t-1.75)
-        type(p>.5?'Concluída':'Em andamento',1164,633,38,p>.5?ink:ice,700,'center')
-      })
-      pop(t-2.05,()=>lio('win',1392,247,218,t-2.05))
-    },
-    ()=>{
-      bg();id('FECHAMENTO DO MÊS')
-      rise('O que sobrou',85,270,86,.03,ice,692)
-      rise('das vendas?',85,371,86,.2,sky,686)
-      const lines=[['Vendas','32.450'],['Custo dos produtos','17.300'],['Taxas','680'],['Despesas','5.850']]
-      lines.forEach(([name,value],i)=>{
-        const p=ease((t-.1-i*.16)/.5)
-        at(824+(1-p)*205,260+i*118,1,0,()=>{
-          type(name,0,0,34,mid,500)
-          type((i?'− ':'')+'R$ '+value,661,0,42,ice,700,'right')
-          line(0,57,664,57,'#283b57')
-        },p)
-      })
-      detail('Resultado estimado',90,563,.78,mid)
-      const p=ease((t-.84)/1.14)
-      if(p)type('R$ '+br(8620*p),85,678,115,mint,800,'left',-.06,690)
-    },
-    ()=>{
-      bg('white');id('CONVERSA DE EXEMPLO',true,true)
-      pop(t,()=>{
-        rect(456,178,1000,137,[46,46,8,46],blue)
-        type('Lio, o que posso vender junto?',953,245,54,ice,700,'center')
-      })
-      lio('point',287,552,397)
-      pop(t-.63,()=>{
-        panel(505,389,971,326,true)
-        type('Lio',568,456,43,blue)
-        type('Teste o boné com a camiseta.',567,543,49,ink,800)
-        type('A camiseta vende bem e 24 bonés',568,612,41,ink,500)
-        type('ainda estão na prateleira.',568,665,41,ink,500)
-      })
-    },
-    ()=>finish(false)
-  ]
-  const aiScenes=[
-    ()=>{
-      bg();id('CONVERSA DE EXEMPLO',false,true)
-      for(let i=0;i<4;i++){
-        const p=back((t-i*.08)/.73)
-        piece(1,1132+47*(3-i),373+59*i+(1-p)*410,505*p,-.1+.025*i+.035*Math.sin(t*2))
-      }
-      rise('Lio, tenho',84,255,86,.01)
-      rise('24 bonés',80,377,126,.13,sky)
-      rise('parados.',83,493,101,.22,sky)
-      detail('Preciso baixar o preço?',90,679,.56,ice,48)
-    },
-    ()=>{
-      bg('white');id('ÚLTIMOS 30 DIAS',true,true)
-      rise('Olha o que já vende bem.',800,229,82,0,ink,1415,800,'center')
-      for(let j=0;j<2;j++) {
-        const k=ease((t-.24-j*.2)/.83), y=426+193*j
-        at(0,(1-k)*63,1,0,()=>{
-          piece(j,224,y,157,.03*Math.sin(t*3))
-          type(j?'Bonés':'Camisetas',366,y,42,ink,700)
-          rect(699,y-29,602,58,29,'#d3e0f7')
-          rect(699,y-29,(j?41:602)*k,58,22,j?'#4c8aff':blue)
-          type(String(Math.round(k*(j?2:30))),1384,y,68,blue,800,'center')
-        },k)
-      }
-      detail('Unidades vendidas na loja de exemplo',472,799,.91,'#374e78',32)
-    },
-    ()=>{
-      bg('blue');id('A IDEIA DO LIO',false,true)
-      rise('Mostre os dois',85,267,83,.06,ice,740)
-      rise('no provador.',85,359,88,.2,lime,719)
-      detail('Quem já escolheu a camiseta',91,517,.45,ice,39)
-      detail('pode experimentar o boné',91,570,.56,ice,39)
-      detail('na frente do espelho.',91,623,.65,ice,39)
-      const p=ease(t/.69), k=back((t-.23)/.73)
-      piece(0,1114,440-280*(1-p),p*553,-.13+.03*Math.sin(t*3))
-      piece(1,1280,602+202*(1-k),k*467,.12+.025*Math.sin(t*3))
-    },
-    ()=>{
-      bg();id('SEM DESCONTO',false,true)
-      const vals=['R$ 89,90','R$ 59,90']
-      vals.forEach((v,i)=>{
-        const p=ease((t-.2*i)/.62)
-        at(325+492*i,405+(1-p)*245,.71+.29*p,.12*(1-p),()=>{
-          circle(0,0,189,'#142446')
-          piece(i,0,-13,308,-.05*Math.sin(t*2+i))
-          type(v,0,276,56,ice,700,'center')
-        },p)
-      })
-      type('+',568,410,87,sky,600,'center')
-      pop(t-.74,()=>{
-        type('=',1058,410,80,sky,500,'center')
-        type('A dupla',1315,318,43,ice,600,'center')
-        type('R$ 149,80',1310,423,80,lime,800,'center',-.061,398)
-        type('Preço cheio',1315,532,39,mid,600,'center')
-      })
-    },
-    ()=>{
-      bg('white');id('NO BALCÃO',true,true)
-      const p=ease(t/.59)
-      at(348,466,p,.08*(p-1),()=>lio('wave',0,0,508))
-      pop(t-.06,()=>{
-        rect(667,192,813,251,[37,37,37,7],blue)
-        type('“Quer ver como fica',723,279,58)
-        type('com o boné azul?”',723,355,58)
-      })
-      detail('Se 5 clientes levarem o boné,',668,540,1.69,ink,44,817)
-      detail('isso soma mais',668,601,1.86,ink,44)
-      const v=ease((t-2.05)/1.18)
-      if (v)type('R$ '+(299.5*v).toFixed(2).replace('.',','),666,708,114,blue)
-      detail('Simulação de vendas, antes dos custos.',673,816,2.48,'#365477',28)
-    },
-    ()=>finish(true)
-  ]
-  return (film,time)=>{
-    T=time
-    const shop=film==='loja'
-    const marks=shop?[0,3.75,7.75,11.75,15.75,19.75,23.75,29.25,33]:[0,4,8,12,16,21.85,25]
-    const duration=marks.at(-1)
-    const j=Math.max(0,Math.min(marks.length-2,marks.findLastIndex(m=>T>=m)))
-    t=T-marks[j]
-    const left=marks[j+1]-T
-    const into=j?1-ease(t/.36):0, out=left<.33&&j<marks.length-2?smooth((.33-left)/.36):0
-    c.setTransform(size/1600,0,0,size/1600,0,0)
-    c.fillStyle=night;c.fillRect(0,0,1600,900)
-    at(800,450,1+into*.08+out*.14,0,()=>{
-      c.translate(-800,-450)
-      ;(shop?shopScenes:aiScenes)[j]()
-    })
-    if(j>0&&t<.3 || left<.3&&j<marks.length-2) {
-      const k=smooth(.5+(t<.3?t:-left)/.6)
-      at(-1500+4600*k,450,1,-.16,()=>{
-        rect(-1180,-790,2320,1570,0,sky)
-        rect(-1135,-790,2190,1570,0,blue)
-        rect(-1035,-790,2070,1570,0,night)
-        brand(-164,0,1.3)
-      })
-    }
-    rect(0,892,1600*(T/duration),8,0,'#69b3ff')
-  }
+ }
+ function hero(){
+   const photo=img.balcao
+   const art=phone?680:900
+   const size=Math.max(W/photo.width,art/photo.height)
+   c.drawImage(photo,(W-photo.width*size)*.93,H-art+(art-photo.height*size)*.42,photo.width*size,photo.height*size)
+   const bg=phone?c.createLinearGradient(0,0,0,H):c.createLinearGradient(0,0,W,0)
+   bg.addColorStop(0,'#040813');bg.addColorStop(phone?.4:.29,'#040813');bg.addColorStop(phone?.6:.56,'#02071700')
+   c.fillStyle=bg;c.fillRect(0,0,W,H)
+   const dark=c.createLinearGradient(0,H-155,0,H)
+   dark.addColorStop(0,'#04081200');dark.addColorStop(1,'#040812ce');c.fillStyle=dark;c.fillRect(0,H-155,W,155)
+   const y=phone?157:241
+   rise(edge,y,.015,()=>text('23 de dezembro   /   92 vendas',0,0,29,sky,700))
+   const big=money(32450*E((t+.07)/1.14))
+   text(big,edge,y+113,phone?132:124,white,800,'left',phone?795:666)
+   rise(edge,y+219,.2,()=>text('em vendas.',0,0,phone?82:92,sky))
+   rise(edge,y+(phone?306:332),.68,()=>para(scene[3],0,0,phone?40:45,phone?755:595,white,600,1.3,2))
+ }
+ function outro(){
+   const sz=phone?440:600,xx=phone?W/2:1198,yy=phone?324:451
+   for(let j=0;j<3;j++){
+     const q=(t*.29+j/3)%1
+     circ(xx,yy,sz*(.32+.52*q),null,'rgba(130,197,255,'+(.45*(1-q))+')',2)
+   }
+   lio(isAI?'point':'win',xx,yy,sz,t)
+   const y=phone?586:229
+   const center=phone?'center':'left',x=phone?W/2:edge
+   scene[2].split('|').forEach((s,i)=>rise(x,y+i*(phone?78:99),.14*i,()=>text(s,0,0,phone?73:92,i?(isAI?sky:lime):fg,800,center,phone?820:873)))
+   rise(x,y+(phone?188:231),.43,()=>para(scene[3],0,0,phone?37:41,phone?777:750,white,600,1.36,3,center))
+   rise(x,y+(phone?368:432),.81,()=>text(isAI?'Lojario Intelligence':'Poucas vagas no lançamento',0,0,phone?36:37,white,800,center,780))
+ }
+ function mainStage(fn){
+  const x=phone?44:634,y=phone?514:142,z=phone?.902:1
+  at(x,y+29*(1-E(t/.48)),z,0,fn,E((t+.17)/.51))
+ }
+ function bubble(x,y,w,h,s,px=35,onBlue=true){
+   rect(x,y,w,h,32,onBlue?blue:'#152541',onBlue?null:'#365280')
+   para(s,x+33,y+44,px,w-66,white,600,1.34,Math.floor((h-18)/(1.28*px)))
+ }
+ function message(){
+   editorial();mainStage(()=>{
+     panel()
+     lio('people',149,143,213)
+     text('Marina Luz',285,119,53)
+     text('8 camisetas M  ·  4 compras',285,187,35,grey,600)
+     rise(65,278,.75,()=>bubble(0,0,777,226,'“Oi, Marina! Chegou a básica M que você gosta. Quer que eu separe uma para provar amanhã?”',40))
+     rise(68,556,1.25,()=>text('Sugestão para revisar antes de enviar',0,0,30,mint,600))
+   })
+ }
+ function panel(){
+   rect(0,0,900,605,43,'#091326','#385580',2)
+   rect(3,3,894,599,40,null,'#ffffff08')
+ }
+ function ledger(){
+   editorial()
+   mainStage(()=>{
+     panel()
+     const after=mode==='profit'
+     const rows=after?[['Resultado operacional',14470],['Aluguel e equipe',-5300],['Energia e internet',-550]]:[['Vendas concluídas',32450],['Custo das peças',-17300],['Taxas de pagamento',-680]]
+     let count=rows[0][1]
+     for(let i=0;i<3;i++){
+       const [s,n]=rows[i]
+       const dt=.16+i*1.05,p=E((t-dt)/.72)
+       if(i)count+=n*p
+       rise(55,78+100*i,dt,()=>{
+         text(s,0,0,34,grey,600,'left',470)
+         text((n<0?'− ':'')+money(Math.abs(n)),790,0,43,n<0?coral:white,800,'right',335)
+       })
+     }
+     line(55,347,845,347)
+     text(after?'Lucro estimado':'Antes das despesas',55,419,34,mint,700)
+     text(money(count),51,511,99,white,800,'left',565)
+     if(after)lio('money',733,474,245)
+     else lio('chart',737,474,232)
+   })
+   if(t>4.63){
+     const f=S((t-4.63)/.58)
+     mainStage(()=>at(0,0,1,0,()=>{const old=t;t-=3.25;camera(0,0,900,605,scene[5],scene[6]);t=old},f))
+   }
+ }
+
+ function shirt(x,y,d,color,label='',dt=0){
+   const f=B((t-dt)/.55)
+   if(f<=0)return
+   at(x,y,d*f/100,0,()=>{
+     const path=()=>{c.beginPath();c.moveTo(-16,-41);c.bezierCurveTo(-10,-27,10,-27,16,-41)
+       for(const [u,v] of [[31,-37],[51,-16],[36,0],[29,-6],[29,42],[-29,42],[-29,-6],[-36,0],[-51,-16],[-31,-37]])c.lineTo(u,v)
+       c.closePath()}
+     path();c.lineJoin='round';c.fillStyle=color;c.fill();c.strokeStyle=color;c.lineWidth=4;c.stroke()
+     if(label)text(label,0,3,34,color===blue?white:ink,800,'center')
+   })
+ }
+ function grid(head,rows,tint,rowMark=-1){
+   const xx=[81,275,513,762]
+   head.forEach((s,i)=>text(s,xx[i],73,32,grey,700,'center',i?212:106))
+   line(44,123,856,123)
+   rows.forEach((row,i)=>rise(0,184+108*i,.41+i*.23,()=>{
+     const chosen=i===rowMark
+     if(chosen)rect(29,-48,842,96,21,'#153367')
+     shirt(xx[0],0,85,i===1?sky:white,row[0],.49+i*.23)
+     for(let j=1;j<=3;j++)rise(xx[j],0,j*.24+i*.2,()=>text(row[j],0,0,49,j===3?tint[i]:white,800,'center',217))
+   }))
+   line(44,461,856,461)
+ }
+ function intelligence(){
+   editorial();mainStage(()=>{
+     if(mode==='ask'||mode==='send'||mode==='stress'){
+       camera(0,0,900,605,scene[5],scene[6]||[470,337,773,417])
+       const ask=mode==='ask',send=mode==='send'
+       const time=ask?3.1:2.3
+       rise(20,send?188:241,time,()=>{
+         rect(0,0,860,send?400:341,33,'#091527','#5487eb')
+         lio(send?'write':ask?'search':'chart',118,114,183,t-time)
+         text(send?'Para o fornecedor':ask?'Pergunta do lojista':'Lio  ·  Nova projeção',236,85,42)
+         text(send?'Revise antes de enviar':ask?'Na conversa com o Lio':'Vendas por tamanho',236,147,31,mint,700)
+         const s=ask?'“A grade sai por R$ 1.080. Avulsa, R$ 40 a peça. Como cubro os próximos 15 dias?”':send?'“Você consegue entregar 19 M e 2 G amanhã? São 21 peças a R$ 40. Confirma os R$ 840 e o valor do frete?”':'Com mais 20% de procura, as 18 M viram 21,6. Para cobrir, conte com 22.'
+         para(s,40,226,36,774,white,600,1.36,send?4:3)
+       })
+       return
+     }
+     panel()
+     switch(mode){
+       case 'quote':
+         text('Pedido de 30 camisetas',49,72,42)
+         lio('box',688,291,359)
+         for(let i=0;i<3;i++){
+           const y=168+114*i
+           shirt(108,y,97,[white,sky,mint][i],'PMG'[i],.21+.27*i)
+           for(let j=0;j<10;j++)shirt(215+56*(j%5),y-24+48*Math.floor(j/5),45,[white,sky,mint][i],'',.51+i*.36+.047*j)
+         }
+         line(54,468,846,468)
+         rise(49,528,1.88,()=>text('De R$ 1.200 por',0,0,39,grey,600))
+         rise(851,523,1.98,()=>text(money(1200-120*E((t-2.2)/.94)),0,0,75,mint,800,'right'))
+         break
+       case 'offer':
+         text('Cotação do fornecedor',48,74,42)
+         ;[['Grade fechada','10 P   +   10 M   +   10 G','R$ 36'],['Avulsas','Escolha os tamanhos','R$ 40']].forEach(([title,sub,v],i)=>rise(49,211+176*i,.45+.76*i,()=>{
+           rect(0,-80,802,156,22,i?'#162642':'#133369')
+           text(title,31,-28,42);text(sub,31,31,32,grey,600)
+           text(v,767,-25,51,i?white:mint,800,'right');text('por peça',767,33,30,grey,600,'right')
+         }))
+         badge(450,533,'Orçamento de R$ 1.080',2.1,sky)
+         break
+       case 'mix':
+         text('Vendas dos últimos 30 dias',49,69,42)
+         ;[6,36,18].forEach((n,i)=>{
+           const y=180+i*111,p=E((t-.26-.23*i)/1.4)
+           shirt(96,y,98,i===1?mint:white,'PMG'[i],.24*i)
+           rect(184,y-24,511,48,19,'#1d304f')
+           if(p)rect(184,y-24,511*n*p/36,48,19,i===1?mint:blue)
+           text(String(Math.round(p*n)),797,y,53,i===1?mint:white,800,'center')
+         })
+         badge(450,522,'36 das 60 peças eram M',1.97,lime)
+         break
+       case 'predict':
+         grid(['Tam.','Na loja','Previsão','Diferença'],[['P','18','3','+15'],['M','3','18','−15'],['G','9','9','0']],[grey,coral,grey],1)
+         rise(451,530,2.3,()=>text('Só falta o tamanho M.',0,0,44,coral,800,'center'))
+         break
+       case 'short':
+         text('Para vender 18 M',48,72,48)
+         for(let i=0;i<18;i++){
+           const x=111+(i%6)*135,y=179+Math.floor(i/6)*95
+           shirt(x,y,92,i<3?white:i<13?sky:'#522b36',i<13?'M':'',.25+i*.088)
+           if(i>=13)rise(x,y,1.71+.08*(i-13),()=>text('?',0,3,39,coral,800,'center'))
+         }
+         ;[['3 na loja',white],['10 na grade',sky],['Faltam 5',coral]].forEach(([lab,color],i)=>rise(158+286*i,519,.3+.88*i,()=>text(lab,0,0,40,color,800,'center')))
+         break
+       case 'buy':case 'extra':{
+         const up=mode==='extra'
+         grid(['Tam.','Previsão','Na loja','Pedido'],up?[['P','4','18','0'],['M','22','3','19'],['G','11','9','2']]:[['P','3','18','0'],['M','18','3','15'],['G','9','9','0']],[grey,mint,up?mint:grey],1)
+         rise(55,528,1.98,()=>text((up?'21':'15')+' peças × R$ 40',0,0,41,grey,600))
+         rise(843,524,2.19,()=>text(money((up?840:600)*E((t-2.19)/.89)),0,0,62,mint,800,'right'))
+         break
+       }
+       case 'compare':
+         for(let i=0;i<2;i++){
+           const y=82+160*i
+           rise(47,y,.32*i,()=>{
+             text(i?'Pedido avulso':'Grade fechada',0,0,41)
+             text(i?'R$ 600':'R$ 1.080',800,0,44,i?mint:white,800,'right')
+             rect(0,48,800,40,16,'#263654')
+             const z=E((t-.35*i)/1.17)
+             if(z)rect(0,48,800*(i?600/1080:1)*z,40,16,i?mint:sky)
+           })
+         }
+         rise(47,464,1.72,()=>{
+           text(money(480*E((t-1.8)/1.35)),0,-14,103,mint)
+           text('a menos em mercadoria',0,73,36,grey,600)
+         })
+         lio('chart',700,462,251)
+         break
+     }
+   })
+ }
+
+ function draw(second) {
+   T=second
+   idx=story.findLastIndex(v=>v[0]<=second)
+   scene=story[idx];t=T-scene[0];mode=scene[4]
+   duration=(story[idx+1]?.[0]||seconds)-scene[0]
+   theme=(['wide','outro','mix','compare'].includes(mode)||scene[1]==='Clientes'||scene[1]==='Escala e missões')?'blue':(['message','profit','predict','buy','ask','extra'].includes(mode)||[1,4,9,10,14,19].includes(idx)&&!isAI)?'ice':'dark'
+   light=theme==='ice';fg=light?ink:white;acc=light?blue:theme==='blue'?lime:sky;muted=light?soft:theme==='blue'?white:grey
+   c.setTransform(F,0,0,F,0,0)
+   background(theme)
+   switch(mode){
+    case 'hook': hero();break
+    case 'window':case 'wide':windowScene();break
+    case 'message':message();break
+    case 'profit':case 'ledger':ledger();break
+    case 'outro':case 'end':outro();break
+    default:intelligence()
+   }
+   header()
+   if(phone&&mode!=="outro"&&mode!=="end")text("Exemplo",W-edge,H-56,22,muted,600,"right")
+   if(!phone&&!['outro','end','hook'].includes(mode))text('Loja de exemplo',edge,H-62,23,muted,600)
+   // The chapter change is timed to a short sweep, never a cut mid-sentence.
+   const dt=t<.23?t:-(duration-t)
+   if((dt>=0?idx:idx+1)%3===0&&Math.abs(dt)<.17 && T>.25 && T<seconds-.3){
+    const cut=(dt<0?1+dt/.17:dt/.17)*W
+    rect(dt<0?0:cut,0,dt<0?cut:W-cut,H,0,'#145bfe')
+   }
+ }
+ return draw
 }

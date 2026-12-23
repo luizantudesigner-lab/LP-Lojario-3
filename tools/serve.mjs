@@ -1,5 +1,6 @@
 import { createServer } from 'node:http'
-import { readFile, stat } from 'node:fs/promises'
+import { createReadStream } from 'node:fs'
+import { stat } from 'node:fs/promises'
 import { fileURLToPath } from 'node:url'
 if(process.argv[2]!=='dist') await import('./build.mjs')
 const base = new URL('../dist/',import.meta.url)
@@ -16,6 +17,10 @@ createServer(async (req,res)=>{
     if(start>end){res.writeHead(416,{'Content-Range':'bytes */'+size});return res.end()}
     res.writeHead(range?206:200,{'Content-Type':types[pathname.split('.').pop()]||types.html,'Content-Length':end-start+1,
       'Accept-Ranges':'bytes',...(range?{'Content-Range':'bytes '+start+'-'+end+'/'+size}:{})})
-    res.end(req.method==='HEAD'?undefined:(await readFile(file)).subarray(start,end+1))
+    if(req.method==='HEAD')return res.end()
+    const stream=createReadStream(file,{start,end})
+    res.on('close',()=>stream.destroy())
+    stream.on('error',()=>res.destroy())
+    stream.pipe(res)
   }catch{if(!res.headersSent) res.writeHead(404);res.end()}
 }).listen(port,'127.0.0.1',()=>console.log('http://127.0.0.1:'+port))
