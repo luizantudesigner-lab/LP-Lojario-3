@@ -1,21 +1,43 @@
 <!doctype html>
-<html lang="pt-BR" class="dark scroll-smooth">
+<html lang="pt-BR">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Lojario — Uma equipe de IA trabalhando na sua loja</title>
-    <meta name="description" content="A Lojario coloca inteligência artificial na rotina da sua loja: ela cuida do estoque, das compras, dos clientes e das contas, e te diz o que fazer com base nos números reais do seu negócio." />
-    <meta property="og:title" content="Lojario — Uma equipe de IA trabalhando na sua loja, junto com você" />
-    <meta property="og:description" content="Gerente de estoque, comprador, analista financeiro e mais: uma equipe de IA que trabalha com os números da sua loja. IA inclusa, sem configurar nada." />
+    <title>Lojario: instale IA na sua loja física</title>
+    <meta name="description" content="O sistema da loja com inteligência artificial dentro. A Lojario acompanha caixa, estoque, clientes e equipe e mostra o que fazer hoje para vender mais." />
+    <meta name="theme-color" content="#07090E" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="canonical" href="https://lojario.com/" />
     <meta property="og:type" content="website" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta property="og:url" content="https://lojario.com/" />
+    <meta property="og:title" content="Instale IA na sua loja física" />
+    <meta property="og:description" content="Caixa, estoque, clientes e equipe com uma IA que mostra o que fazer hoje. Lançamento em janeiro de 2027." />
+    <meta property="og:image" content="https://lojario.com/og.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
     <meta name="twitter:card" content="summary_large_image" />
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;450;500;550;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
   </head>
-  <body class="bg-[#05070B] text-[#F7F8FA] antialiased selection:bg-[#1A8CFF]/20 selection:text-white">
+  <body>
     <div id="root"></div>
+    <!-- Cópia estática da lista de espera para o Netlify detectar o formulário.
+         Os nomes dos campos precisam ser iguais aos de src/components/Waitlist.tsx. -->
+    <form name="lista-espera" method="POST" data-netlify="true" netlify-honeypot="bot-field" hidden>
+      <input type="hidden" name="form-name" value="lista-espera" />
+      <input type="text" name="bot-field" />
+      <input type="text" name="nome" />
+      <input type="text" name="loja" />
+      <input type="email" name="email" />
+      <input type="tel" name="whatsapp" />
+      <input type="text" name="cidade-uf" />
+      <select name="plano">
+        <option value="Essencial">Essencial</option>
+        <option value="Pro">Pro</option>
+        <option value="Intelligence">Intelligence</option>
+        <option value="Ainda não sei">Ainda não sei</option>
+      </select>
+      <input type="checkbox" name="consentimento" value="sim" />
+    </form>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>
-
