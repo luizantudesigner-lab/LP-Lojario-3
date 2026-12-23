@@ -394,7 +394,7 @@ blockquote { margin: 0 0 14px; padding: 18px 22px; border-radius: 24px 24px 24px
   .hero { padding-top: 112px; }
   .hero-shop .shop { width: 940px; margin: -52px 0 -30px calc(50% - 610px); }
   .t4 { display: none; }
-  .t2 { left: 58%; top: 25%; } .t3 { left: 45%; top: 28.5%; }
+  .t2 { left: 62%; top: 17.5%; } .t3 { left: 45%; top: 28.5%; }
   .actions .btn { flex: 1 1 100%; }
   .video { width: 100%; } .video h2 { width: calc(100% - 40px); margin-inline: auto; } .vimeo { border-radius: 0; }
   .chat { padding: 16px; border-radius: 30px; margin-inline: -8px; }
