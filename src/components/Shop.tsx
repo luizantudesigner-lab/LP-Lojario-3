@@ -57,10 +57,10 @@ const C = { coral: '#ff7a59', sun: '#ffc24b', mint: '#5fd3b0', sky: '#70b7ff', c
 const wood = '#c78a56';
 const woodDark = '#9a6539';
 
-export function Shop({ on, lio, lioClass = '', children }: { on: boolean; lio?: LioScene; lioClass?: string; children?: ReactNode }) {
+export function Shop({ on, lio, lioClass = '', view = '0 0 1600 760', children }: { on: boolean; view?: string; lio?: LioScene; lioClass?: string; children?: ReactNode }) {
   return (
     <div className="shop" data-on={on}>
-      <svg viewBox="0 0 1600 760" role="img" aria-label="Loja física vista por dentro: vitrine, prateleiras, caixa, uma cliente e a equipe">
+      <svg viewBox={view} role="img" aria-label="Loja física vista por dentro: vitrine, prateleiras, caixa, uma cliente e a equipe">
         <defs>
           <linearGradient id="wall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#1c3f96" /><stop offset="1" stopColor="#2a55bd" /></linearGradient>
           <linearGradient id="floor" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#14296a" /><stop offset="1" stopColor="#0b1536" /></linearGradient>

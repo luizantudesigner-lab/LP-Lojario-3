@@ -3,11 +3,11 @@ import mark from '../assets/sacola.svg';
 import { PANEL } from '../lib/content';
 
 const links = [
-  ['Na loja', '#na-loja'],
-  ['Intelligence', '#intelligence'],
+  ['Como funciona', '#sistema'],
+  ['A IA', '#ia'],
   ['Equipe', '#equipe'],
-  ['Sistema', '#sistema'],
-  ['Planos', '#preco'],
+  ['Preços', '#preco'],
+  ['Dúvidas', '#faq'],
 ];
 
 export function Brand() {
