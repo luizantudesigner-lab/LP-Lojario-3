@@ -30,15 +30,20 @@ Donos de loja física, muitos com pouca prática em tecnologia. Isso decide o re
 | --- | --- | --- |
 | Abertura | [Hero.tsx](src/sections/Hero.tsx) | O que é a Lojario e a loja que acende. |
 | Telas do sistema | [Screens.tsx](src/sections/Screens.tsx) | Oito telas reais, com imagens próprias para celular. |
-| O que a IA avisa | [Alerts.tsx](src/sections/Alerts.tsx) | O que vai faltar, quem parou de comprar e o que está parado. |
+| O time inteiro | [Crew.tsx](src/sections/Crew.tsx) | Seis trabalhos que a Lojario faz pela loja. |
+| O que a loja perde | [Losses.tsx](src/sections/Losses.tsx) | Três perdas comuns e uma conta com os números do lojista. |
+| Intelligence | [Intelligence.tsx](src/sections/Intelligence.tsx) | Quatro apertos da loja. Cada um abre uma campanha completa. |
+| Equipe | [Team.tsx](src/sections/Team.tsx) | Um dia de loja, da abertura ao fim do expediente, com tarefas e permissões que respondem ao toque. |
 | Vídeo | [Video.tsx](src/sections/Video.tsx) | Vídeo de 1 minuto no Vimeo. |
-| Intelligence | [Intelligence.tsx](src/sections/Intelligence.tsx) | Um pedido de exemplo e as quatro partes da resposta. |
-| Equipe | [Team.tsx](src/sections/Team.tsx) | Celular interativo do funcionário e o painel do dono reagindo. |
 | Começar | [Start.tsx](src/sections/Start.tsx) | Os três primeiros passos. |
-| Preços | [Plans.tsx](src/sections/Plans.tsx) | Os três planos e o que cada um inclui. |
+| Preços | [Plans.tsx](src/sections/Plans.tsx) | Os três planos e a lista de tudo o que vem em todos eles. |
 | Perguntas, fim e rodapé | [End.tsx](src/sections/End.tsx) | Dúvidas, chamada final e contatos. |
 
-Preços, planos e perguntas ficam em [content.ts](src/lib/content.ts). Antes de mudar uma promessa, confira a seção **Planos e piloto** do README do painel.
+### Onde mudar o conteúdo
+
+- **Preços, ferramentas, planos e perguntas** ficam em [content.ts](src/lib/content.ts). O número de ferramentas é contado a partir da lista. Inclua só o que já funciona e confira a seção **Planos e piloto** do README do painel.
+- **Campanhas do Intelligence** ficam em [campaigns.ts](src/lib/campaigns.ts). O total e o faturamento são calculados pelo preço, pelo desconto e pelo menor estoque. Se mudar um preço, atualize também o valor escrito nos textos da mesma campanha.
+- **Limites da promessa.** A IA escreve o plano, o roteiro e os textos. Ela não gera artes, não publica, não envia mensagens e não garante vendas.
 
 ## Lista de espera
 

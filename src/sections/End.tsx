@@ -16,9 +16,9 @@ export function Final({ join }: { join: () => void }) {
   return (
     <section className="final">
       <div className="final-copy">
-        <h2>Comece 2027 com a loja em ordem.</h2>
+        <h2>A próxima loja com IA da sua rua pode ser a sua.</h2>
         <button type="button" className="btn" onClick={join}>Entrar na lista de espera</button>
-        <p className="fine">Entre na lista, garanta o desconto do primeiro mês e só decida no lançamento.</p>
+        <p className="fine">Lançamento em janeiro de 2027. Quem está na lista paga menos no primeiro mês e só decide no lançamento.</p>
       </div>
       <div className="hero-shop"><Shop on lio="star" lioClass="is-in" /></div>
     </section>
@@ -29,7 +29,7 @@ export function Footer() {
   return (
     <footer className="wrap foot">
       <Brand />
-      <nav aria-label="Rodapé"><a href="#sistema">Como funciona</a><a href="#ia">A IA</a><a href="#equipe">Equipe</a><a href="#preco">Preços</a><a href="#faq">Dúvidas</a><a href={PANEL}>Entrar no painel</a><a href={`mailto:${CONTACT}`}>{CONTACT}</a></nav>
+      <nav aria-label="Rodapé"><a href="#sistema">Como funciona</a><a href="#intelligence">Intelligence</a><a href="#equipe">Equipe</a><a href="#preco">Preços</a><a href="#faq">Dúvidas</a><a href={PANEL}>Entrar no painel</a><a href={`mailto:${CONTACT}`}>{CONTACT}</a></nav>
       <p>© 2026 Lojario</p>
     </footer>
   );

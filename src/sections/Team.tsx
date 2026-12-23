@@ -1,129 +1,124 @@
-import { useEffect, useRef, useState } from 'react';
-import { CalendarDays, Check, ListChecks, MessageCircle, Send, Target } from 'lucide-react';
-import { Lio } from '../components/Lio';
-import { useInView, useReducedMotion } from '../lib/hooks';
+import { useState, type ReactNode } from 'react';
+import { Check, Mic, Play } from 'lucide-react';
+import { countTools, tools } from '../lib/content';
 
-const tasks = ['Repor a vitrine', 'Etiquetar a coleção nova', 'Organizar o provador'];
-const replies = ['Chegou a camisa de linho', 'Cliente pediu o 42', 'Vitrine pronta'];
-const views = [
-  { id: 'missoes', label: 'Tarefas', icon: ListChecks },
-  { id: 'chat', label: 'Chat', icon: MessageCircle },
-  { id: 'escala', label: 'Escala', icon: CalendarDays },
-  { id: 'meta', label: 'Meta', icon: Target },
-] as const;
-type View = (typeof views)[number]['id'];
+const Av = ({ who }: { who: string }) => <span className="av" data-who={who}>{who}</span>;
 
-const abilities: [string, string][] = [
-  ['Tarefas', 'Para uma pessoa ou para todos, com prazo e foto quando ficar pronto.'],
-  ['Conversa da loja', 'Recados, fotos e áudios separados do WhatsApp pessoal.'],
-  ['Horários e folgas', 'A escala da semana à vista de todo mundo.'],
-  ['Metas', 'Cada vendedor vê quanto já vendeu e quanto falta.'],
-  ['Troca de turno', 'Quem sai deixa anotado o que quem entra precisa saber.'],
-  ['Acesso separado', 'Você escolhe quem vende, quem mexe no estoque e quem pode cancelar.'],
+function Card({ time, title, text, wide, children }: { time: string; title: string; text: string; wide?: boolean; children: ReactNode }) {
+  return (
+    <article data-wide={wide}>
+      <p className="time">{time}</p>
+      <h3>{title}</h3>
+      <p>{text}</p>
+      <div className="ui">{children}</div>
+    </article>
+  );
+}
+
+const tasks: [string, string, string][] = [
+  ['Repor a vitrine', 'Lucas, até 10h', 'Urgente'],
+  ['Etiquetar a coleção nova', 'Camila, hoje', 'Alta'],
+  ['Organizar o provador', 'Qualquer pessoa', ''],
 ];
 
-type Event = { id: number; text: string };
+function Missions() {
+  const [done, setDone] = useState<number[]>([]);
+  const last = done[done.length - 1];
+  return (
+    <>
+      {tasks.map(([name, who, level], i) => (
+        <button key={name} type="button" className="task" aria-pressed={done.includes(i)} onClick={() => setDone(done.includes(i) ? done.filter((x) => x !== i) : [...done, i])}>
+          <i><Check size={19} strokeWidth={3.4} /></i>
+          <span>{name}<small>{who}</small></span>
+          {level && <b data-level={level}>{level}</b>}
+        </button>
+      ))}
+      <p className="notice" aria-live="polite">{last === undefined ? 'Toque em uma tarefa para concluir.' : done.length === tasks.length ? 'Aviso para você: tudo pronto na loja.' : `Aviso para você: “${tasks[last][0]}” ficou pronta.`}</p>
+    </>
+  );
+}
+
+const week = ['Seg', 'Ter', 'Qua', 'Qui', 'Sex', 'Sáb'];
+const rota: [string, string, string[]][] = [
+  ['LM', 'Lucas', ['Folga', '9 às 18', '9 às 18', '9 às 18', '12 às 20', '9 às 15']],
+  ['CR', 'Camila', ['9 às 18', 'Folga', '12 às 20', '9 às 18', '9 às 18', '9 às 15']],
+  ['PS', 'Paulo', ['12 às 20', '12 às 20', 'Férias', 'Férias', 'Férias', 'Férias']],
+];
+const mood: [string, number][] = [['Excelente', 9], ['Bom', 17], ['Normal', 8], ['Cansativo', 4], ['Difícil', 2]];
+
+function Access() {
+  const [on, setOn] = useState([true, true, false, false]);
+  return (
+    <ul className="access">
+      {['Vender no caixa', 'Ver o estoque', 'Mudar preços', 'Cancelar vendas'].map((name, i) => (
+        <li key={name}><button type="button" role="switch" aria-checked={on[i]} onClick={() => setOn(on.map((v, k) => (k === i ? !v : v)))}>{name}<i /></button></li>
+      ))}
+    </ul>
+  );
+}
 
 export function Team({ join }: { join: () => void }) {
-  const [ref, seen] = useInView<HTMLDivElement>(true, 0.4);
-  const reduce = useReducedMotion();
-  const [view, setView] = useState<View>('missoes');
-  const [done, setDone] = useState<number[]>([]);
-  const [sent, setSent] = useState<string[]>([]);
-  const [feed, setFeed] = useState<Event[]>([{ id: 0, text: 'Lucas iniciou o turno' }]);
-  const touched = useRef(false);
-  const count = useRef(1);
-
-  const report = (text: string) => setFeed((list) => [{ id: count.current++, text }, ...list].slice(0, 4));
-  const toggle = (i: number) => {
-    const has = done.includes(i);
-    setDone(has ? done.filter((x) => x !== i) : [...done, i]);
-    report(has ? `Lucas reabriu “${tasks[i]}”` : `Lucas concluiu “${tasks[i]}”`);
-  };
-  const say = (text: string) => {
-    setSent((list) => [...list, text]);
-    report(`Lucas no chat: “${text}”`);
-  };
-
-  // Um toque de exemplo, para mostrar que o celular é de verdade.
-  useEffect(() => {
-    if (!seen || reduce) return;
-    const timer = setTimeout(() => { if (!touched.current) toggle(0); }, 1300);
-    return () => clearTimeout(timer);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [seen, reduce]);
-
+  const total = countTools(tools.filter((g) => g.name === 'Equipe'));
   return (
     <section className="team" id="equipe">
       <div className="wrap">
         <div className="team-head">
-          <h2>A loja anda mesmo quando você não está.</h2>
-          <p className="lead">O funcionário abre o celular e vê as tarefas, o horário e a meta dele. Quando termina, aparece no seu painel, sem você precisar ligar para perguntar.</p>
+          <h2>Sua equipe sabe o que fazer, mesmo quando você não está.</h2>
+          <p className="lead">Chega de recado perdido no grupo, vitrine por arrumar e vendedor sem saber quanto falta para a meta. Veja um dia de loja com a Equipe da Lojario.</p>
         </div>
 
-        <div className="team-demo" ref={ref}>
-          <div className="team-side">
-            <h3>No celular do funcionário</h3>
-            <p>Experimente: toque em uma tarefa e veja o aviso chegar para você.</p>
-          </div>
-          <div className="phone" onPointerDown={() => { touched.current = true; }}>
-            <div className="phone-screen">
-              <div className="phone-top"><span className="av">LM</span><div><strong>Oi, Lucas</strong><small>Em turno desde 09:02</small></div></div>
-              <div className="phone-body" key={view}>
-                {view === 'missoes' && (
-                  <>
-                    <p className="phone-title">{done.length === tasks.length ? 'Tudo pronto por hoje' : `${tasks.length - done.length} ${tasks.length - done.length === 1 ? 'tarefa' : 'tarefas'} para hoje`}</p>
-                    {tasks.map((task, i) => (
-                      <button key={task} type="button" className="task" aria-pressed={done.includes(i)} onClick={() => toggle(i)}>
-                        <i><Check size={18} strokeWidth={3.4} /></i><span>{task}</span>
-                      </button>
-                    ))}
-                    {done.length === tasks.length && <Lio scene="trophy" size={150} />}
-                  </>
-                )}
-                {view === 'chat' && (
-                  <>
-                    <div className="bubbles">
-                      <p>Bom dia! Como está a vitrine?</p>
-                      {sent.map((text, i) => <p className="mine" key={i}>{text}</p>)}
-                    </div>
-                    <div className="quick">{replies.filter((r) => !sent.includes(r)).map((r) => <button key={r} type="button" onClick={() => say(r)}>{r}<Send size={15} /></button>)}</div>
-                  </>
-                )}
-                {view === 'escala' && (
-                  <>
-                    <p className="phone-title">Sua semana</p>
-                    <ul className="week">
-                      {[['Seg', 'Folga'], ['Ter', '9h às 18h'], ['Qua', '9h às 18h'], ['Qui', '9h às 18h'], ['Sex', '12h às 20h'], ['Sáb', '9h às 15h']].map(([day, time]) => <li key={day} data-off={time === 'Folga'}><b>{day}</b>{time}</li>)}
-                    </ul>
-                  </>
-                )}
-                {view === 'meta' && (
-                  <>
-                    <p className="phone-title">Meta do mês</p>
-                    <p className="goal">R$ 9.010</p>
-                    <div className="bar"><i style={{ width: '75%' }} /></div>
-                    <p>75% da meta de R$ 12.000. Faltam 8 dias.</p>
-                    <Lio scene="chart" size={150} />
-                  </>
-                )}
-              </div>
-              <div className="phone-nav" role="tablist" aria-label="Áreas da equipe">
-                {views.map(({ id, label, icon: Icon }) => <button key={id} type="button" role="tab" aria-selected={view === id} onClick={() => setView(id)}><Icon size={21} />{label}</button>)}
-              </div>
+        <div className="day-grid">
+          <Card time="8h50" title="Cada um chega e vê o próprio dia" text="O funcionário entra com o acesso dele e já encontra o turno, as vendas, a meta e as tarefas.">
+            <div className="who"><Av who="LM" /><div>Bom dia, Lucas<small>Turno iniciado às 8h50</small></div></div>
+            <dl className="trio"><div><dt>Vendas hoje</dt><dd>4</dd></div><div><dt>Da meta</dt><dd>75%</dd></div><div><dt>Tarefas</dt><dd>3</dd></div></dl>
+            <p className="notice">Comece por: repor a vitrine, até 10h.</p>
+          </Card>
+
+          <Card time="9h" title="As tarefas saem do papel" text="Para uma pessoa ou para todos, com prazo, urgência e foto de como ficou.">
+            <Missions />
+          </Card>
+
+          <Card time="11h30" title="A loja conversa em um lugar só" text="Mensagem, foto, áudio e PDF, com canais de estoque e comunicados. Fora do WhatsApp pessoal.">
+            <div className="talk">
+              <p><Av who="CR" /><span><b>Camila</b>@Lucas, chegou a camisa de linho. Coloca na frente?</span></p>
+              <p className="mine"><span>Já está na vitrine. 👏 3</span></p>
+              <p><Av who="PS" /><span className="audio"><Play size={18} fill="currentColor" /><i /><Mic size={17} />0:12</span></p>
             </div>
-          </div>
-          <div className="owner">
-            <h3>No seu celular ou computador</h3>
-            <div className="owner-count"><b>{done.length}</b><span>de {tasks.length} tarefas prontas hoje</span></div>
-            <div className="bar"><i style={{ width: `${(done.length / tasks.length) * 100}%` }} /></div>
-            <ul aria-live="polite">{feed.map((e) => <li key={e.id}><span className="av">LM</span>{e.text}<small>agora</small></li>)}</ul>
-          </div>
+          </Card>
+
+          <Card time="15h" title="Todo vendedor sabe quanto falta" text="Meta e supermeta de cada um, com as medalhas de quem se destaca.">
+            <ul className="race">
+              <li><Av who="CR" /><div>Camila<small>Meta batida. Rumo à supermeta.</small><span><i style={{ width: '100%' }} data-win /></span></div><b>104%</b></li>
+              <li><Av who="LM" /><div>Lucas<small>Faltam R$ 2.990</small><span><i style={{ width: '75%' }} /></span></div><b>75%</b></li>
+            </ul>
+            <p className="medals"><b>Na mosca</b><b>Cliente fiel</b><b>Clube dos 100</b></p>
+          </Card>
+
+          <Card time="18h" title="Quem sai avisa quem entra" text="A passagem de turno mostra as vendas do período e guarda o recado.">
+            <div className="who"><Av who="LM" /><div>Lucas passou o turno<small>12 vendas, das 8h50 às 18h</small></div></div>
+            <blockquote>A cliente do vestido azul volta amanhã às 10h. Deixei separado no provador.</blockquote>
+            <p className="turn"><span>Como foi o dia?<b>Bom</b></span><span>O que dificultou?<b>Falta de estoque</b></span></p>
+          </Card>
+
+          <Card time="20h" title="Você descobre o que atrapalha as vendas" text="No fim do turno, cada um conta como foi o dia. Você vê o que se repete.">
+            <div className="mood">{mood.map(([name, n]) => <p key={name}><span>{name}</span><i style={{ width: `${n * 5.5}%` }} /><b>{n}</b></p>)}</div>
+            <p className="notice">O que mais dificultou: falta de estoque, 6 vezes.</p>
+          </Card>
+
+          <Card wide time="Toda semana" title="A escala à vista de todo mundo" text="Horários, folgas e férias em uma tela. Ninguém precisa perguntar quem abre a loja amanhã.">
+            <div className="rota" role="table" aria-label="Escala da semana">
+              <div role="row"><span role="columnheader"><span className="sr">Pessoa</span></span>{week.map((d) => <span role="columnheader" key={d}>{d}</span>)}</div>
+              {rota.map(([av, name, days]) => <div role="row" key={av}><span role="rowheader"><Av who={av} />{name}</span>{days.map((d, i) => <span role="cell" key={week[i]} data-off={d === 'Folga' || d === 'Férias'}><small>{week[i]}</small>{d}</span>)}</div>)}
+            </div>
+          </Card>
+
+          <Card time="Sempre" title="Você escolhe o que cada um pode fazer" text="Cada pessoa tem o próprio acesso. Saiu da loja? Você bloqueia na hora.">
+            <Access />
+          </Card>
         </div>
 
-        <dl className="abilities">{abilities.map(([name, text]) => <div key={name}><dt>{name}</dt><dd>{text}</dd></div>)}</dl>
         <div className="team-end">
-          <p>A Equipe vem nos três planos.</p>
+          <p>São {total} ferramentas para a sua equipe, em todos os planos.</p>
           <button type="button" className="btn white" onClick={join}>Entrar na lista de espera</button>
         </div>
       </div>

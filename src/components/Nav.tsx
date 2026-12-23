@@ -4,7 +4,7 @@ import { PANEL } from '../lib/content';
 
 const links = [
   ['Como funciona', '#sistema'],
-  ['A IA', '#ia'],
+  ['Intelligence', '#intelligence'],
   ['Equipe', '#equipe'],
   ['Preços', '#preco'],
   ['Dúvidas', '#faq'],

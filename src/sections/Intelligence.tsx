@@ -1,67 +1,129 @@
 import { useState } from 'react';
-import { Check, Copy } from 'lucide-react';
+import { CalendarHeart, Check, Copy, PackageOpen, Phone, TrendingDown, UserRoundX } from 'lucide-react';
 import { Lio } from '../components/Lio';
+import { Frame, Garment } from '../components/Scene';
+import { asks, campaigns, quote, reais } from '../lib/campaigns';
 
-const message = 'Oi! Separei uma combinação de bermuda e camisa para o fim de semana. A bermuda sai por R$ 89,90 e a camisa por R$ 109,90. Quer que eu te mande uma foto das duas juntas no seu tamanho?';
-const tabs = ['O que oferecer', 'O que gravar', 'O que mandar', 'Quem chamar'] as const;
+const icons = [TrendingDown, PackageOpen, UserRoundX, CalendarHeart];
 
-function Panel({ tab }: { tab: (typeof tabs)[number] }) {
+function CopyText({ text }: { text: string }) {
   const [copied, setCopied] = useState(false);
-  if (tab === 'O que oferecer')
-    return (
-      <>
-        <dl className="offer">
-          <div><dt>Bermuda Elastano</dt><dd>R$ 89,90</dd></div>
-          <div><dt>Camisa Premium</dt><dd>R$ 109,90</dd></div>
-          <div className="total"><dt>As duas juntas</dt><dd>R$ 199,80</dd></div>
-        </dl>
-        <p>Pelo estoque de hoje, dá para vender até 41 vezes.</p>
-      </>
-    );
-  if (tab === 'O que gravar')
-    return (
-      <>
-        <p>Um vídeo de 20 segundos, com as falas prontas:</p>
-        <ol className="scenes">{['Qual camisa combina com essa bermuda?', 'Eu usaria essa aqui, com a manga dobrada.', 'O look completo sai por R$ 199,80.', 'Me manda seu tamanho que eu confiro aqui pra você.'].map((line) => <li key={line}>{line}</li>)}</ol>
-      </>
-    );
-  if (tab === 'O que mandar')
-    return (
-      <>
-        <blockquote>{message}</blockquote>
-        <button type="button" className="mini-btn" onClick={() => { navigator.clipboard?.writeText(message).then(() => setCopied(true), () => {}); }}>{copied ? <Check size={18} /> : <Copy size={18} />} {copied ? 'Copiado' : 'Copiar mensagem'}</button>
-      </>
-    );
   return (
-    <>
-      <dl className="offer">
-        <div><dt>Ana Lima</dt><dd>Não vem há 65 dias</dd></div>
-        <div><dt>Ivo Reis</dt><dd>Não vem há 72 dias</dd></div>
-      </dl>
-      <p>Clientes que já compraram mais de uma vez e pararam de voltar.</p>
-    </>
+    <button type="button" className="mini-btn" onClick={() => { navigator.clipboard?.writeText(text).then(() => setCopied(true), () => {}); }}>
+      {copied ? <Check size={18} /> : <Copy size={18} />} {copied ? 'Copiado' : 'Copiar'}
+    </button>
   );
 }
 
 export function Intelligence({ join }: { join: () => void }) {
-  const [tab, setTab] = useState<(typeof tabs)[number]>(tabs[0]);
+  const [at, setAt] = useState(0);
+  const c = campaigns[at];
+  const sum = quote(c);
+  const [a, b] = c.items;
   return (
-    <section className="wrap intel" id="intelligence">
-      <div className="intel-copy">
-        <h2>Precisa vender mais? Peça um plano.</h2>
-        <p className="lead">Escreva para o Lio, a IA da Lojario, como você falaria com um sócio. Ele olha o que tem na sua loja e responde com o que oferecer, o que gravar e o que mandar no WhatsApp.</p>
-        <button type="button" className="btn" onClick={join}>Quero o plano Intelligence</button>
-        <div className="limits">
-          <Lio scene="shield" size={96} />
-          <p><strong>Quem decide é você.</strong> O Lio não muda preço, não mexe no estoque e não manda mensagem sozinho.</p>
+    <section className="intel" id="intelligence">
+      <div className="wrap">
+        <div className="intel-head">
+          <div>
+            <h2>O mês apertou? O Intelligence monta a campanha para você virar o jogo.</h2>
+            <p className="lead">Ele conhece o seu estoque, os seus preços, as suas vendas e os clientes que sumiram. Você conta o problema, como contaria a um sócio, e recebe a campanha inteira para colocar na rua no mesmo dia.</p>
+          </div>
+          <Lio scene="win" size={300} />
         </div>
-      </div>
-      <div className="chat">
-        <p className="ask">Preciso faturar mais R$ 8 mil até sábado. O que você sugere?</p>
-        <div className="reply"><Lio scene="point" size={84} /><p>Junte duas peças que você já tem. Quem veio buscar a bermuda pode levar a camisa também, sem você dar desconto.</p></div>
-        <div className="intel-tabs" role="tablist" aria-label="Partes do plano">{tabs.map((name) => <button key={name} type="button" role="tab" aria-selected={tab === name} onClick={() => setTab(name)}>{name}</button>)}</div>
-        <div className="tab-body" role="tabpanel" key={tab}><Panel tab={tab} /></div>
-        <p className="fine">Exemplo com dados fictícios.</p>
+
+        <h3 className="pick-title">Qual é o aperto da sua loja hoje? Escolha um e veja a resposta.</h3>
+        <div className="pick" role="tablist" aria-label="Situações da loja">
+          {campaigns.map(({ id, button }, i) => {
+            const Icon = icons[i];
+            return <button key={id} type="button" role="tab" aria-selected={i === at} aria-controls="campanha" onClick={() => setAt(i)}><Icon size={30} strokeWidth={1.9} />{button}</button>;
+          })}
+        </div>
+
+        <div id="campanha" role="tabpanel" className="campaign" key={c.id}>
+          <p className="ask">{c.ask}</p>
+          <div className="reply"><Lio scene="point" size={104} /><p>{c.answer}</p></div>
+
+          <div className="board">
+            <article className="b-offer">
+              <h3>A oferta, com a conta feita</h3>
+              <dl>
+                {c.items.map((i) => (
+                  <div key={i.name}>
+                    <svg viewBox="0 0 100 100" aria-hidden="true"><Garment piece={i.piece} color={i.color} /></svg>
+                    <dt>{i.name}<small>{i.stock} no estoque</small></dt><dd>{reais(i.price)}</dd>
+                  </div>
+                ))}
+                <div className="total"><dt>{c.discount ? `Total, com ${c.discount}% de desconto` : 'Total da venda'}</dt><dd>{reais(sum.total)}</dd></div>
+              </dl>
+              <p className="money">Vendendo os {sum.times} conjuntos, entram <b>{reais(sum.revenue)}</b></p>
+              <p>{c.why}</p>
+            </article>
+
+            <article className="b-video">
+              <h3>O vídeo, cena por cena</h3>
+              <p>O que filmar, o que dizer e o que escrever na tela. Dá para gravar sozinho, com o celular.</p>
+              <ol>
+                {c.scenes.map((s, i) => (
+                  <li key={s.sec}>
+                    <div className="frame"><Frame index={i} a={a} b={b} who={at} /><span>{s.screen}</span></div>
+                    <small>{s.sec}</small>
+                    <p>“{s.say}”</p>
+                    <p className="film">{s.film}</p>
+                  </li>
+                ))}
+              </ol>
+            </article>
+
+            <article className="b-whats">
+              <h3>A mensagem do WhatsApp</h3>
+              <blockquote>{c.whats}</blockquote>
+              <CopyText key={c.id} text={c.whats} />
+            </article>
+
+            <article>
+              <h3>A legenda do Instagram</h3>
+              <p>{c.post}</p>
+              <CopyText key={c.id} text={c.post} />
+            </article>
+
+            <article>
+              <h3>Quem chamar primeiro</h3>
+              <ul className="b-people">{c.clients.map(([name, info]) => <li key={name}><i><Phone size={19} /></i><div>{name}<small>{info}</small></div></li>)}</ul>
+            </article>
+
+            <article>
+              <h3>O que fazer na loja hoje</h3>
+              <ol className="b-steps">{c.steps.map((s) => <li key={s}>{s}</li>)}</ol>
+            </article>
+
+            <article className="b-say">
+              <h3>O que dizer no balcão</h3>
+              <p>“{c.counter}”</p>
+            </article>
+
+            <article>
+              <h3>Quanto gastar em anúncio</h3>
+              <p>{c.ad}</p>
+            </article>
+          </div>
+          <p className="fine">Exemplo com dados fictícios. O resultado depende das vendas da sua loja.</p>
+        </div>
+
+        <div className="intel-more">
+          <div>
+            <h3>Não é igual a perguntar para uma IA qualquer.</h3>
+            <p>Uma IA comum não sabe o que você vende. O Intelligence olha a sua loja antes de responder. Ele confere o que tem na prateleira, faz a conta com os seus preços e explica como se fosse o primeiro dia de quem vai executar.</p>
+            <p><b>Quem decide é você.</b> Ele não muda preço, não mexe no estoque e não manda mensagem sozinho.</p>
+          </div>
+          <div>
+            <h3>E dá para pedir muito mais.</h3>
+            <ul>{asks.map((q) => <li key={q}>{q}</li>)}</ul>
+          </div>
+        </div>
+        <div className="intel-end">
+          <p>Um plano de vendas sempre que você precisar, por cerca de R$ 10 por dia.</p>
+          <button type="button" className="btn" onClick={join}>Quero o plano Intelligence</button>
+        </div>
       </div>
     </section>
   );

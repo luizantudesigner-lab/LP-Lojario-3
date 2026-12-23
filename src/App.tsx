@@ -3,7 +3,8 @@ import { Nav } from './components/Nav';
 import { Waitlist } from './components/Waitlist';
 import { Hero } from './sections/Hero';
 import { Screens } from './sections/Screens';
-import { Alerts } from './sections/Alerts';
+import { Crew } from './sections/Crew';
+import { Losses } from './sections/Losses';
 import { Video } from './sections/Video';
 import { Intelligence } from './sections/Intelligence';
 import { Team } from './sections/Team';
@@ -23,11 +24,12 @@ export default function App() {
         <Hero join={join} />
         <div className="day">
           <Screens />
-          <Alerts />
+          <Crew />
+          <Losses />
         </div>
-        <Video />
         <Intelligence join={() => setPlan('Intelligence')} />
         <Team join={join} />
+        <Video />
         <div className="day">
           <Start />
           <Plans join={setPlan} />

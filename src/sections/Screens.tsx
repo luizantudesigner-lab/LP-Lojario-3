@@ -28,7 +28,7 @@ export function Screens() {
   return (
     <section className="wrap screens" id="sistema">
       <h2>A loja inteira na sua mão.</h2>
-      <p className="lead">Toque em uma parte da loja para ver a tela de verdade.</p>
+      <p className="lead">Do caixa ao fechamento do mês, tudo no mesmo sistema. Toque em uma parte para ver a tela de verdade.</p>
       <div className="screen-tabs" role="tablist" aria-label="Partes do sistema">
         {screens.map(({ id, name, icon: Icon }, i) => (
           <button key={id} type="button" role="tab" id={`aba-${id}`} aria-controls="tela" aria-selected={i === at} onClick={() => setAt(i)}><Icon size={28} strokeWidth={1.9} />{name}</button>

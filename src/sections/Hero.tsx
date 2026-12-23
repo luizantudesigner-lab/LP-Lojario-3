@@ -13,12 +13,12 @@ export function Hero({ join }: { join: () => void }) {
       <div className="hero-copy">
         <h1>Instale IA na sua loja física.</h1>
         <div>
-          <p className="lead">Caixa, estoque, clientes e equipe em um lugar só. E uma inteligência artificial que avisa o que está acabando, quem parou de comprar e o que fazer para vender mais.</p>
+          <p className="lead">A Lojario cuida do caixa, do estoque, dos clientes e da equipe. E, quando você precisa vender mais, a inteligência artificial monta a campanha com o que já está na sua prateleira.</p>
           <div className="actions">
             <button type="button" className="btn" onClick={join}>Entrar na lista de espera</button>
-            <a className="btn ghost" href="#sistema">Ver como funciona</a>
+            <a className="btn ghost" href="#intelligence">Ver a IA em ação</a>
           </div>
-          <p className="fine">Lançamento em janeiro de 2027. Você não paga nada agora.</p>
+          <p className="fine">Lançamento em janeiro de 2027. Quem entra na lista paga menos no primeiro mês.</p>
         </div>
       </div>
       <div className="hero-shop">
