@@ -32,7 +32,7 @@ export const CompleteManagementSection: React.FC = () => {
               Cada área da loja, organizada.
             </h2>
             <p className="text-base sm:text-lg text-white/65 leading-relaxed font-normal max-w-2xl">
-              Clique nas abas para ver como a Lojario mostra vendas, estoque, clientes, caixa, relatórios, metas e equipe.
+              Escolha uma aba para conhecer cada parte da Lojario. Os dados são de uma loja de exemplo.
             </p>
           </div>
         </ScrollReveal>
@@ -48,6 +48,7 @@ export const CompleteManagementSection: React.FC = () => {
                 return (
                   <button
                     key={tab.id}
+                    aria-pressed={isActive}
                     onClick={() => setActiveTab(tab.id)}
                     className={`px-4 py-2.5 rounded-xl text-xs sm:text-sm font-medium transition-all flex items-center gap-2 whitespace-nowrap shrink-0 ${
                       isActive
@@ -78,7 +79,7 @@ export const CompleteManagementSection: React.FC = () => {
                     <div className="p-3.5 rounded-xl bg-white/[0.025] border border-white/[0.06] flex items-center justify-between text-xs">
                       <div>
                         <div className="font-semibold text-white">Venda #1049 · 2 itens</div>
-                        <div className="text-[11px] text-white/40">Cliente: Marina Ribeiro · Vendedor: Lucas M.</div>
+                        <div className="text-[11px] text-white/40">Cliente 01 · Vendedor 01</div>
                       </div>
                       <div className="text-right">
                         <div className="font-bold text-white">R$ 400,00</div>
@@ -89,7 +90,7 @@ export const CompleteManagementSection: React.FC = () => {
                     <div className="p-3.5 rounded-xl bg-white/[0.025] border border-white/[0.06] flex items-center justify-between text-xs">
                       <div>
                         <div className="font-semibold text-white">Venda #1048 · 1 item</div>
-                        <div className="text-[11px] text-white/40">Cliente: Não identificado · Vendedora: Camila R.</div>
+                        <div className="text-[11px] text-white/40">Sem cadastro · Vendedora 02</div>
                       </div>
                       <div className="text-right">
                         <div className="font-bold text-white">R$ 189,00</div>
@@ -100,7 +101,7 @@ export const CompleteManagementSection: React.FC = () => {
                     <div className="p-3.5 rounded-xl bg-white/[0.025] border border-white/[0.06] flex items-center justify-between text-xs">
                       <div>
                         <div className="font-semibold text-white">Venda #1047 · 3 itens</div>
-                        <div className="text-[11px] text-white/40">Cliente: Beatriz Fonseca · Vendedor: Lucas M.</div>
+                        <div className="text-[11px] text-white/40">Cliente 02 · Vendedor 01</div>
                       </div>
                       <div className="text-right">
                         <div className="font-bold text-white">R$ 678,00</div>
@@ -150,7 +151,7 @@ export const CompleteManagementSection: React.FC = () => {
 
                   <div className="p-4 rounded-xl bg-white/[0.025] border border-white/[0.06] space-y-3">
                     <div className="text-xs text-white/70">
-                      Seus clientes acumulam 1 ponto a cada R$ 1,00 gasto na loja.
+                      Confira o saldo de pontos na ficha do cliente.
                     </div>
                     <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 text-center">
                       <div className="p-2.5 rounded bg-white/[0.02]">
@@ -179,7 +180,7 @@ export const CompleteManagementSection: React.FC = () => {
                 <div className="space-y-5 animate-fade-in">
                   <div className="flex items-center justify-between pb-3 border-b border-white/[0.07]">
                     <span className="text-xs uppercase font-semibold text-white/50">
-                      Controle de Caixa & Sangrias
+                      Abertura e fechamento de caixa
                     </span>
                     <span className="text-xs text-emerald-400">Caixa #01 aberto às 08:30</span>
                   </div>
@@ -188,7 +189,7 @@ export const CompleteManagementSection: React.FC = () => {
                     <div className="p-4 rounded-xl bg-white/[0.025] border border-white/[0.06] space-y-2">
                       <div className="text-xs text-white/40">Fundo de Troco Inicial</div>
                       <div className="text-lg font-bold text-white">R$ 200,00</div>
-                      <div className="text-[11px] text-white/50">Conferido por Lucas M.</div>
+                      <div className="text-[11px] text-white/50">Conferido na abertura</div>
                     </div>
 
                     <div className="p-4 rounded-xl bg-white/[0.025] border border-white/[0.06] space-y-2">
@@ -255,11 +256,11 @@ export const CompleteManagementSection: React.FC = () => {
 
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
                       <div className="p-3 rounded-lg bg-white/[0.02] border border-white/[0.05] text-xs">
-                        <div className="font-semibold text-white">Lucas M.</div>
+                        <div className="font-semibold text-white">Vendedor 01</div>
                         <div className="text-white/60">R$ 21.300 vendidos (85% da meta individual)</div>
                       </div>
                       <div className="p-3 rounded-lg bg-white/[0.02] border border-white/[0.05] text-xs">
-                        <div className="font-semibold text-white">Camila R.</div>
+                        <div className="font-semibold text-white">Vendedora 02</div>
                         <div className="text-white/60">R$ 17.150 vendidos (68% da meta individual)</div>
                       </div>
                     </div>
@@ -280,7 +281,7 @@ export const CompleteManagementSection: React.FC = () => {
                   <div className="space-y-2 text-xs">
                     <div className="p-3 rounded-xl bg-white/[0.025] border border-white/[0.06] flex items-center justify-between">
                       <div>
-                        <div className="font-semibold text-white">Rafael (Você)</div>
+                        <div className="font-semibold text-white">Você</div>
                         <div className="text-[11px] text-white/40">Proprietário · Acesso Total</div>
                       </div>
                       <span className="text-emerald-400 font-medium">Administrador</span>
@@ -288,7 +289,7 @@ export const CompleteManagementSection: React.FC = () => {
 
                     <div className="p-3 rounded-xl bg-white/[0.025] border border-white/[0.06] flex items-center justify-between">
                       <div>
-                        <div className="font-semibold text-white">Lucas M.</div>
+                        <div className="font-semibold text-white">Vendedor 01</div>
                         <div className="text-[11px] text-white/40">Vendedor · Frente de caixa + clientes</div>
                       </div>
                       <span className="text-white/50">Operador</span>
@@ -296,7 +297,7 @@ export const CompleteManagementSection: React.FC = () => {
 
                     <div className="p-3 rounded-xl bg-white/[0.025] border border-white/[0.06] flex items-center justify-between">
                       <div>
-                        <div className="font-semibold text-white">Camila R.</div>
+                        <div className="font-semibold text-white">Vendedora 02</div>
                         <div className="text-[11px] text-white/40">Vendedora · Frente de caixa + clientes</div>
                       </div>
                       <span className="text-white/50">Operador</span>

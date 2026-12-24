@@ -14,7 +14,7 @@ export const SimplicitySection: React.FC = () => {
     },
     {
       title: 'Você no comando.',
-      desc: 'A IA faz o trabalho pesado de olhar números e te traz a conclusão em português claro. Nada que mexa em dinheiro, estoque ou clientes acontece sem a sua aprovação.',
+      desc: 'O Lio mostra os pontos que merecem atenção. Você decide o que fazer.',
     },
   ];
 
@@ -32,7 +32,7 @@ export const SimplicitySection: React.FC = () => {
               <span className="text-white/60 font-normal">Só da sua loja.</span>
             </h2>
             <p className="text-base sm:text-lg text-white/65 leading-relaxed font-normal max-w-2xl">
-              Se você usa o WhatsApp, consegue usar a Lojario. Você conversa em português; a IA faz as contas, cruza os dados e te conta o que encontrou.
+              O Lio ajuda você a configurar a loja e acompanha o primeiro cadastro. No Intelligence, você também pode conversar com ele em português.
             </p>
           </div>
         </ScrollReveal>

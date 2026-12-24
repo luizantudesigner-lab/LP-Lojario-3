@@ -39,11 +39,11 @@ export const InventoryAISection: React.FC = () => {
       stock: 24,
       cost: 85.0,
       price: 199.0,
-      salesRate: '0.4 por dia',
+      salesRate: '0,4 por dia',
       coverage: '60 dias',
       status: 'Giro lento',
       aiAlert:
-        'Capital de R$ 2.040 parado há 45 dias. Sugestão: aplicar desconto de 15% na vitrine para acelerar giro.',
+        'Essa calça tem vendido pouco. Confira quais tamanhos ainda saem antes de pedir mais ao fornecedor.',
     },
     {
       name: 'Vestido Midi Seda',
@@ -51,11 +51,11 @@ export const InventoryAISection: React.FC = () => {
       stock: 12,
       cost: 110.0,
       price: 279.0,
-      salesRate: '1.2 por dia',
+      salesRate: '1,2 por dia',
       coverage: '10 dias',
       status: 'Estoque equilibrado',
       aiAlert:
-        'Margem saudável de 60,5%. Mantenha o ritmo de compras atual sem alterações.',
+        'Você ainda tem peças para vender. Confira os tamanhos disponíveis antes de repor.',
     },
   ];
 
@@ -66,14 +66,14 @@ export const InventoryAISection: React.FC = () => {
         <ScrollReveal cascade>
           <div className="max-w-3xl space-y-4">
             <div className="text-xs font-semibold tracking-[0.2em] text-[#087CFF] uppercase">
-              Seu gerente de estoque
+              Estoque
             </div>
             <h2 className="text-3xl sm:text-5xl font-semibold tracking-[-0.03em] text-[#F7F8FA] leading-[1.12] text-balance">
-              Ele calcula quando cada produto vai acabar{' '}
+              O Lio estima quando um produto pode acabar{' '}
               <span className="text-white/60 font-normal">e te avisa a tempo de repor.</span>
             </h2>
             <p className="text-base sm:text-lg text-white/65 leading-relaxed font-normal max-w-2xl">
-              Olhando o ritmo de venda de cada item, a Lojario mostra quantos dias de estoque ainda restam, quais produtos estão parados há meses e quanto dinheiro está preso neles. Sem contar prateleira, sem planilha.
+              O Lio olha o ritmo das vendas e destaca o que pode acabar primeiro. Assim você decide o que pedir ao fornecedor e evita acumular mais peças paradas.
             </p>
           </div>
         </ScrollReveal>
@@ -84,7 +84,7 @@ export const InventoryAISection: React.FC = () => {
             <div className="flex items-center justify-between pb-4 border-b border-white/[0.07]">
               <div>
                 <span className="text-xs uppercase tracking-wider text-white/40 font-semibold">
-                  Tabela de Produtos
+                  Produtos de exemplo
                 </span>
                 <span className="text-xs text-white/50 ml-3">Clique em um item para inspecionar</span>
               </div>
@@ -136,7 +136,7 @@ export const InventoryAISection: React.FC = () => {
               </table>
             </div>
 
-            {/* Selected Product Detail Panel + Integrated Ask Lojario */}
+            {/* Selected Product Detail Panel + Integrated Lio */}
             <div className="grid grid-cols-1 md:grid-cols-12 gap-5 pt-3">
               {/* Product metrics */}
               <div className="md:col-span-5 p-4 rounded-xl bg-white/[0.025] border border-white/[0.07] space-y-3">
@@ -164,12 +164,12 @@ export const InventoryAISection: React.FC = () => {
                 </div>
               </div>
 
-              {/* Ask Lojario recommendation grounded in store data */}
+              {/* Lio recommendation grounded in store data */}
               <div className="md:col-span-7 p-4 rounded-xl bg-[#087CFF]/[0.08] border border-[#087CFF]/20 flex flex-col justify-between space-y-2">
                 <div className="flex items-center gap-2">
                   <Sparkles className="w-3.5 h-3.5 text-[#087CFF]" />
                   <span className="text-xs font-semibold text-[#087CFF] uppercase tracking-wider">
-                    Ask Lojario · Orientação Operacional
+                    Lio · Exemplo de orientação
                   </span>
                 </div>
                 <p className="text-xs sm:text-sm text-white/90 leading-relaxed font-normal">

@@ -259,7 +259,7 @@ export const HeroProduct: React.FC<{ glowOpacity?: MotionValue<number> }> = ({ g
 
             <div className="text-[11px] text-white/40 flex items-center gap-1.5 pt-2">
               <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
-              <span>O sistema organiza. A IA ajuda a administrar.</span>
+              <span>Exemplo de venda e conversa com o Lio</span>
             </div>
           </div>
 
@@ -276,7 +276,7 @@ export const HeroProduct: React.FC<{ glowOpacity?: MotionValue<number> }> = ({ g
                       <div className="flex items-center gap-2">
                         <UserCheck className="w-3.5 h-3.5 text-[#087CFF]" />
                         <span className="text-white/80">Cliente:</span>
-                        <span className="text-white font-semibold">Marina Ribeiro</span>
+                        <span className="text-white font-semibold">Exemplo 01</span>
                       </div>
                       <span className="text-[11px] text-white/40">140 pts</span>
                     </motion.div>
@@ -424,7 +424,7 @@ export const HeroProduct: React.FC<{ glowOpacity?: MotionValue<number> }> = ({ g
             </div>
           </div>
 
-          {/* Coluna 3: Ask Lojario */}
+          {/* Coluna 3: Lio */}
           <div
             ref={aiRef}
             className="lg:col-span-4 liquid-glass rounded-2xl border border-white/12 p-4 sm:p-5 flex flex-col justify-between space-y-4 shadow-xl"
@@ -433,9 +433,9 @@ export const HeroProduct: React.FC<{ glowOpacity?: MotionValue<number> }> = ({ g
               <div className="flex items-center justify-between border-b border-white/[0.07] pb-2.5">
                 <div className="flex items-center gap-1.5">
                   <Sparkles className="w-3.5 h-3.5 text-[#087CFF]" />
-                  <span className="text-xs font-semibold text-white tracking-wide">Ask Lojario</span>
+                  <span className="text-xs font-semibold text-white tracking-wide">Lio</span>
                 </div>
-                <span className="text-[10px] text-white/40">Assistente integrado</span>
+                <span className="text-[10px] text-white/40">Plano Intelligence</span>
               </div>
 
               <div className="p-2.5 rounded-xl bg-white/[0.04] border border-white/[0.08] text-xs text-white/90">
@@ -472,7 +472,7 @@ export const HeroProduct: React.FC<{ glowOpacity?: MotionValue<number> }> = ({ g
                     >
                       <div className="flex items-center gap-1.5 text-[10px] uppercase font-semibold tracking-wider text-[#087CFF]">
                         <Sparkles className="w-3 h-3" />
-                        <span>{ai === 'answer' ? 'Análise em tempo real' : 'Pronto para ajudar'}</span>
+                        <span>{ai === 'answer' ? 'Exemplo de resposta' : 'Pronto para ajudar'}</span>
                       </div>
                       {ai === 'answer' ? (
                         // Resposta aparece palavra a palavra, como streaming de IA
@@ -510,10 +510,10 @@ export const HeroProduct: React.FC<{ glowOpacity?: MotionValue<number> }> = ({ g
             </div>
 
             <div className="pt-2 border-t border-white/[0.06] flex items-center justify-between text-[11px]">
-              <span className="group/link cursor-pointer flex items-center gap-1 text-[#087CFF] hover:text-[#5AAEFF] transition-colors">
+              <a href="#estoque" className="group/link cursor-pointer flex items-center gap-1 text-[#087CFF] hover:text-[#5AAEFF] transition-colors">
                 <span>Ver produtos com estoque baixo</span>
                 <ArrowRight className="w-3 h-3 transition-transform duration-300 group-hover/link:translate-x-0.5" />
-              </span>
+              </a>
             </div>
           </div>
         </div>

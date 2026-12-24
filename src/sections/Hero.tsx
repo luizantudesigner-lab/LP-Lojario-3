@@ -1,3 +1,4 @@
+import { essential } from '../lib/plans';
 import React, { useRef } from 'react';
 import { motion, useScroll, useTransform, useSpring, useReducedMotion } from 'motion/react';
 import { HeroProduct } from './HeroProduct';
@@ -7,11 +8,7 @@ import { ScrollReveal } from '../components/ScrollReveal';
 import { RevealText } from '../components/RevealText';
 import { EASE_OUT } from '../lib/motion';
 
-interface HeroProps {
-  onOpenAuth: (mode: 'signup' | 'login') => void;
-}
-
-export const Hero: React.FC<HeroProps> = ({ onOpenAuth }) => {
+export const Hero: React.FC = () => {
   const reduce = useReducedMotion();
   const productRef = useRef<HTMLDivElement>(null);
 
@@ -46,13 +43,13 @@ export const Hero: React.FC<HeroProps> = ({ onOpenAuth }) => {
           onMount
           delay={0.25}
           stagger={0.055}
-          text="Sua loja inteira sob controle. E uma equipe de IA trabalhando por você."
+          text="Sua loja inteira sob controle. E o Lio pra ajudar você a vender mais."
           className="text-4xl sm:text-5xl lg:text-[64px] font-semibold tracking-[-0.035em] leading-[1.06] text-[#F7F8FA] text-balance max-w-3xl mx-auto"
         />
 
         <ScrollReveal onMount delay={750}>
           <p className="text-base sm:text-lg text-white/60 max-w-2xl mx-auto font-normal leading-relaxed text-balance">
-            Frente de caixa rápida, estoque e clientes organizados e uma IA que ajuda a montar ofertas que botam dinheiro no bolso. Sem contratar ninguém. Comece por R$ 49,90 no primeiro mês.
+            Registre a venda e o estoque já fica em dia. O Lio avisa o que está acabando e quem ficou de pagar. A partir do Pro, ele usa inteligência artificial pra ajudar você a decidir o que fazer primeiro.
           </p>
         </ScrollReveal>
 
@@ -62,13 +59,13 @@ export const Hero: React.FC<HeroProps> = ({ onOpenAuth }) => {
               href="#preco"
               className="btn-primary w-full sm:w-auto px-7 py-3.5 text-center rounded-xl bg-[#087CFF] hover:bg-[#2B92FF] text-white font-medium text-sm sm:text-base shadow-[0_12px_28px_-6px_rgba(8,124,255,0.45)] hover:shadow-[0_18px_40px_-6px_rgba(8,124,255,0.65)] whitespace-nowrap"
             >
-              Começar por R$ 49,90
+              Ver planos a partir de {essential.first}
             </a>
             <a
               href="#vsl"
               className="group w-full sm:w-auto px-6 py-3.5 rounded-xl liquid-glass-interactive text-white/80 hover:text-white font-medium text-sm sm:text-base text-center whitespace-nowrap flex items-center justify-center gap-2"
             >
-              <span>Ver a Lojário funcionando</span>
+              <span>Ver a Lojario funcionando</span>
               <ArrowDown className="w-4 h-4 stroke-[1.5] transition-transform duration-300 [transition-timing-function:var(--ease-out)] group-hover:translate-y-0.5" />
             </a>
           </div>
@@ -76,9 +73,9 @@ export const Hero: React.FC<HeroProps> = ({ onOpenAuth }) => {
           <div className="text-xs text-white/45 tracking-wide pt-4 flex items-center justify-center gap-2">
             <span>Primeiro mês com desconto</span>
             <span className="text-white/20">·</span>
-            <span>Depois a partir de R$ 89,90/mês</span>
+            <span>Depois a partir de {essential.monthly}/mês</span>
             <span className="text-white/20 hidden sm:inline">·</span>
-            <span className="hidden sm:inline">IA inclusa, sem configurar nada</span>
+            <span className="hidden sm:inline">IA a partir do Pro</span>
           </div>
         </ScrollReveal>
       </div>
