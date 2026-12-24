@@ -3,7 +3,7 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import React, { useState } from 'react';
+import React from 'react';
 import { Navbar } from './components/Navbar';
 import { useStaggerIn } from './lib/useStaggerIn';
 import { Hero } from './sections/Hero';
@@ -22,17 +22,9 @@ import { Pricing } from './sections/Pricing';
 import { FAQSection } from './sections/FAQSection';
 import { FinalCTA } from './sections/FinalCTA';
 import { Footer } from './components/Footer';
-import { AuthModal } from './components/AuthModal';
 
 export default function App() {
   useStaggerIn();
-  const [authModalOpen, setAuthModalOpen] = useState(false);
-  const [authMode, setAuthMode] = useState<'signup' | 'login'>('signup');
-
-  const handleOpenAuth = (mode: 'signup' | 'login') => {
-    setAuthMode(mode);
-    setAuthModalOpen(true);
-  };
 
   return (
     <div className="grain min-h-screen bg-[#05070B] text-[#F7F8FA] relative selection:bg-[#087CFF]/20 selection:text-white">
@@ -40,20 +32,20 @@ export default function App() {
       <div className="fixed inset-0 bg-atmosphere pointer-events-none -z-10" />
 
       {/* Navigation */}
-      <Navbar onOpenAuth={handleOpenAuth} />
+      <Navbar />
 
       {/* Main Unified Experience Narrative */}
       <main>
-        {/* 1. Hero: O que é a Lojario e como a IA ajuda (Frente de caixa + Ask Lojario) */}
-        <Hero onOpenAuth={handleOpenAuth} />
+        {/* 1. Hero: O que é a Lojario e como a IA ajuda (Frente de caixa + Lio) */}
+        <Hero />
 
         {/* VSL: vídeo de 1 minuto com o sistema funcionando */}
         <VSLSection />
 
-        {/* Seu novo time: as funções que a IA assume */}
+        {/* Benefícios por área */}
         <TeamSection />
 
-        {/* Como começa: assinar → trazer os dados → a IA estuda a loja → trabalha */}
+        {/* Como começa: assinatura, ativação e primeiros passos */}
         <HowItStartsSection />
 
         {/* O sistema: recursos que funcionam sem IA (caixa, estoque, clientes, metas...) */}
@@ -71,34 +63,27 @@ export default function App() {
         {/* Money Radar: Descubra onde o dinheiro da sua loja está parado */}
         <MoneyRadarSection />
 
-        {/* Owner Guard: Tranquilidade e governança para o proprietário */}
+        {/* Owner Guard: Equipe, recados e missões */}
         <OwnerGuardSection />
 
         {/* Simplicidade: Você não precisa entender de tecnologia para entender sua loja */}
         <SimplicitySection />
 
-        {/* Intelligence: departamento de estratégia e marketing com o Lio */}
+        {/* Intelligence: conversa com o Lio */}
         <IntelligenceSection />
 
-        {/* Preço: Essencial R$ 49,90→R$ 89,90, Pro R$ 79,90→R$ 149,90 (destaque), Intelligence R$ 189,90→R$ 299,90 */}
-        <Pricing onOpenAuth={handleOpenAuth} />
+        {/* Planos mensais */}
+        <Pricing />
 
         {/* Perguntas Frequentes: FAQ com respostas claras */}
         <FAQSection />
 
-        {/* CTA Final: Começar por R$ 49,90 */}
-        <FinalCTA onOpenAuth={handleOpenAuth} />
+        {/* Escolher um plano */}
+        <FinalCTA />
       </main>
 
       {/* Footer */}
       <Footer />
-
-      {/* Interactive Signup / Login Modal */}
-      <AuthModal
-        isOpen={authModalOpen}
-        onClose={() => setAuthModalOpen(false)}
-        initialMode={authMode}
-      />
     </div>
   );
 }

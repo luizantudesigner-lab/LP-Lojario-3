@@ -29,7 +29,7 @@ const ReceiptVisual = () => (
       className="rounded-xl bg-white/[0.06] border border-white/10 p-4 space-y-2 text-[11px] font-mono text-white/70 [mask-image:linear-gradient(to_bottom,black_85%,transparent)]"
     >
       <div className="flex justify-between text-white/90 font-semibold">
-        <span>RECIBO #1049</span>
+        <span>RECIBO DE EXEMPLO</span>
         <span>15:42</span>
       </div>
       <div className="border-t border-dashed border-white/15" />
@@ -38,7 +38,7 @@ const ReceiptVisual = () => (
       <div className="flex justify-between text-amber-300/90"><span>Desconto</span><span>-29,00</span></div>
       <div className="border-t border-dashed border-white/15" />
       <div className="flex justify-between text-white font-semibold"><span>TOTAL · Pix</span><span>400,00</span></div>
-      <div className="text-white/45">Cliente: Marina R. · +400 pts</div>
+      <div className="text-white/45">Cliente 01 · +400 pts</div>
     </motion.div>
     <motion.div
       initial={{ scale: 0, opacity: 0 }}
@@ -73,9 +73,9 @@ const CalendarVisual = () => (
 );
 
 const goals = [
-  { n: 'Lucas M.', p: 92 },
-  { n: 'Camila R.', p: 74 },
-  { n: 'Gabriel S.', p: 58 },
+  { n: 'Vendedor 01', p: 92 },
+  { n: 'Vendedora 02', p: 74 },
+  { n: 'Vendedor 03', p: 58 },
 ];
 const GoalsVisual = () => (
   <div className="space-y-2.5">
@@ -218,14 +218,14 @@ const features: Feature[] = [
   {
     icon: Wallet,
     title: 'Controle de caixa',
-    desc: 'Cada dinheiro que entra e sai do caixa, registrado.',
-    items: ['Abertura com fundo de troco', 'Sangrias registradas', 'Fechamento conferido'],
+    desc: 'Confira o valor em dinheiro no fim do expediente.',
+    items: ['Abertura com fundo de troco', 'Vendas por forma de pagamento', 'Fechamento conferido'],
   },
   {
     icon: UserCog,
-    title: 'Equipe e permissões',
-    desc: 'Cada vendedor com o próprio acesso.',
-    items: ['Cadastro de vendedores', 'O que cada um pode fazer no sistema', 'Vendas por vendedor'],
+    title: 'Lojario Equipe',
+    desc: 'Acesso individual com permissões por pessoa.',
+    items: ['Chat e mural da equipe', 'Escala, tarefas e recados do turno', 'Vendas por vendedor'],
   },
 ];
 
@@ -241,8 +241,7 @@ export const SystemFeaturesSection: React.FC = () => {
               <span className="text-white/60 font-normal">Num sistema só.</span>
             </h2>
             <p className="text-base sm:text-lg text-white/65 leading-relaxed font-normal max-w-2xl">
-              Caixa, estoque, clientes, metas, fechamento e relatórios, prontos para usar desde o primeiro dia. E é em cima
-              desses mesmos dados que a sua equipe de IA trabalha.
+              Caixa, estoque, clientes, metas, equipe e relatórios já fazem parte do Essencial.
             </p>
           </div>
         </ScrollReveal>
@@ -285,13 +284,12 @@ export const SystemFeaturesSection: React.FC = () => {
               <div className="w-9 h-9 rounded-lg bg-[#087CFF]/15 border border-[#087CFF]/30 flex items-center justify-center">
                 <Sparkles className="w-[18px] h-[18px] text-[#5AAEFF]" />
               </div>
-              <h3 className="text-base font-semibold text-white tracking-tight">Cada venda alimenta a IA</h3>
+              <h3 className="text-base font-semibold text-white tracking-tight">Ajuda do Lio</h3>
               <p className="text-sm text-white/70 leading-relaxed">
-                Quanto mais você usa o caixa, o estoque e a ficha de clientes, mais precisas ficam as análises e os avisos da
-                sua equipe de IA.
+                Abra a ajuda da tela para tirar uma dúvida ou siga um tutorial para fazer o primeiro cadastro.
               </p>
               <a href="#seu-time" className="mt-auto text-sm font-medium text-[#5AAEFF] hover:text-white transition-colors">
-                Ver o que a IA faz →
+                Conheça os recursos →
               </a>
             </div>
           </RevealItem>

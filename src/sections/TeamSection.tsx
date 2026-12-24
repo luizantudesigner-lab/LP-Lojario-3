@@ -9,69 +9,75 @@ import { EASE_OUT } from '../lib/motion';
 const roles = [
   {
     icon: Boxes,
-    role: 'Gerente de estoque',
+    role: 'Estoque',
+    plan: 'Todos os planos',
     tasks: [
-      'Calcula em quantos dias cada produto acaba, no ritmo de venda atual',
-      'Avisa antes de zerar, com tempo de pedir ao fornecedor',
-      'Lista o que está parado há mais de 60 dias e quanto dinheiro isso prende',
+      'O estoque é atualizado quando você registra uma venda',
+      'O Lio avisa quando sobram poucas unidades',
+      'Você vê quais produtos estão parados',
     ],
     stop: 'descobrir que acabou só quando o cliente pede.',
     href: '#estoque',
   },
   {
     icon: ShoppingBag,
-    role: 'Comprador',
+    role: 'Ofertas e reposição',
+    plan: 'Intelligence',
     tasks: [
-      'Cruza o que vende, o que está acabando e o lucro de cada produto',
-      'Monta a lista de reposição dentro do valor que você tem para gastar',
-      'Explica por que cada item entrou na lista e em que quantidade',
+      'Conte ao Lio o que está difícil de vender',
+      'Peça uma ideia de oferta com os produtos que você tem',
+      'Converse sobre o que vale a pena repor antes de fazer o pedido',
     ],
-    stop: 'comprar no achismo e encalhar mercadoria.',
-    href: '#compras',
+    stop: 'comprar no escuro e encalhar mercadoria.',
+    href: '#intelligence',
   },
   {
     icon: Landmark,
-    role: 'Analista financeiro',
+    role: 'Financeiro',
+    plan: 'Todos os planos',
     tasks: [
-      'Soma quanto dinheiro está parado em estoque sem giro',
-      'Mostra as vendas a prazo que você tem para receber nos próximos dias',
-      'Aponta os produtos que vendem muito mas quase não dão lucro',
+      'Confira as vendas de cada dia',
+      'Veja quais parcelas do crediário já venceram',
+      'Registre os gastos e acompanhe o lucro do mês',
     ],
     stop: 'fechar o mês sem saber para onde foi o dinheiro.',
     href: '#financeiro',
   },
   {
     icon: HeartHandshake,
-    role: 'Relacionamento com clientes',
+    role: 'Clientes',
+    plan: 'Todos os planos',
     tasks: [
-      'Encontra os clientes fiéis que pararam de comprar',
-      'Mostra quanto cada um costumava gastar e o que comprava',
-      'Escreve a mensagem para trazer de volta; você revisa e envia',
+      'Consulte as compras e os pontos de cada cliente',
+      'Veja quem comprava com frequência e deixou de vir',
+      'Lembre dos aniversários com a ajuda do Lio',
     ],
-    stop: 'perder cliente bom sem nem perceber.',
+    stop: 'perder contato com quem já conhece sua loja.',
     href: '#clientes',
   },
   {
     icon: ShieldCheck,
-    role: 'Supervisor',
+    role: 'Lojario Equipe',
+    plan: 'Todos os planos',
     tasks: [
-      'Confere cada desconto contra o limite que você definiu',
-      'Avisa cancelamentos depois da venda e diferenças no fechamento do caixa',
-      'Registra quem fez, quando e em qual venda',
+      'Convide cada funcionário com o próprio e-mail',
+      'Escolha o que cada pessoa pode acessar',
+      'Distribua tarefas e acompanhe as entregas do turno',
     ],
-    stop: 'descobrir problema só no fim do mês.',
+    stop: 'depender de recados soltos para organizar o dia.',
     href: '#supervisao',
   },
   {
     icon: Sunrise,
-    role: 'Braço direito do dono',
+    role: 'Análise da loja',
+    plan: 'Pro e Intelligence',
     tasks: [
-      'Toda manhã, resume o que mais precisa da sua atenção no dia',
-      'Responde em segundos perguntas como “quanto lucrei este mês?”',
-      'Acompanha a meta e avisa cedo se a loja vai ficar abaixo',
+      'Abra a Central do Lio e peça uma análise com IA',
+      'Receba até três prioridades para o dia',
+      'Entenda o motivo de cada sugestão e escolha como agir',
     ],
-    stop: 'abrir cinco relatórios para entender como a loja está.',
-    href: '#resumo-do-dia',
+    stop: 'abrir vários relatórios para decidir por onde começar.',
+    href: '#preco',
   },
 ];
 
@@ -81,20 +87,19 @@ export const TeamSection: React.FC = () => {
       <div className="max-w-5xl mx-auto space-y-12">
         <ScrollReveal cascade>
           <div className="max-w-3xl space-y-4">
-            <div className="text-xs font-semibold tracking-[0.2em] text-[#087CFF] uppercase">Seu novo time</div>
+            <div className="text-xs font-semibold tracking-[0.2em] text-[#087CFF] uppercase">A rotina da loja</div>
             <h2 className="text-3xl sm:text-5xl font-semibold tracking-[-0.03em] text-[#F7F8FA] leading-[1.12] text-balance">
-              Seis funções que toda loja precisa.{' '}
-              <span className="text-white/60 font-normal">Uma IA que faz todas elas.</span>
+              Da primeira venda ao fechamento.{' '}
+              <span className="text-white/60 font-normal">Veja onde o Lio ajuda.</span>
             </h2>
             <p className="text-base sm:text-lg text-white/65 leading-relaxed font-normal max-w-2xl">
-              Contratar comprador, analista e gerente custa caro, e fazer tudo isso sozinho toma horas da sua semana.
-              A Lojario faz esse trabalho com os números da sua loja, todos os dias, e te entrega a conclusão pronta.
+              O Lio reúne os avisos importantes em todos os planos. No Pro, o dono também pode pedir uma análise com IA. No Intelligence, dá para conversar com o Lio sobre os desafios da loja.
             </p>
           </div>
         </ScrollReveal>
 
         <ScrollReveal stagger={0.07} className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5">
-          {roles.map(({ icon: Icon, role, tasks, stop, href }) => (
+          {roles.map(({ icon: Icon, role, plan, tasks, stop, href }) => (
             <RevealItem key={role}>
               <a href={href} className="group block h-full">
                 <GlassPanel className="h-full p-5 sm:p-6 border border-white/[0.08] transition-transform duration-500 [transition-timing-function:var(--ease-out)] group-hover:-translate-y-1">
@@ -111,7 +116,7 @@ export const TeamSection: React.FC = () => {
                     <div className="space-y-2">
                       <div className="text-[11px] font-medium text-emerald-400/90 flex items-center gap-1.5">
                         <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
-                        Todo dia, ele:
+                        {plan}
                       </div>
                       <ul className="space-y-2">
                         {tasks.map((t) => (
@@ -155,7 +160,7 @@ export const TeamSection: React.FC = () => {
             <div className="space-y-1">
               <div className="text-sm sm:text-base font-semibold text-white">Você continua no comando.</div>
               <p className="text-sm text-white/60 leading-relaxed">
-                A IA analisa, sugere e avisa. Nada que mexa em dinheiro, estoque ou clientes acontece sem a sua aprovação.
+                O Lio apresenta sugestões. Você confere as condições da oferta, define os preços e fala com os clientes.
               </p>
             </div>
           </div>

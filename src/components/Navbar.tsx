@@ -1,11 +1,8 @@
+import { panelUrl } from '../lib/plans';
 import React, { useState, useEffect } from 'react';
 import { Menu, X } from 'lucide-react';
 
-interface NavbarProps {
-  onOpenAuth: (mode: 'signup' | 'login') => void;
-}
-
-export const Navbar: React.FC<NavbarProps> = ({ onOpenAuth }) => {
+export const Navbar: React.FC = () => {
   const [isScrolled, setIsScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
@@ -18,10 +15,10 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenAuth }) => {
   }, []);
 
   const navLinks = [
-    { label: 'Seu time de IA', href: '#seu-time' },
+    { label: 'O que faz', href: '#seu-time' },
     { label: 'Como começa', href: '#como-comeca' },
     { label: 'O sistema', href: '#sistema' },
-    { label: 'Preço', href: '#preco' },
+    { label: 'Planos', href: '#preco' },
     { label: 'Dúvidas', href: '#faq' },
   ];
 
@@ -43,7 +40,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenAuth }) => {
         </a>
 
         {/* Desktop Nav Links */}
-        <nav className="hidden md:flex items-center gap-7 text-sm font-medium text-white/60">
+        <nav className="hidden lg:flex items-center gap-7 text-sm font-medium text-white/60">
           {navLinks.map((link) => (
             <a
               key={link.label}
@@ -56,9 +53,9 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenAuth }) => {
         </nav>
 
         {/* Desktop Actions */}
-        <div className="hidden md:flex items-center gap-4 shrink-0">
+        <div className="hidden lg:flex items-center gap-4 shrink-0">
           <a
-            href="https://painel.lojario.com/"
+            href={panelUrl}
             className="text-sm font-medium text-white/70 hover:text-white transition-colors px-2 py-1 whitespace-nowrap"
           >
             Entrar
@@ -67,20 +64,21 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenAuth }) => {
             href="#preco"
             className="btn-primary text-xs sm:text-sm font-medium text-white bg-[#1A8CFF] hover:bg-[#3B9DFF] px-4 py-2 rounded-xl transition-all duration-150 shadow-[0_8px_20px_-6px_rgba(26,140,255,0.4)] whitespace-nowrap"
           >
-            Começar por R$ 49,90
+            Ver planos
           </a>
         </div>
 
         {/* Mobile Hamburger Toggle */}
-        <div className="flex md:hidden items-center gap-2">
+        <div className="flex lg:hidden items-center gap-2">
           <a
             href="#preco"
             className="btn-primary text-xs font-medium text-white bg-[#1A8CFF] px-3 py-1.5 rounded-lg whitespace-nowrap"
           >
-            Começar
+            Planos
           </a>
           <button
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+            aria-expanded={mobileMenuOpen}
             aria-label={mobileMenuOpen ? 'Fechar menu' : 'Abrir menu'}
             className="p-2 text-white/70 hover:text-white transition-colors"
           >
@@ -95,7 +93,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenAuth }) => {
 
       {/* Mobile Menu Drawer */}
       {mobileMenuOpen && (
-        <div className="pointer-events-auto fixed inset-x-4 top-24 z-50 md:hidden liquid-glass rounded-2xl p-5 border border-white/12 shadow-2xl animate-fade-in">
+        <div className="pointer-events-auto fixed inset-x-4 top-24 z-50 lg:hidden liquid-glass rounded-2xl p-5 border border-white/12 shadow-2xl animate-fade-in">
           <nav className="flex flex-col gap-4 text-base font-medium text-white/80 mb-5">
             {navLinks.map((link) => (
               <a
@@ -110,7 +108,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenAuth }) => {
           </nav>
           <div className="pt-4 border-t border-white/10 flex flex-col gap-3">
             <a
-              href="https://painel.lojario.com/"
+              href={panelUrl}
               onClick={() => setMobileMenuOpen(false)}
               className="w-full py-2.5 rounded-lg text-sm font-medium text-white/80 hover:text-white bg-white/[0.04] transition-colors"
             >
@@ -121,7 +119,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenAuth }) => {
               onClick={() => setMobileMenuOpen(false)}
               className="btn-primary w-full py-2.5 rounded-lg text-sm font-medium text-white bg-[#1A8CFF] hover:bg-[#3B9DFF] transition-colors"
             >
-              Começar por R$ 49,90
+              Ver planos
             </a>
           </div>
         </div>

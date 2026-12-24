@@ -1,12 +1,8 @@
+import { essential, panelUrl } from '../lib/plans';
 import React from 'react';
 import { ScrollReveal } from '../components/ScrollReveal';
-import { Sparkles, ArrowRight } from 'lucide-react';
 
-interface FinalCTAProps {
-  onOpenAuth: (mode: 'signup' | 'login') => void;
-}
-
-export const FinalCTA: React.FC<FinalCTAProps> = ({ onOpenAuth }) => {
+export const FinalCTA: React.FC = () => {
   return (
     <section className="relative pt-28 pb-36 px-4 sm:px-6 overflow-hidden text-center border-t border-white/[0.05]">
       {/* Background Soft Blue Atmosphere */}
@@ -23,16 +19,16 @@ export const FinalCTA: React.FC<FinalCTAProps> = ({ onOpenAuth }) => {
       <div className="max-w-3xl mx-auto space-y-7 relative z-10">
         <ScrollReveal>
           <div className="text-xs font-semibold tracking-[0.2em] text-[#087CFF] uppercase mb-4">
-            Comece hoje
+            Planos mensais
           </div>
           <h2 className="text-3xl sm:text-5xl font-semibold tracking-[-0.03em] text-[#F7F8FA] leading-[1.12] text-balance">
-            Coloque a IA para trabalhar na sua loja.
+            Escolha o plano que combina com sua loja.
           </h2>
         </ScrollReveal>
 
         <ScrollReveal delay={100}>
           <p className="text-base sm:text-lg text-white/65 max-w-xl mx-auto font-normal leading-relaxed text-balance">
-            Crie sua conta, traga seus dados e deixe a IA estudar sua loja. A partir daí, você tem uma equipe olhando os números todos os dias, e continua no comando.
+            Todos os planos incluem a gestão da loja, o Lojario Equipe e os avisos do Lio. Escolha o Pro para analisar a loja com IA ou o Intelligence para conversar com o Lio.
           </p>
         </ScrollReveal>
 
@@ -42,10 +38,10 @@ export const FinalCTA: React.FC<FinalCTAProps> = ({ onOpenAuth }) => {
               href="#preco"
               className="btn-primary w-full sm:w-auto px-8 py-4 text-center rounded-xl bg-[#087CFF] hover:bg-[#2B92FF] text-white font-semibold text-base transition-all duration-200 shadow-[0_12px_28px_-6px_rgba(8,124,255,0.45)] hover:shadow-[0_16px_36px_-6px_rgba(8,124,255,0.6)] active:scale-[0.99] whitespace-nowrap"
             >
-              Começar por R$ 49,90
+              Ver planos a partir de {essential.first}
             </a>
             <a
-              href="https://painel.lojario.com/"
+              href={panelUrl}
               className="w-full sm:w-auto px-6 py-4 text-center rounded-xl liquid-glass-interactive text-white/80 hover:text-white font-medium text-base text-center transition-all duration-200 whitespace-nowrap"
             >
               Entrar
@@ -55,36 +51,36 @@ export const FinalCTA: React.FC<FinalCTAProps> = ({ onOpenAuth }) => {
           <div className="text-xs text-white/45 pt-5 flex flex-wrap items-center justify-center gap-x-2 gap-y-1">
             <span className="whitespace-nowrap">Primeiro mês com desconto</span>
             <span className="text-white/20" aria-hidden="true">·</span>
-            <span className="whitespace-nowrap">Depois a partir de R$ 89,90/mês</span>
+            <span className="whitespace-nowrap">Depois a partir de {essential.monthly}/mês</span>
             <span className="text-white/20" aria-hidden="true">·</span>
             <span className="whitespace-nowrap">Cancele quando quiser</span>
           </div>
         </ScrollReveal>
       </div>
 
-      {/* O time de IA "em serviço": fecha a página reforçando a promessa */}
+      {/* Recursos comuns */}
       <ScrollReveal delay={200}>
         <div className="max-w-4xl mx-auto mt-16 sm:mt-20">
           <div className="relative rounded-2xl sm:rounded-3xl liquid-glass border border-white/[0.1] p-4 sm:p-6 overflow-hidden">
             <div className="beam-top" aria-hidden="true" />
             <div className="flex items-center justify-between gap-3 pb-4 mb-4 border-b border-white/[0.07]">
-              <span className="text-xs font-semibold text-white/80">Sua equipe de IA</span>
+              <span className="text-xs font-semibold text-white/80">Em todos os planos</span>
               <span className="flex items-center gap-1.5 text-[11px] font-medium text-emerald-400">
                 <span className="relative flex w-1.5 h-1.5">
                   <span className="absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-60 animate-ping" />
                   <span className="relative w-1.5 h-1.5 rounded-full bg-emerald-400" />
                 </span>
-                Todos trabalhando
+                Lojario
               </span>
             </div>
             <div className="stagger-in grid grid-cols-2 sm:grid-cols-3 gap-2.5">
               {[
-                ['Gerente de estoque', '3 itens para repor'],
-                ['Comprador', 'Lista pronta: R$ 2.940'],
-                ['Analista financeiro', 'R$ 4.820 parados'],
-                ['Relacionamento', '12 clientes para chamar'],
-                ['Supervisor', '1 desconto fora do padrão'],
-                ['Braço direito', 'Resumo do dia pronto'],
+                ['Frente de caixa', 'Registre vendas e gere recibos'],
+                ['Estoque', 'Saiba o que precisa repor'],
+                ['Financeiro', 'Confira o lucro do mês'],
+                ['Clientes', 'Acompanhe o que falta receber'],
+                ['Lojario Equipe', 'Distribua tarefas e veja os recados'],
+                ['Lio', 'Receba alertas e ajuda na tela'],
               ].map(([role, status]) => (
                 <div key={role} className="p-3 sm:p-3.5 rounded-xl bg-white/[0.03] border border-white/[0.07] text-left">
                   <div className="text-xs sm:text-sm font-semibold text-white leading-tight">{role}</div>

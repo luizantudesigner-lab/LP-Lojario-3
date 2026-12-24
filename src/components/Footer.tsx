@@ -1,3 +1,4 @@
+import { panelUrl } from '../lib/plans';
 import React from 'react';
 
 export const Footer: React.FC = () => {
@@ -11,7 +12,7 @@ export const Footer: React.FC = () => {
               Lojario
             </span>
             <p className="text-xs text-white/50 max-w-xs leading-relaxed">
-              O sistema da sua loja com uma equipe de inteligência artificial trabalhando junto com você.
+              Vendas, estoque, clientes e equipe no mesmo lugar, com a ajuda do Lio.
             </p>
           </div>
 
@@ -61,8 +62,8 @@ export const Footer: React.FC = () => {
             </div>
             <ul className="space-y-2">
               <li>
-                <a href="#diferencial" className="hover:text-white transition-colors">
-                  Sobre
+                <a href="#como-comeca" className="hover:text-white transition-colors">
+                  Como começar
                 </a>
               </li>
               <li>
@@ -73,26 +74,26 @@ export const Footer: React.FC = () => {
             </ul>
           </div>
 
-          {/* Links: Legal & Status */}
+          {/* Links: Acesso e ativação */}
           <div className="space-y-3">
             <div className="text-white/80 font-medium uppercase tracking-wider text-[11px]">
-              Legal
+              Acesso
             </div>
             <ul className="space-y-2">
               <li>
-                <a href="#" className="hover:text-white transition-colors">
-                  Privacidade
+                <a href={panelUrl} className="hover:text-white transition-colors">
+                  Entrar no painel
                 </a>
               </li>
               <li>
-                <a href="#" className="hover:text-white transition-colors">
-                  Termos
+                <a href={panelUrl + 'ativar'} className="hover:text-white transition-colors">
+                  Reenviar ativação
                 </a>
               </li>
             </ul>
             <div className="pt-2 text-[11px] text-emerald-400/90 flex items-center gap-1.5">
               <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
-              <span>Sistemas operacionais</span>
+              <span>Acesso pelo navegador</span>
             </div>
           </div>
         </div>

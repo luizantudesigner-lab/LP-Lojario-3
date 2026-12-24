@@ -16,34 +16,34 @@ const CountUp: React.FC<{ text: string }> = ({ text }) => {
 export const MoneyRadarSection: React.FC = () => {
   const radarItems = [
     {
-      title: 'Capital parado em estoque',
+      title: 'Estoque parado',
       value: 'R$ 4.820',
-      type: 'Valor registrado em estoque sem giro > 60 dias',
-      desc: 'Peças com baixa saída ocupando espaço e caixa.',
+      type: 'Custo das peças sem venda há 60 dias',
+      desc: 'Confira o que sobrou antes de fazer outro pedido.',
       icon: CircleDollarSign,
       color: 'text-amber-400',
     },
     {
       title: 'Vendas a prazo pendentes',
       value: 'R$ 1.340',
-      type: 'Registrado a receber de crediário / notas',
-      desc: 'Valores em aberto a serem liquidados nos próximos 15 dias.',
+      type: 'Valores em aberto no crediário',
+      desc: 'Confira a data combinada com o cliente.',
       icon: Clock,
       color: 'text-sky-400',
     },
     {
-      title: 'Produtos com margem baixa',
+      title: 'Produtos com estoque baixo',
       value: '8 produtos',
-      type: 'Cadastrados com margem líquida inferior a 25%',
-      desc: 'Itens que vendem bem, mas deixam pouco resultado líquido.',
+      type: 'Itens perto do fim',
+      desc: 'Veja o que precisa repor antes de ficar sem mercadoria.',
       icon: TrendingDown,
       color: 'text-rose-400',
     },
     {
-      title: 'Vendas em risco por falta de estoque',
+      title: 'Lucro estimado do mês',
       value: 'R$ 1.180',
-      type: 'Projeção estimada de demanda não atendida',
-      desc: 'Potencial de faturamento que pode ser perdido se o estoque zerar.',
+      type: 'Resultado do fechamento',
+      desc: 'O cálculo considera os gastos que você registrou.',
       icon: AlertOctagon,
       color: 'text-amber-300',
     },
@@ -56,14 +56,14 @@ export const MoneyRadarSection: React.FC = () => {
         <ScrollReveal cascade>
           <div className="max-w-3xl space-y-4">
             <div className="text-xs font-semibold tracking-[0.2em] text-[#087CFF] uppercase">
-              Seu analista financeiro
+              Financeiro
             </div>
             <h2 className="text-3xl sm:text-5xl font-semibold tracking-[-0.03em] text-[#F7F8FA] leading-[1.12] text-balance">
-              Ele mostra quanto dinheiro está preso{' '}
-              <span className="text-white/60 font-normal">e onde dá para recuperar.</span>
+              Acompanhe o dinheiro da loja{' '}
+              <span className="text-white/60 font-normal">e veja o que ainda falta receber.</span>
             </h2>
             <p className="text-base sm:text-lg text-white/65 leading-relaxed font-normal max-w-2xl">
-              A Lojario soma o valor parado em estoque sem giro, as vendas a prazo para receber e os produtos que vendem bem mas quase não dão lucro. Cada item vem com o valor em reais e o que fazer.
+              Vendeu a prazo? A Lojario separa o que já entrou do que o cliente ainda precisa pagar. No fechamento, confira o resultado depois dos custos, das taxas e dos gastos que registrou.
             </p>
           </div>
         </ScrollReveal>
@@ -109,7 +109,7 @@ export const MoneyRadarSection: React.FC = () => {
                 Mais clareza sobre o dinheiro que entra, sai e fica parado.
               </span>
               <span className="text-[11px] text-white/40">
-                Apresentação transparente entre saldos registrados e estimativas projetadas.
+                Valores de uma loja de exemplo.
               </span>
             </div>
           </GlassPanel>

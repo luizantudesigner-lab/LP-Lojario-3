@@ -1,3 +1,4 @@
+import { dailyLimits, essential, intelligence, pro } from '../lib/plans';
 import React, { useState } from 'react';
 import { TryFreeCTA } from '../components/TryFreeCTA';
 import { ScrollReveal } from '../components/ScrollReveal';
@@ -8,56 +9,52 @@ export const FAQSection: React.FC = () => {
 
   const faqs = [
     {
-      q: 'O que é a Lojario, afinal?',
-      a: 'É o sistema da sua loja (caixa, estoque, clientes e gestão) com uma equipe de inteligência artificial trabalhando dentro dele. A IA acompanha a operação, faz as análises que tomariam horas e te diz o que precisa de atenção.',
+      q: 'O que é a Lojario?',
+      a: 'É um sistema para cuidar da loja física. Você registra as vendas, acompanha o estoque e o crediário, organiza a equipe e vê o que sobrou no fim do mês. O Lio avisa o que precisa de atenção e ensina a usar as telas.',
     },
     {
-      q: 'Quais são os planos?',
-      a: 'São três, com o mesmo sistema completo da loja. O Essencial (R$ 49,90 no primeiro mês, depois R$ 89,90/mês) organiza sua loja, com o Lio avisando o que precisa de atenção. O Pro (R$ 79,90, depois R$ 149,90/mês) coloca uma equipe de inteligência artificial para interpretar seus dados e sugerir decisões, sem limite de uso. O Intelligence (R$ 189,90, depois R$ 299,90/mês) é seu departamento de estratégia e marketing: você conversa com o Lio e ele monta campanhas completas a partir dos dados da sua loja.',
+      q: 'Quanto vou pagar?',
+      a: `No Essencial, ${essential.first} no primeiro mês e depois ${essential.monthly} por mês. No Pro, ${pro.first} no primeiro mês e depois ${pro.monthly} por mês. No Intelligence, ${intelligence.first} no primeiro mês e depois ${intelligence.monthly} por mês. O desconto vale uma vez, na primeira assinatura da loja, com o e-mail de acesso informado.`,
     },
     {
-      q: 'Por que não tem teste grátis?',
-      a: 'Porque a IA já trabalha de verdade desde o primeiro dia, estudando sua loja e analisando seus números, e isso tem custo. Em vez de um teste, o primeiro mês sai com desconto nos três planos: R$ 49,90 no Essencial, R$ 79,90 no Pro e R$ 189,90 no Intelligence. Se não fizer sentido para a sua loja, você cancela quando quiser.',
+      q: 'Qual plano combina com a minha loja?',
+      a: 'O Essencial inclui caixa, estoque, clientes, crediário, Equipe e os avisos do Lio. O Pro acrescenta a análise da loja com inteligência artificial. Para conversar com o Lio e pedir ajuda com ofertas, mensagens e roteiros, escolha o Intelligence.',
     },
     {
-      q: 'Qual plano é o certo para a minha loja?',
-      a: 'Se você quer organizar a loja e receber os avisos do Lio, comece pelo Essencial. Se quer a inteligência interpretando os números e sugerindo decisões no financeiro, estoque, clientes e equipe, o Pro é o plano completo para a rotina. E se você quer pedir campanhas e estratégias prontas conversando com o Lio, o Intelligence é o seu departamento de marketing. Dá para trocar de plano quando a loja crescer.',
+      q: 'Já posso assinar? Como recebo o acesso?',
+      a: 'Por enquanto, você pode escolher um plano e conferir os valores. Quando as assinaturas abrirem, informe o e-mail do dono e pague no cartão pelo Asaas. Após a confirmação do pagamento, você receberá um link de ativação válido por 48 horas para criar a conta ou entrar com o acesso que já tem.',
     },
     {
-      q: 'Posso cancelar quando quiser?',
-      a: 'Pode. Não há fidelidade nem multa: você cancela a assinatura e mantém o acesso até o fim do período já pago.',
+      q: 'Como funciona a renovação? Posso cancelar?',
+      a: 'A assinatura é mensal por loja e se renova automaticamente no cartão. A partir do segundo mês vale o preço normal. Para interromper a renovação, o dono abre Configurações, escolhe Plano e seleciona Cancelar renovação. O acesso continua até o fim do período pago.',
     },
     {
-      q: 'Preciso entender de inteligência artificial para usar?',
-      a: 'Não. Você usa o sistema normalmente e conversa com a IA do seu jeito, em português, como falaria com um funcionário de confiança.',
+      q: 'Já tenho uma planilha. Preciso cadastrar tudo outra vez?',
+      a: 'Você pode importar produtos e clientes de uma planilha e conferir os dados antes de salvar. Também pode cadastrar produtos pelo arquivo XML da nota de compra do fornecedor.',
     },
     {
-      q: 'Preciso configurar ou pagar alguma IA?',
-      a: 'Não. A IA já vem inclusa na assinatura e começa a funcionar assim que você cria a conta. Não precisa de chave, de conta extra nem de plano de outra empresa.',
+      q: 'Como funciona o Lojario Equipe?',
+      a: 'Você convida cada funcionário pelo e-mail dele e escolhe as permissões. A equipe pode trocar mensagens, consultar escalas, receber tarefas e deixar recados para o próximo turno. O dono acompanha o que foi concluído.',
     },
     {
-      q: 'Já uso outro sistema. Vou ter que cadastrar tudo de novo?',
-      a: 'Não. Você importa produtos e clientes por planilha, que pode ser a exportação do seu sistema atual ou uma planilha sua. As colunas são reconhecidas automaticamente e você confere tudo antes de importar. Os produtos também podem entrar pelo XML da nota fiscal de compra.',
+      q: 'Os funcionários também podem usar a IA?',
+      a: 'A análise com IA e o chat do Intelligence são exclusivos do dono da loja. Cada funcionário pode ver os avisos e pedir ajuda ao Lio nas áreas que você liberou para ele.',
     },
     {
-      q: 'Como a IA aprende sobre a minha loja?',
-      a: 'Ela lê o que está registrado na Lojario: produtos e estoque, vendas, clientes e custos. Quanto mais você usa o caixa no dia a dia, melhor ela entende o ritmo da sua loja.',
+      q: 'Preciso pagar outra assinatura para usar a IA?',
+      a: 'A análise com IA já faz parte do Pro e do Intelligence. O chat faz parte do Intelligence. Você não precisa contratar outro serviço. O Essencial inclui os avisos do Lio e os tutoriais, sem análise por IA.',
     },
     {
-      q: 'A IA faz coisas sozinha na minha loja?',
-      a: 'Não sem você. Ela analisa, sugere e avisa. Qualquer ação que altere dados, movimente dinheiro ou envie mensagens a clientes depende sempre da sua aprovação.',
+      q: 'Existe limite de uso da IA?',
+      a: `Sim. Cada loja pode fazer até ${dailyLimits.store} pedidos por dia, somando as análises e as mensagens ao Lio. Nesta fase, o serviço tem um limite de ${dailyLimits.service} pedidos diários para todas as lojas juntas. Se um dos limites for atingido, tente novamente no dia seguinte. Os avisos e tutoriais do Lio continuam funcionando.`,
     },
     {
-      q: 'A Lojario substitui meus funcionários?',
-      a: 'Ela faz o trabalho de análise que normalmente exigiria um comprador, um analista ou um gerente dedicado. Sua equipe continua atendendo e vendendo, agora com informação melhor.',
-    },
-    {
-      q: 'Consigo cadastrar meus vendedores?',
-      a: 'Sim. Você cadastra vendedores, define o que cada um pode fazer no sistema e acompanha as metas.',
+      q: 'O Lio envia mensagens ou coloca anúncios no ar?',
+      a: 'O Lio sugere a oferta e prepara os textos. Você confere o preço, cria as artes e decide quando enviar ou publicar. O Lio não altera preços nem movimenta o estoque por conta própria.',
     },
     {
       q: 'Consigo usar pelo celular?',
-      a: 'Sim. A Lojario funciona no navegador do celular, do tablet e do computador.',
+      a: 'Sim. A Lojario abre no navegador do celular, do tablet e do computador. Para usar a IA e os acessos individuais da equipe, você precisa de internet.',
     },
   ];
 
@@ -74,7 +71,7 @@ export const FAQSection: React.FC = () => {
               Perguntas de quem está chegando.
             </h2>
             <p className="text-base sm:text-lg text-white/65 leading-relaxed font-normal max-w-xl mx-auto">
-              O que os donos de loja mais perguntam antes de colocar a IA para trabalhar.
+              Tire suas dúvidas sobre o acesso, os planos e a rotina da loja.
             </p>
           </div>
         </ScrollReveal>
@@ -111,6 +108,7 @@ export const FAQSection: React.FC = () => {
 
                   {/* Altura anima de 0 até o conteúdo (grid 0fr → 1fr), sem salto na página */}
                   <div
+                    aria-hidden={!isOpen}
                     className={`grid transition-[grid-template-rows,opacity] duration-500 [transition-timing-function:var(--ease-out)] ${
                       isOpen ? 'grid-rows-[1fr] opacity-100' : 'grid-rows-[0fr] opacity-0'
                     }`}

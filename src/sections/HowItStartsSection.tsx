@@ -1,3 +1,4 @@
+import { essential } from '../lib/plans';
 import React, { useEffect, useRef, useState } from 'react';
 import { TryFreeCTA } from '../components/TryFreeCTA';
 import { motion, AnimatePresence, useInView } from 'motion/react';
@@ -10,7 +11,7 @@ const steps = [
   {
     icon: CreditCard,
     title: 'Assine a Lojario',
-    desc: 'Escolha seu plano e comece com desconto no primeiro mês. O sistema e a IA já vêm prontos e ligados, sem configurar nada.',
+    desc: 'Escolha o plano e use o e-mail do dono da loja. Após a confirmação do pagamento, você recebe o link para ativar o acesso.',
   },
   {
     icon: FileSpreadsheet,
@@ -19,13 +20,13 @@ const steps = [
   },
   {
     icon: BrainCircuit,
-    title: 'Ela estuda sua loja',
-    desc: 'A IA lê seus produtos, vendas, clientes e custos para entender como a sua loja funciona de verdade.',
+    title: 'Registre as vendas',
+    desc: 'O caixa atualiza o estoque e o histórico de compras. O Lio usa esses registros para mostrar o que precisa de atenção.',
   },
   {
     icon: Sparkles,
-    title: 'E começa a trabalhar',
-    desc: 'A partir daí, ela acompanha tudo, te avisa do que importa e responde quando você perguntar.',
+    title: 'Confira os avisos do Lio',
+    desc: 'Veja o que está acabando, quem sumiu e o que falta receber. A partir do Pro, o dono também pode pedir uma análise com IA.',
   },
 ];
 
@@ -57,12 +58,11 @@ export const HowItStartsSection: React.FC = () => {
           <div className="max-w-3xl space-y-4">
             <div className="text-xs font-semibold tracking-[0.2em] text-[#087CFF] uppercase">Como começa</div>
             <h2 className="text-3xl sm:text-5xl font-semibold tracking-[-0.03em] text-[#F7F8FA] leading-[1.12] text-balance">
-              Assine, traga seus dados{' '}
-              <span className="text-white/60 font-normal">e a IA começa a conhecer sua loja.</span>
+              Ative sua conta{' '}
+              <span className="text-white/60 font-normal">e organize a loja com o Lio.</span>
             </h2>
             <p className="text-base sm:text-lg text-white/65 leading-relaxed font-normal max-w-2xl">
-              A IA já vem inclusa e ligada: sem chave, sem conta extra, sem plano de outra empresa. Ela aprende com
-              o que você importa e registra, e fica mais precisa a cada venda.
+              Você pode trazer uma planilha ou começar pelo primeiro produto. O Lio mostra onde clicar para configurar a loja e cadastrar produtos e clientes.
             </p>
           </div>
         </ScrollReveal>
@@ -135,7 +135,7 @@ export const HowItStartsSection: React.FC = () => {
               <div className="flex items-center justify-between pb-4 border-b border-white/[0.07] mb-5">
                 <div className="flex items-center gap-2.5">
                   <span className="w-2 h-2 rounded-full bg-[#087CFF]" />
-                  <span className="text-xs font-semibold text-white/90">Configuração da Lojario</span>
+                  <span className="text-xs font-semibold text-white/90">Exemplo de configuração</span>
                 </div>
                 <span className="text-[11px] text-white/40 tabular-nums">{active + 1} de {steps.length}</span>
               </div>
@@ -146,15 +146,15 @@ export const HowItStartsSection: React.FC = () => {
                     <div className="p-5 rounded-2xl bg-white/[0.03] border border-white/[0.08] space-y-4">
                       <div className="flex items-baseline justify-between">
                         <div>
-                          <div className="text-sm font-semibold text-white">Plano Essencial</div>
-                          <div className="text-xs text-white/50">Sistema completo + equipe de IA</div>
+                          <div className="text-sm font-semibold text-white">Plano {essential.name}</div>
+                          <div className="text-xs text-white/50">Gestão e Lojario Equipe</div>
                         </div>
                         <div className="text-right">
-                          <div className="text-xl font-bold text-white tabular-nums">R$ 49,90<span className="text-xs text-white/50 font-normal"> no 1º mês</span></div>
-                          <div className="text-[11px] text-emerald-400">Depois R$ 89,90/mês</div>
+                          <div className="text-xl font-bold text-white tabular-nums">{essential.first}<span className="text-xs text-white/50 font-normal"> no 1º mês</span></div>
+                          <div className="text-[11px] text-emerald-400">Depois {essential.monthly}/mês</div>
                         </div>
                       </div>
-                      {['Caixa e estoque prontos', 'Equipe de IA já ligada', 'Acesso pelo celular e computador'].map((t, i) => (
+                      {['Caixa e estoque prontos', 'Avisos e tutoriais do Lio', 'Acesso pelo celular e computador'].map((t, i) => (
                         <motion.div
                           key={t}
                           initial={{ opacity: 0, x: -8 }}
@@ -172,7 +172,7 @@ export const HowItStartsSection: React.FC = () => {
                       transition={{ delay: 0.8, ...SPRING.snappy }}
                       className="p-3 rounded-xl bg-emerald-500/10 border border-emerald-500/25 text-emerald-300 text-sm flex items-center gap-2"
                     >
-                      <Check className="w-4 h-4" /> Conta criada. Próximo passo: trazer seus dados.
+                      <Check className="w-4 h-4" /> Após o pagamento, confira seu e-mail.
                     </motion.div>
                   </motion.div>
                 )}
@@ -183,7 +183,7 @@ export const HowItStartsSection: React.FC = () => {
                 {active === 3 && (
                   <motion.div key="s3" {...swap} className="space-y-3">
                     <div className="text-sm text-white/80">
-                      <span className="text-white font-semibold">Bom dia, Rafael.</span> Já conheço sua loja. Hoje eu olharia para:
+                      <span className="text-white font-semibold">Bom dia, Rafael.</span> Veja os destaques de hoje.
                     </div>
                     {[
                       { t: '3 produtos podem acabar esta semana', c: 'text-amber-400', tag: 'Estoque' },
@@ -207,7 +207,7 @@ export const HowItStartsSection: React.FC = () => {
                       transition={{ delay: 0.8 }}
                       className="text-xs text-white/45 pt-1"
                     >
-                      Você decide o que fazer. Ela prepara o resto.
+                      Abra cada aviso para ver os detalhes.
                     </motion.div>
                   </motion.div>
                 )}
@@ -281,7 +281,7 @@ const LearnStep: React.FC = () => {
     <motion.div {...swap} className="space-y-3">
       <div className="flex items-center gap-2 text-sm">
         <BrainCircuit className="w-4 h-4 text-[#5AAEFF]" />
-        <span className="text-shimmer">Estudando como sua loja funciona…</span>
+        <span className="text-shimmer">Conferindo os registros da loja…</span>
       </div>
       {learning.map(({ icon: Icon, label, count }, i) => (
         <motion.div
